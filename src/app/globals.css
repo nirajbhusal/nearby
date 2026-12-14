@@ -5297,41 +5297,49 @@ body:has(.site-now) .page-frame {
   .cm-star-btn { width: 44px; height: 44px; }
 }
 
-/* Map fallback: shown in place of a map that could not start. */
+/* Map fallback: shown in place of a map that could not start.
+   The list sheet covers the lower half of the screen, so the note sits at the top
+   and can scroll if the screen is short. */
 .map-fallback {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 1.5rem 1.25rem 9rem;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  padding: 1rem 1.25rem calc(min(52vh, 32rem) + 7rem);
+  overflow-y: auto;
   text-align: center;
   background: var(--bg);
 }
 
 .map-fallback-icon {
+  flex: none;
   color: var(--ink-faint);
 }
 
 .map-fallback-title {
-  margin: 0.4rem 0 0;
+  margin: 0;
   font-size: 1.05rem;
   font-weight: 650;
 }
 
-.map-fallback-text {
-  margin: 0;
-  color: var(--ink-muted);
-}
-
 .map-fallback-actions {
   display: flex;
+  flex: none;
   gap: 0.5rem;
-  margin-top: 0.6rem;
+  margin-top: 0.2rem;
 }
 
 .map-fallback-detail {
   max-width: 22rem;
-  margin: 0.6rem 0 0;
+  margin: 0.2rem 0 0;
   overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  /* The list is a side panel here, so the note can sit in the middle of the map area. */
+  .map-fallback {
+    justify-content: center;
+    padding: 1.5rem 1.25rem 1.5rem 27.25rem;
+  }
 }

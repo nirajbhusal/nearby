@@ -28,9 +28,8 @@ export class MapBoundary extends Component<Props, State> {
     if (this.state.message === null) return this.props.children;
     return (
       <div className="charge-map map-fallback" role="status">
-        <MapPinOff size={44} strokeWidth={1.6} aria-hidden className="map-fallback-icon" />
+        <MapPinOff size={32} strokeWidth={1.6} aria-hidden className="map-fallback-icon" />
         <p className="map-fallback-title">The map could not open here</p>
-        <p className="map-fallback-text">Everything is still in the list.</p>
         <div className="map-fallback-actions">
           <button type="button" className="btn-primary" onClick={this.props.onList}>
             Show the list
