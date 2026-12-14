@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Heart, MapPin, Trash2, X } from "lucide-react";
 import { HomeIllustration } from "@/components/home/HomeIllustrations";
@@ -54,13 +54,12 @@ export function FeedScreen() {
   const where = group ? group.name : GROUP_CITY_LABEL[city];
   const nextPath = `/feed${group ? `?group=${group.id}` : ""}`;
 
-  const soon = useMemo(() => {
-    if (!now) return [];
-    return nepalEvents
-      .filter((event) => event.start_date && eventTiming(event, now) === "upcoming" && eventCity(event.city) === city)
-      .sort((a, b) => (a.start_date ?? "").localeCompare(b.start_date ?? ""))
-      .slice(0, 3);
-  }, [now, city]);
+  const soon = now
+    ? nepalEvents
+        .filter((event) => event.start_date && eventTiming(event, now) === "upcoming" && eventCity(event.city) === city)
+        .sort((a, b) => (a.start_date ?? "").localeCompare(b.start_date ?? ""))
+        .slice(0, 3)
+    : [];
 
   return (
     <main className="page-wrap cm-page">
