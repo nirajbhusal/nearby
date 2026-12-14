@@ -4,11 +4,12 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { List, Map as MapIcon } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { PlaceReviews } from "@/components/community/PlaceReviews";
 import { FoodList } from "@/components/food/FoodList";
 import type { FoodFrame } from "@/components/food/FoodMap";
 import { DirectionsLink } from "@/components/nepal/NavigateLinks";
 import { Peek, PeekLoading } from "@/components/peek/Peek";
-import { shareOrCopy } from "@/lib/item-link";
+import { foodHref, shareOrCopy } from "@/lib/item-link";
 import { formatDistance } from "@/lib/local-profile";
 import { effectiveMapScope, readMapScope, subscribeMapScope, writeMapScope } from "@/lib/map-scope";
 import {
@@ -406,6 +407,7 @@ function PlaceSheet({
         </a>
         <DirectionsLink lat={spot.lat} lng={spot.lng} name={spot.name} />
       </div>
+      <PlaceReviews placeId={spot.id} placeName={spot.name} next={foodHref(spot.id, cityForPlace(spot))} />
       <p className="fine food-attrib">
         Data:{" "}
         <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">

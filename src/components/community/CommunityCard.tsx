@@ -1,0 +1,64 @@
+"use client";
+
+import { ChevronRight, MessageCircle, Trophy, UserPlus } from "lucide-react";
+import { toHref } from "@/components/SiteLink";
+import { MemberAvatar } from "@/components/community/parts";
+import { groupById } from "@/lib/community/groups";
+import { currentMember } from "@/lib/community/logic";
+import { useCommunity } from "@/lib/community/store";
+
+/** Profile section: your Nearby account and what you have added. */
+export function CommunityCard() {
+  const state = useCommunity();
+  const member = currentMember(state);
+  const posts = member ? state.posts.filter((post) => post.authorId === member.id).length : 0;
+  const reviews = member ? state.reviews.filter((review) => review.authorId === member.id).length : 0;
+  const group = groupById(member?.groupId);
+
+  return (
+    <section className="settings-group" aria-labelledby="profile-community">
+      <h2 id="profile-community">Nearby community</h2>
+      <div className="settings-list">
+        {member ? (
+          <a className="settings-row" href={toHref("/join")}>
+            <MemberAvatar name={member.name} color={member.color} />
+            <span className="settings-copy">
+              <strong>@{member.handle}</strong>
+              <small>
+                {[group?.name, `${posts} ${posts === 1 ? "post" : "posts"}`, `${reviews} ${reviews === 1 ? "review" : "reviews"}`]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </small>
+            </span>
+            <ChevronRight size={18} aria-hidden />
+          </a>
+        ) : (
+          <a className="settings-row" href={toHref("/join?next=%2Fprofile")}>
+            <UserPlus size={20} strokeWidth={1.9} aria-hidden />
+            <span className="settings-copy">
+              <strong>Sign up or log in</strong>
+              <small>Post, like and review places near you</small>
+            </span>
+            <ChevronRight size={18} aria-hidden />
+          </a>
+        )}
+        <a className="settings-row" href={toHref("/feed")}>
+          <MessageCircle size={20} strokeWidth={1.9} aria-hidden />
+          <span className="settings-copy">
+            <strong>Nearby now</strong>
+            <small>Posts by neighbourhood</small>
+          </span>
+          <ChevronRight size={18} aria-hidden />
+        </a>
+        <a className="settings-row" href={toHref("/best")}>
+          <Trophy size={20} strokeWidth={1.9} aria-hidden />
+          <span className="settings-copy">
+            <strong>Best of nearby</strong>
+            <small>Best momo, coffee and hangouts</small>
+          </span>
+          <ChevronRight size={18} aria-hidden />
+        </a>
+      </div>
+    </section>
+  );
+}

@@ -7,9 +7,14 @@ const line = {
 };
 
 /** Monoline drawings for Home. Strokes use currentColor so light and dark stay in ink. */
-export function HomeIllustration({ kind }: { kind: "charge" | "food" | "jobs" | "events" | "learn" | "nomad" }) {
+export type SketchKind = "charge" | "food" | "jobs" | "events" | "learn" | "nomad" | "feed" | "best" | "join";
+
+export function HomeIllustration({ kind, className = "home-illu" }: { kind: SketchKind; className?: string }) {
   return (
-    <svg className="home-illu" viewBox="0 0 128 80" aria-hidden="true">
+    <svg className={className} viewBox="0 0 128 80" aria-hidden="true">
+      {kind === "feed" ? <FeedSketch /> : null}
+      {kind === "best" ? <BestSketch /> : null}
+      {kind === "join" ? <JoinSketch /> : null}
       {kind === "charge" ? <ChargeSketch /> : null}
       {kind === "food" ? <FoodSketch /> : null}
       {kind === "jobs" ? <JobsSketch /> : null}
@@ -30,6 +35,50 @@ export function HeroSketch() {
       <path d="M28 50v-9h12v9" {...line} />
       <path d="M26 41l8-7 8 7" {...line} />
     </svg>
+  );
+}
+
+/** A map pin with what people nearby are saying. */
+function FeedSketch() {
+  return (
+    <>
+      <path d="M30 18a12 12 0 0 1 12 12c0 9-12 22-12 22S18 39 18 30a12 12 0 0 1 12-12z" {...line} />
+      <circle cx="30" cy="30" r="4" {...line} />
+      <path d="M10 62c14-4 26 4 40 0" {...line} />
+      <path d="M58 14h44a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H74l-8 7v-7h-8a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" {...line} />
+      <path d="M62 23h34M62 30h22" {...line} />
+      <path d="M80 50h30a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-4v6l-7-6H80a5 5 0 0 1-5-5v-8a5 5 0 0 1 5-5z" {...line} />
+      <path d="M95 64.5l-4.2-4.1a2.7 2.7 0 0 1 4.2-3.3 2.7 2.7 0 0 1 4.2 3.3z" {...line} />
+    </>
+  );
+}
+
+/** A steamer of momo next to a winner's rosette. */
+function BestSketch() {
+  return (
+    <>
+      <path d="M29 24c-3-4 3-6 0-10M45 24c-3-4 3-6 0-10M61 24c-3-4 3-6 0-10" {...line} />
+      <path d="M22 40c2-9 12-9 14 0M38 40c2-9 12-9 14 0M54 40c2-9 12-9 14 0" {...line} />
+      <rect x="14" y="40" width="62" height="18" rx="4" {...line} />
+      <path d="M14 49h62" {...line} />
+      <path d="M8 64h74" {...line} />
+      <circle cx="102" cy="32" r="14" {...line} />
+      <path d="M102 25l1.6 4.7 5 .1-4 3 1.5 4.8-4.1-2.8-4.1 2.8 1.5-4.8-4-3 5-.1z" {...line} />
+      <path d="M94 44l-5 18 9-5 4 9M110 44l5 18-9-5-4 9" {...line} />
+    </>
+  );
+}
+
+/** Two neighbours and a plus: join in. */
+function JoinSketch() {
+  return (
+    <>
+      <circle cx="44" cy="28" r="10" {...line} />
+      <path d="M24 64c0-12 9-20 20-20s20 8 20 20" {...line} />
+      <circle cx="84" cy="32" r="8" {...line} />
+      <path d="M70 64c1-10 6-16 14-16s13 6 14 16" {...line} />
+      <path d="M110 16v12M104 22h12" {...line} />
+    </>
   );
 }
 

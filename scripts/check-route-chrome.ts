@@ -28,5 +28,15 @@ assert.equal(pageTitle("/nomad/kathmandu"), "Digital nomads");
 assert.equal(pageTitle("/jobs"), "Tech jobs");
 assert.equal(pageTitle("/learn"), "Learn AI");
 assert.equal(pageTitle("/profile"), "Profile");
+assert.equal(pageTitle("/feed"), "Nearby now");
+assert.equal(pageTitle("/nearby/feed/"), "Nearby now");
+assert.equal(pageTitle("/best"), "Best of nearby");
+assert.equal(pageTitle("/join"), "Join Nearby");
+assert.equal(tabActive("/feed", "/feed"), true);
+assert.equal(tabActive("/feed", "/food"), false);
+assert.equal(moreActive("/feed"), false);
+assert.equal(moreActive("/best"), true);
+assert.equal(moreActive("/jobs"), true);
+assert.equal(moreActive("/join"), true);
 
 console.log("route chrome unit checks passed");
