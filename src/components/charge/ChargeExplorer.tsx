@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { Suspense, use, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { List, Map as MapIcon, Zap } from "lucide-react";
+import { MapBoundary } from "@/components/MapBoundary";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { BASE_PATH } from "@/lib/base-path";
 import { readChargeState, writeChargeSearch, type ChargeState } from "@/lib/nepal/charge-query";
@@ -986,33 +987,40 @@ export function ChargeExplorer() {
     <div className={listPage ? "charge-list-page charge-cards-page" : "charge-stage"}>
       <h1 className="sr-only">Charging stations</h1>
       {listPage ? null : (
-        <ChargeMap
-          stations={mapStations}
-          origin={origin}
-          frame={frame}
-          selectedId={selected?.id ?? null}
-          hoveredId={hoveredId}
-          showYou={origin.kind === "geolocation"}
-          scope={scope}
-          onScope={(next) => {
-            writeMapScope(next);
-            replace({ scope: next, province: next === "all" ? null : stateRef.current.province });
+        <MapBoundary
+          onList={() => {
+            rememberChargeView("list");
+            replace({ view: "list" });
           }}
-          provinces={
-            !mapNearby && origin.kind === "country"
-              ? provinceRecords.map((province) => ({
-                  slug: province.slug,
-                  name: province.name,
-                  lat: province.lat,
-                  lng: province.lng,
-                  count: province.count,
-                }))
-              : null
-          }
-          onSelect={selectStation}
-          onProvince={chooseProvince}
-          onLocate={locate}
-        />
+        >
+          <ChargeMap
+            stations={mapStations}
+            origin={origin}
+            frame={frame}
+            selectedId={selected?.id ?? null}
+            hoveredId={hoveredId}
+            showYou={origin.kind === "geolocation"}
+            scope={scope}
+            onScope={(next) => {
+              writeMapScope(next);
+              replace({ scope: next, province: next === "all" ? null : stateRef.current.province });
+            }}
+            provinces={
+              !mapNearby && origin.kind === "country"
+                ? provinceRecords.map((province) => ({
+                    slug: province.slug,
+                    name: province.name,
+                    lat: province.lat,
+                    lng: province.lng,
+                    count: province.count,
+                  }))
+                : null
+            }
+            onSelect={selectStation}
+            onProvince={chooseProvince}
+            onLocate={locate}
+          />
+        </MapBoundary>
       )}
 
       {listPage ? (

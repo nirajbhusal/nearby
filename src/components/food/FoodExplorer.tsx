@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { List, Map as MapIcon } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { PlaceReviews } from "@/components/community/PlaceReviews";
+import { MapBoundary } from "@/components/MapBoundary";
 import { FoodList } from "@/components/food/FoodList";
 import type { FoodFrame } from "@/components/food/FoodMap";
 import { DirectionsLink } from "@/components/nepal/NavigateLinks";
@@ -286,28 +287,30 @@ export function FoodExplorer() {
     <div className={listPage ? "charge-list-page charge-cards-page" : "charge-stage"}>
       <h1 className="sr-only">Cafés & food</h1>
       {listPage ? null : (
-        <FoodMap
-          spots={spots}
-          origin={origin}
-          frame={frame}
-          selectedId={selectedSpot?.id ?? null}
-          showYou={state.near && state.lat != null}
-          scope={scope}
-          onScope={(next) => {
-            writeMapScope(next);
-            replace({ scope: next });
-          }}
-          onSelect={(id) => {
-            const place = foodPlaces.find((item) => item.id === id);
-            replace({
-              id,
-              city: place ? cityForPlace(place) : stateRef.current.city,
-              sheet: "half",
-              view: "map",
-            });
-          }}
-          onLocate={locate}
-        />
+        <MapBoundary onList={() => replace({ view: "list" })}>
+          <FoodMap
+            spots={spots}
+            origin={origin}
+            frame={frame}
+            selectedId={selectedSpot?.id ?? null}
+            showYou={state.near && state.lat != null}
+            scope={scope}
+            onScope={(next) => {
+              writeMapScope(next);
+              replace({ scope: next });
+            }}
+            onSelect={(id) => {
+              const place = foodPlaces.find((item) => item.id === id);
+              replace({
+                id,
+                city: place ? cityForPlace(place) : stateRef.current.city,
+                sheet: "half",
+                view: "map",
+              });
+            }}
+            onLocate={locate}
+          />
+        </MapBoundary>
       )}
       {listPage ? (
         <div className="charge-card-board">
