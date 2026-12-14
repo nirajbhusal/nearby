@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { HOSTED } from "@/lib/community/config";
 import { currentMember, parseCommunity } from "@/lib/community/logic";
 import { EMPTY_COMMUNITY, type CommunityState, type Member } from "@/lib/community/types";
 
@@ -10,7 +11,8 @@ import { EMPTY_COMMUNITY, type CommunityState, type Member } from "@/lib/communi
  * local cache of what the server returns, and the screens stay the same.
  */
 
-export const COMMUNITY_KEY = "nearby-community";
+/** Shared data is cached under its own key, so what was made on this device is left alone. */
+export const COMMUNITY_KEY = HOSTED ? "nearby-community-cloud" : "nearby-community";
 const COMMUNITY_EVENT = "nearby-community";
 
 let cache: CommunityState = EMPTY_COMMUNITY;

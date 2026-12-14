@@ -94,7 +94,31 @@ export function currentMember(state: CommunityState): Member | null {
   return state.members.find((member) => member.id === state.sessionId) ?? null;
 }
 
-export type SignUpInput = { name: string; handle: string; groupId: string; color: string };
+export const PASSWORD_MIN = 8;
+export const PASSWORD_MAX = 72;
+
+/** Email and password are used only when accounts are shared between phones. */
+export type SignUpInput = { name: string; handle: string; groupId: string; color: string; email?: string; password?: string };
+
+/** On the device an account is picked from the list. With shared accounts it is email and password. */
+export type SignInInput = { memberId: string } | { email: string; password: string };
+
+export function normalizeEmail(value: string): string {
+  return value.trim().toLowerCase();
+}
+
+export function emailProblem(value: string): string | null {
+  const email = normalizeEmail(value);
+  if (!email) return "Add your email.";
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return "That email does not look right.";
+  return null;
+}
+
+export function passwordProblem(value: string): string | null {
+  if (value.length < PASSWORD_MIN) return `Choose a password with at least ${PASSWORD_MIN} characters.`;
+  if (value.length > PASSWORD_MAX) return `Keep the password to ${PASSWORD_MAX} characters.`;
+  return null;
+}
 
 export function signUp(
   state: CommunityState,
