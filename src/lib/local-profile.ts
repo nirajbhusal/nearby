@@ -14,6 +14,8 @@ export const LOCAL_DATA_KEYS = [
   THEME_KEY,
   "nearby-recent-places",
   "nearby-community",
+  "nearby-community-cloud",
+  "nearby-auth",
   "nearby-map-scope",
   "nearby-install-dismissed",
 ] as const;

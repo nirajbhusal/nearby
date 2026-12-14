@@ -8,7 +8,15 @@ import { toHref } from "@/components/SiteLink";
 import { MemberAvatar } from "@/components/community/parts";
 import { community } from "@/lib/community/backend";
 import { GROUP_CITY_LABEL, NEARBY_GROUPS, groupById, nearestGroup, type GroupCity } from "@/lib/community/groups";
-import { HANDLE_MAX, NAME_MAX, currentMember, handleProblem, normalizeHandle } from "@/lib/community/logic";
+import {
+  HANDLE_MAX,
+  NAME_MAX,
+  PASSWORD_MAX,
+  PASSWORD_MIN,
+  currentMember,
+  handleProblem,
+  normalizeHandle,
+} from "@/lib/community/logic";
 import { useCommunity, useOnDevice } from "@/lib/community/store";
 import type { Member } from "@/lib/community/types";
 import { AVATAR_COLORS } from "@/lib/local-profile";
@@ -29,6 +37,9 @@ function safeNext(value: string | null): string {
   return value;
 }
 
+/** True when accounts are shared between phones and need an email and password. */
+const SHARED = community.kind === "hosted";
+
 /** Register, log in and log out. On the device backend an account lives on this phone. */
 export function JoinScreen() {
   const state = useCommunity();
@@ -37,6 +48,7 @@ export function JoinScreen() {
   const params = useSearchParams();
   const next = safeNext(params.get("next"));
   const [mode, setMode] = useState<"signup" | "login">("signup");
+  const [confirmEmail, setConfirmEmail] = useState(false);
 
   return (
     <main className="page-wrap cm-page">
@@ -64,7 +76,24 @@ export function JoinScreen() {
               Log in
             </button>
           </div>
-          {mode === "signup" ? <SignUpForm taken={state.members.map((row) => row.handle)} /> : <LogIn members={state.members} />}
+          {confirmEmail ? (
+            <p className="cm-note" role="status">
+              <strong>Check your email.</strong> Open the link we sent to confirm your account, then log in here.
+            </p>
+          ) : null}
+          {mode === "signup" ? (
+            <SignUpForm
+              taken={SHARED ? [] : state.members.map((row) => row.handle)}
+              onConfirmEmail={() => {
+                setConfirmEmail(true);
+                setMode("login");
+              }}
+            />
+          ) : SHARED ? (
+            <EmailLogIn />
+          ) : (
+            <LogIn members={state.members} />
+          )}
         </>
       )}
 
@@ -77,7 +106,15 @@ export function JoinScreen() {
             Nearby accounts are switched on.
           </p>
         </section>
-      ) : null}
+      ) : (
+        <section className="settings-group" aria-labelledby="join-how">
+          <h2 id="join-how">How accounts work</h2>
+          <p className="group-note">
+            Your account works on any phone. Your name, username, posts and reviews are public. Your email is only used to
+            log in and is not shown to anyone.
+          </p>
+        </section>
+      )}
     </main>
   );
 }
@@ -110,7 +147,7 @@ function SignedIn({ member, next, posts, reviews }: { member: Member; next: stri
           className="btn-secondary"
           onClick={async () => {
             const result = await community.signOut();
-            showToast(result.ok ? "Logged out. Your posts stay on this phone." : result.error);
+            showToast(result.ok ? (SHARED ? "Logged out." : "Logged out. Your posts stay on this phone.") : result.error);
           }}
         >
           Log out
@@ -123,10 +160,12 @@ function SignedIn({ member, next, posts, reviews }: { member: Member; next: stri
   );
 }
 
-function SignUpForm({ taken }: { taken: string[] }) {
+function SignUpForm({ taken, onConfirmEmail }: { taken: string[]; onConfirmEmail: () => void }) {
   const profile = useProfile();
   const [name, setName] = useState(profile.name);
   const [handle, setHandle] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [groupId, setGroupId] = useState("");
   const [color, setColor] = useState<string>(profile.color || AVATAR_COLORS[0]);
   const [agreed, setAgreed] = useState(false);
@@ -167,13 +206,18 @@ function SignUpForm({ taken }: { taken: string[] }) {
       return;
     }
     setBusy(true);
-    const result = await community.signUp({ name, handle, groupId, color });
+    const result = await community.signUp(SHARED ? { name, handle, groupId, color, email, password } : { name, handle, groupId, color });
     setBusy(false);
     if (!result.ok) {
       setError(result.error);
       return;
     }
     setError(null);
+    if (!result.value) {
+      setPassword("");
+      onConfirmEmail();
+      return;
+    }
     showToast(`Welcome, ${result.value.name}`);
   }
 
@@ -204,6 +248,37 @@ function SignUpForm({ taken }: { taken: string[] }) {
         />
         {handleHint ? <small className="cm-error">{handleHint}</small> : null}
       </label>
+      {SHARED ? (
+        <>
+          <label className="cm-field">
+            <span>Email</span>
+            <input
+              className="cm-input"
+              type="email"
+              inputMode="email"
+              value={email}
+              maxLength={254}
+              onChange={(event) => setEmail(event.target.value)}
+              autoComplete="email"
+              autoCapitalize="none"
+              spellCheck={false}
+              placeholder="Used to log in, never shown"
+            />
+          </label>
+          <label className="cm-field">
+            <span>Password</span>
+            <input
+              className="cm-input"
+              type="password"
+              value={password}
+              maxLength={PASSWORD_MAX}
+              onChange={(event) => setPassword(event.target.value)}
+              autoComplete="new-password"
+              placeholder={`At least ${PASSWORD_MIN} characters`}
+            />
+          </label>
+        </>
+      ) : null}
       <div className="cm-field">
         <span id="join-area">Your home area</span>
         <div className="cm-row">
@@ -270,6 +345,67 @@ function SignUpForm({ taken }: { taken: string[] }) {
   );
 }
 
+function EmailLogIn() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    setBusy(true);
+    const result = await community.signIn({ email, password });
+    setBusy(false);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    setError(null);
+    setPassword("");
+    showToast("Welcome back");
+  }
+
+  return (
+    <form className="cm-form" onSubmit={submit} aria-label="Log in">
+      <label className="cm-field">
+        <span>Email</span>
+        <input
+          className="cm-input"
+          type="email"
+          inputMode="email"
+          value={email}
+          maxLength={254}
+          onChange={(event) => setEmail(event.target.value)}
+          autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
+        />
+      </label>
+      <label className="cm-field">
+        <span>Password</span>
+        <input
+          className="cm-input"
+          type="password"
+          value={password}
+          maxLength={PASSWORD_MAX}
+          onChange={(event) => setPassword(event.target.value)}
+          autoComplete="current-password"
+        />
+      </label>
+      {error ? (
+        <p className="cm-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+      <div className="cm-form-foot">
+        <button type="submit" className="btn-primary" disabled={busy}>
+          Log in
+        </button>
+      </div>
+    </form>
+  );
+}
+
 function LogIn({ members }: { members: Member[] }) {
   if (members.length === 0) {
     return (
@@ -289,7 +425,7 @@ function LogIn({ members }: { members: Member[] }) {
             type="button"
             className="settings-row"
             onClick={async () => {
-              const result = await community.signIn(member.id);
+              const result = await community.signIn({ memberId: member.id });
               showToast(result.ok ? `Welcome back, ${member.name}` : result.error);
             }}
           >

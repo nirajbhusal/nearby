@@ -37,10 +37,15 @@ jobs:
         env:
           DATABASE_URL: file:./prisma/dev.db
 
+      # Shared accounts and posts switch on when both repository variables are set
+      # (Settings, Secrets and variables, Actions, Variables). Leave them unset to keep
+      # everything on the device. Use the publishable key only, never a secret key.
       - name: Build static export
         run: npm run build
         env:
           DATABASE_URL: file:./prisma/dev.db
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_KEY }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

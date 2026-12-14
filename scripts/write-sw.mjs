@@ -1,4 +1,4 @@
-import { readdirSync, statSync, writeFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -35,8 +35,17 @@ const shell = [
   "apple-touch-icon.png",
 ];
 
+// The Supabase library is used only when shared accounts are on. Without them,
+// it is left out of the files a phone downloads ahead of time.
+const backendOn = Boolean((process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").trim() && (process.env.NEXT_PUBLIC_SUPABASE_KEY ?? "").trim());
+
+function isBackendLibrary(file) {
+  return file.endsWith(".js") && readFileSync(file, "utf8").includes("GoTrueClient");
+}
+
 const urls = new Set(shell.map((file) => `/nearby/${file}`));
 for (const file of walk(join(outDir, "_next/static"))) {
+  if (!backendOn && isBackendLibrary(file)) continue;
   const rel = file.slice(outDir.length).replaceAll("\\", "/");
   urls.add(`/nearby/${rel}`);
 }

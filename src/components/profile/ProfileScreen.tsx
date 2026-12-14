@@ -4,6 +4,7 @@ import { SiteLink as Link } from "@/components/SiteLink";
 import { useSyncExternalStore, useState } from "react";
 import { BookOpen, ChevronLeft, ChevronRight, Compass, Download, Info, Share, User } from "lucide-react";
 import { CommunityCard } from "@/components/community/CommunityCard";
+import { community } from "@/lib/community/backend";
 import { useInstallOffer } from "@/components/InstallPrompt";
 import { ThemeChoiceControl } from "@/components/ThemeToggle";
 import { PeekEmpty } from "@/components/peek/Peek";
@@ -202,7 +203,11 @@ export function ProfileScreen() {
       <SettingsGroup />
 
       <footer className="profile-signin-block">
-        <p>Saved on this device. Sync between phones comes with Nearby accounts.</p>
+        <p>
+          {community.kind === "hosted"
+            ? "Your profile settings and saved items stay on this device. Posts and reviews go with your Nearby account."
+            : "Saved on this device. Sync between phones comes with Nearby accounts."}
+        </p>
       </footer>
     </main>
   );

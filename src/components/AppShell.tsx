@@ -27,6 +27,7 @@ import { toHref } from "@/components/SiteLink";
 import { IntroSplash } from "@/components/motion/IntroSplash";
 import { ToastHost } from "@/components/motion/ToastHost";
 import { SettingsMenu, ThemeSync, ThemeToggle } from "@/components/ThemeToggle";
+import { community } from "@/lib/community/backend";
 import { profileInitial } from "@/lib/local-profile";
 import { useProfile } from "@/lib/profile-store";
 import { isChargeRoute, isFoodRoute, moreActive, normalizeRoute, pageTitle, tabActive } from "@/lib/route-chrome";
@@ -93,6 +94,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setMore(false);
   }, [path]);
+
+  // Shared posts and accounts load once the page is up. Nothing runs while they are kept on the device.
+  useEffect(() => {
+    const timer = window.setTimeout(() => community.start?.(), 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <>
