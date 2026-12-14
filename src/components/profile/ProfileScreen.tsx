@@ -3,6 +3,7 @@
 import { SiteLink as Link } from "@/components/SiteLink";
 import { useSyncExternalStore, useState } from "react";
 import { BookOpen, ChevronLeft, ChevronRight, Compass, Download, Info, Share, User } from "lucide-react";
+import { CommunityCard } from "@/components/community/CommunityCard";
 import { useInstallOffer } from "@/components/InstallPrompt";
 import { ThemeChoiceControl } from "@/components/ThemeToggle";
 import { PeekEmpty } from "@/components/peek/Peek";
@@ -121,6 +122,8 @@ export function ProfileScreen() {
         </a>
       </header>
 
+      <CommunityCard />
+
       <section className="settings-group" aria-labelledby="profile-ev">
         <h2 id="profile-ev">My EV</h2>
         <div className="settings-list">
@@ -199,10 +202,7 @@ export function ProfileScreen() {
       <SettingsGroup />
 
       <footer className="profile-signin-block">
-        <p>Saved on this device. Sign-in and sync coming soon.</p>
-        <button type="button" className="btn-secondary profile-signin" disabled>
-          Sign in (coming soon)
-        </button>
+        <p>Saved on this device. Sync between phones comes with Nearby accounts.</p>
       </footer>
     </main>
   );

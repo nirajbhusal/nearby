@@ -29,6 +29,9 @@ export function pageTitle(pathname: string): string {
   if (path.startsWith("/learn")) return "Learn AI";
   if (path.startsWith("/nomad/pokhara")) return "Pokhara";
   if (path.startsWith("/nomad")) return "Digital nomads";
+  if (path.startsWith("/feed")) return "Nearby now";
+  if (path.startsWith("/best")) return "Best of nearby";
+  if (path.startsWith("/join")) return "Join Nearby";
   if (path.startsWith("/profile")) return "Profile";
   if (path.startsWith("/about")) return "About";
   return "Nearby";
@@ -43,5 +46,5 @@ export function tabActive(pathname: string, href: string): boolean {
 }
 
 export function moreActive(pathname: string): boolean {
-  return ["/learn", "/nomad", "/profile", "/about"].some((href) => tabActive(pathname, href));
+  return ["/best", "/jobs", "/learn", "/nomad", "/join", "/profile", "/about"].some((href) => tabActive(pathname, href));
 }

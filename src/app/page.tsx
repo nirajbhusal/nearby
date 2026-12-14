@@ -3,6 +3,8 @@ import { HomePeek } from "@/components/peek/Peek";
 import { DayGreeting } from "@/components/home/DayGreeting";
 import { NepalClock } from "@/components/home/NepalClock";
 import { toHref } from "@/components/SiteLink";
+import { BEST_LISTS } from "@/lib/community/best";
+import { NEARBY_GROUPS } from "@/lib/community/groups";
 import { evIndex } from "@/lib/nepal/ev";
 import { foodPlaces } from "@/lib/nepal/food";
 import { eventTiming, nepalEvents } from "@/lib/nepal/events";
@@ -14,7 +16,7 @@ import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta(
   "Nearby · All within reach",
-  "Charging stations, cafés and food, tech jobs, tech events, places to learn AI, and digital nomads.",
+  "What is happening near you in Nepal: posts by neighbourhood, cafés and food with reviews, best-of lists, events, charging stations, tech jobs and more.",
   "/",
 );
 
@@ -32,8 +34,10 @@ export default function HomePage() {
   const learn = learnPlaces.length;
   const cities = nomadCities.length;
   const sections = [
-    { href: "/charge", name: "Charging stations", count: chargers, meta: noun(chargers, "charger", "chargers"), art: "charge" },
+    { href: "/feed", name: "Nearby now", count: NEARBY_GROUPS.length, meta: "neighbourhood groups", art: "feed" },
     { href: "/food", name: "Cafés & food", count: foodPlaces.length, meta: noun(foodPlaces.length, "place", "places"), art: "food" },
+    { href: "/best", name: "Best of nearby", count: BEST_LISTS.length, meta: "lists, ranked by reviews", art: "best" },
+    { href: "/charge", name: "Charging stations", count: chargers, meta: noun(chargers, "charger", "chargers"), art: "charge" },
     { href: "/jobs", name: "Tech jobs", count: roles, meta: noun(roles, "open role", "open roles"), art: "jobs" },
     { href: "/events", name: "Tech events", count: events, meta: noun(events, "coming up", "coming up"), art: "events" },
     { href: "/learn", name: "Learn AI", count: learn, meta: noun(learn, "place", "places"), art: "learn" },

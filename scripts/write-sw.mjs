@@ -17,6 +17,9 @@ const shell = [
   "index.html",
   "charge/index.html",
   "food/index.html",
+  "feed/index.html",
+  "best/index.html",
+  "join/index.html",
   "jobs/index.html",
   "learn/index.html",
   "events/index.html",
@@ -38,7 +41,7 @@ for (const file of walk(join(outDir, "_next/static"))) {
   urls.add(`/nearby/${rel}`);
 }
 
-const body = `const CACHE = "nearby-shell-v5";
+const body = `const CACHE = "nearby-shell-v6";
 const PRECACHE = ${JSON.stringify([...urls], null, 2)};
 
 self.addEventListener("install", (event) => {

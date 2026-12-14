@@ -10,7 +10,9 @@ import {
   Compass,
   Ellipsis,
   House,
+  MessageCircle,
   PanelLeft,
+  Trophy,
   User,
   Utensils,
   Zap,
@@ -32,20 +34,23 @@ import { sidebarRailNow, subscribeSidebar, writeSidebarRail } from "@/lib/sideba
 
 const NAV = [
   { href: "/", label: "Home", icon: House },
-  { href: "/charge", label: "Charging stations", icon: Zap },
+  { href: "/feed", label: "Nearby now", icon: MessageCircle },
   { href: "/food", label: "Cafés & food", icon: Utensils },
+  { href: "/best", label: "Best of nearby", icon: Trophy },
+  { href: "/charge", label: "Charging stations", icon: Zap },
   { href: "/jobs", label: "Tech jobs", icon: Briefcase },
   { href: "/events", label: "Tech events", icon: Calendar },
   { href: "/learn", label: "Learn AI", icon: BookOpen },
   { href: "/nomad", label: "Digital nomads", icon: Compass },
 ] as const;
 
+/** Phone tabs lead with what is happening nearby. Jobs moved into More to make room. */
 const TABS = [
   { href: "/", label: "Home", icon: House },
-  { href: "/charge", label: "Charging", icon: Zap },
+  { href: "/feed", label: "Nearby", icon: MessageCircle },
   { href: "/food", label: "Food", icon: Utensils },
-  { href: "/jobs", label: "Jobs", icon: Briefcase },
   { href: "/events", label: "Events", icon: Calendar },
+  { href: "/charge", label: "Charging", icon: Zap },
 ] as const;
 
 function subscribeLocation(onStoreChange: () => void) {
@@ -188,6 +193,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <BrandEyes />
               </a>
             </div>
+            <a className="nav-row" href={toHref("/best")} onClick={() => setMore(false)}>
+              <Trophy size={18} strokeWidth={1.5} aria-hidden />
+              <span>Best of nearby</span>
+            </a>
+            <a className="nav-row" href={toHref("/jobs")} onClick={() => setMore(false)}>
+              <Briefcase size={18} strokeWidth={1.5} aria-hidden />
+              <span>Tech jobs</span>
+            </a>
             <a className="nav-row" href={toHref("/learn")} onClick={() => setMore(false)}>
               <BookOpen size={18} strokeWidth={1.5} aria-hidden />
               <span>Learn AI</span>
