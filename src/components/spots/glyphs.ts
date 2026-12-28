@@ -78,7 +78,7 @@ const PIZZA = /pizza|italian|concerto|roadhouse/i;
 /** A closer drawing when the name gives the place away. */
 const BY_NAME: [RegExp, GlyphId][] = [
   [/stupa|durbar square|temple|buddha park/i, "stupa"],
-  [/cocktail|bitters|purple|roof/i, "cocktail"],
+  [/cocktail|bitters|roof/i, "cocktail"],
   [/paraglid/i, "glider"],
   [/skate/i, "skate"],
   [/kart/i, "kart"],
