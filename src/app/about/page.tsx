@@ -1,55 +1,52 @@
-import type { Metadata } from "next";
 import { SiteLink as Link } from "@/components/SiteLink";
-import { BrandEyes } from "@/components/brand/Logo";
+import { BrandMark } from "@/components/brand/Logo";
 import { pageMeta } from "@/lib/site";
+import { BUCKETS } from "@/lib/spots/buckets";
+import { SPOTS } from "@/lib/spots/data";
 
 export const metadata = pageMeta(
-  "About — Nearby · All within reach",
-  "Nearby is a Nepal-only guide to EV charging, tech jobs, AI learning, events, and working from Kathmandu or Pokhara.",
+  "About · Nearby",
+  "Nearby is the going-out guide to Kathmandu and Pokhara: where to eat, hang out, live and have fun.",
   "/about",
 );
 
 export default function AboutPage() {
   return (
     <main className="page-wrap about-wrap">
-      <header className="page-hero">
-        <p className="eyebrow">About</p>
-        <h1 className="font-display page-title">Nearby, for Nepal</h1>
-        <BrandEyes className="hero-mark" title="Nearby" />
+      <header>
+        <BrandMark className="is-hero" title="Nearby" />
+        <h1 className="shout page-title">Less scrolling. More going.</h1>
       </header>
       <div className="prose">
         <p>
-          Nearby helps you find an EV charger in Nepal, check whether it looks
-          usable, and start navigation. The same app lists tech jobs, places to
-          learn AI, tech events, and a short digital-nomad page for Kathmandu
-          and Pokhara.
+          Nearby is for the bit where someone texts &ldquo;what are we doing?&rdquo; and nobody answers. It&rsquo;s {SPOTS.length} places
+          across Kathmandu and Pokhara, sorted by what you&rsquo;re up for: eat, hang out, live or play.
         </p>
         <p>
-          The lists are curated. Each record traces back to a public directory
-          or an official page, and the useful ones link through. The set was
-          compiled on 26 Sep 2026. It is not a field visit: chargers move, roles
-          close, and class dates change. Where a station does not say it is
-          public, Nearby says so and asks you to call ahead.
+          The face is a marigold. It&rsquo;s the flower Nepal strings up over doors, cars and dogs whenever there&rsquo;s something to
+          celebrate, which is often.
+        </p>
+        <h2 className="shout">Where it all comes from</h2>
+        <p>
+          We picked the places by hand from OpenStreetMap, and took the details for places to live from their own websites. The hangouts and
+          fun were last pulled on 28 December 2026, the food and places to live in September 2026. We haven&rsquo;t knocked on every door,
+          so check before a big trip. The flyers are drawings, not photos of the venue.
         </p>
         <p>
-          Map tiles are © OpenStreetMap contributors, via OpenFreeMap. The
-          country outline and the seven province lines are the Survey Department
-          of Nepal map issued on 18 May 2020, including Lipulekh, Kalapani and
-          Limpiyadhura. OpenStreetMap’s own country line is not drawn. Each
-          charger keeps the province named in its public directory. Station
-          coordinates come from public operator directories and OpenStreetMap. Company offices are
-          a building or street point, an area, or still the city centre. The
-          jobs map marks which. Nomad stays, areas, and figures are credited
-          on the city page, each with the date it was current.
+          Festival dates come from published calendars, and each one links to its source. Some follow the moon and get confirmed late, so
+          we say when a date could still move.
+        </p>
+        <p>
+          Maps are © OpenStreetMap contributors, served by OpenFreeMap. The country outline and province lines follow the Survey Department
+          of Nepal map issued on 18 May 2020, including Lipulekh, Kalapani and Limpiyadhura.
         </p>
       </div>
-      <p className="link-row">
-        <Link href="/charge" className="btn-primary">
-          Open the charger map
-        </Link>
-        <Link href="/" className="btn-secondary">
-          Home
-        </Link>
+      <p className="lost-links">
+        {BUCKETS.map((bucket) => (
+          <Link key={bucket.id} className="chip" data-bucket={bucket.id} href={bucket.href}>
+            {bucket.label}
+          </Link>
+        ))}
       </p>
     </main>
   );

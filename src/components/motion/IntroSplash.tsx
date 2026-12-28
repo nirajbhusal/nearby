@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { BrandMark } from "@/components/brand/Logo";
+import { SITE_TAGLINE } from "@/lib/site";
 
 /** Visual only. Pointers pass through, and the first tap ends the intro. */
 export function IntroSplash() {
@@ -21,20 +23,9 @@ export function IntroSplash() {
 
   return (
     <div className="intro-splash" aria-hidden="true">
-      <svg className="intro-eyes" viewBox="0 0 26 16" aria-hidden="true">
-        <g className="intro-eye peek-eye">
-          <rect width="10" height="16" rx="5" />
-          <circle className="peek-glint" cx="6.7" cy="4.3" r="1.45" />
-        </g>
-        <g transform="translate(16 0)">
-          <g className="intro-eye peek-eye">
-            <rect width="10" height="16" rx="5" />
-            <circle className="peek-glint" cx="6.7" cy="4.3" r="1.45" />
-          </g>
-        </g>
-      </svg>
-      <p className="intro-word">Nearby</p>
-      <p className="intro-tag">All within reach.</p>
+      <BrandMark className="intro-mark" />
+      <p className="intro-word">nearby</p>
+      <p className="intro-tag">{SITE_TAGLINE}</p>
     </div>
   );
 }

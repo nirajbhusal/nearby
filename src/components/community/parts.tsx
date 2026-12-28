@@ -68,8 +68,8 @@ export function DeviceNote() {
   if (community.kind !== "device") return null;
   return (
     <p className="cm-note" role="note">
-      <strong>Early version.</strong> Posts, likes and reviews stay on this phone for now. Other people will see them once
-      Nearby accounts are switched on.
+      <strong>Early days.</strong> Posts, likes and reviews stay on this phone for now. Your friends will see them once Nearby
+      accounts switch on.
     </p>
   );
 }
@@ -78,10 +78,10 @@ export function JoinPrompt({ action, next }: { action: string; next: string }) {
   return (
     <div className="cm-join-prompt">
       <p>
-        <strong>Sign up to {action}.</strong> A name and a username is all it takes.
+        <strong>Want to {action}?</strong> Grab a username and you&rsquo;re in.
       </p>
       <a className="btn-primary" href={toHref(`/join?next=${encodeURIComponent(next)}`)}>
-        Sign up
+        Join in
       </a>
     </div>
   );

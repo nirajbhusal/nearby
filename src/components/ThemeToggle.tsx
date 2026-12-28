@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Check, Moon, Settings, Sun } from "lucide-react";
+import { Moon, Settings, Sun } from "lucide-react";
 import { applyThemeChoice, useThemeChoice, useProfile, useUnits, writeProfile, writeUnits } from "@/lib/profile-store";
-import { HOME_CITY_OPTIONS, type ThemeChoice } from "@/lib/local-profile";
+import { homeCityId, type ThemeChoice } from "@/lib/local-profile";
+import { CITIES } from "@/lib/spots/buckets";
 import { paintTheme } from "@/lib/tod";
 
 const CHOICES: { id: ThemeChoice; label: string }[] = [
-  { id: "system", label: "System" },
-  { id: "light", label: "Light" },
-  { id: "dark", label: "Dark" },
+  { id: "system", label: "Match my phone" },
+  { id: "light", label: "Day" },
+  { id: "dark", label: "Night" },
 ];
 
 function currentChoice(choice: ThemeChoice): "system" | "light" | "dark" {
@@ -57,7 +58,7 @@ export function ThemeToggle() {
       aria-label={light ? "Switch to dark" : "Switch to light"}
       onClick={() => applyThemeChoice(light ? "dark" : "light")}
     >
-      <Icon size={18} strokeWidth={1.5} aria-hidden />
+      <Icon size={18} strokeWidth={2.2} aria-hidden />
     </button>
   );
 }
@@ -95,7 +96,7 @@ export function SettingsMenu() {
         aria-label="Settings"
         onClick={() => setOpen((value) => !value)}
       >
-        <Settings size={18} strokeWidth={1.5} aria-hidden />
+        <Settings size={18} strokeWidth={2.2} aria-hidden />
         <span>Settings</span>
       </button>
       {open ? (
@@ -109,42 +110,25 @@ export function SettingsMenu() {
               mi
             </button>
           </div>
-          <p className="settings-pop-label">Default place</p>
-          <button
-            type="button"
-            role="radio"
-            aria-checked={profile.homeCity == null}
-            onClick={() => writeProfile({ ...profile, homeCity: null })}
-          >
-            <span>Kathmandu area</span>
-            {profile.homeCity == null ? <Check size={16} strokeWidth={2} aria-hidden /> : <span className="theme-check-gap" aria-hidden />}
-          </button>
-          {HOME_CITY_OPTIONS.map((city) => {
-            const on = profile.homeCity === city;
-            return (
-              <button
-                key={city}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() => writeProfile({ ...profile, homeCity: city })}
-              >
-                <span>{city}</span>
-                {on ? <Check size={16} strokeWidth={2} aria-hidden /> : <span className="theme-check-gap" aria-hidden />}
+          <p className="settings-pop-label">Your city</p>
+          <div className="settings-pop-row" role="group" aria-label="Your city">
+            {CITIES.map((city) => (
+              <button key={city.id} type="button" aria-pressed={homeCityId(profile) === city.id} onClick={() => writeProfile({ ...profile, homeCity: city.label })}>
+                {city.label}
               </button>
-            );
-          })}
+            ))}
+          </div>
         </div>
       ) : null}
     </div>
   );
 }
 
-export function ThemeChoiceControl({ compact = false }: { compact?: boolean }) {
+export function ThemeChoiceControl() {
   const choice = useThemeChoice();
   const current = choice === "auto" ? "system" : choice;
   return (
-    <div className={compact ? "segment segment-compact segment-theme" : "segment segment-theme"} role="group" aria-label="Theme">
+    <div className="seg" role="group" aria-label="Theme">
       {CHOICES.map((item) => (
         <button
           key={item.id}

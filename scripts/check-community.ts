@@ -27,7 +27,7 @@ import {
   toggleLike,
 } from "../src/lib/community/logic";
 import { EMPTY_COMMUNITY, type CommunityState } from "../src/lib/community/types";
-import { foodPlaces } from "../src/lib/nepal/food";
+import { SPOTS } from "../src/lib/spots/data";
 
 const t0 = new Date("2026-12-14T06:00:00Z");
 const at = (minutes: number) => new Date(t0.getTime() + minutes * 60_000);
@@ -95,7 +95,7 @@ assert.equal(signIn(state, "nobody").ok, false);
 
 // Reviews and ranking
 const momo = bestList("momo");
-const momoPlaces = foodPlaces.filter((place) => place.city !== "Pokhara" && momo.candidate(place));
+const momoPlaces = SPOTS.filter((place) => place.city === "kathmandu" && momo.candidate(place));
 assert.ok(momoPlaces.length >= 3, "at least three momo places in Kathmandu Valley");
 const [first, second] = momoPlaces;
 assert.equal(saveReview(state, { placeId: first.id, stars: 0 }, "r0", at(8)).ok, false, "stars are required");
@@ -122,12 +122,19 @@ assert.deepEqual(ranking.ranked.map((row) => row.rank), [1, 2]);
 assert.equal(ranking.unrated.length, momoPlaces.length - 2);
 assert.ok(ranking.unrated.every((row) => row.rank === null), "unrated places get no rank");
 const hangouts = rankList(bestList("hangout"), "kathmandu", scores);
-assert.deepEqual(hangouts.ranked.map((row) => row.place.id), [first.id], "hangouts come only from review tags");
-assert.equal(hangouts.unrated.length, 0);
+assert.deepEqual(hangouts.ranked.map((row) => row.place.id), [first.id], "a food place joins the hangout list through review tags");
+assert.ok(hangouts.unrated.length > 0 && hangouts.unrated.every((row) => row.place.bucket === "hangout"), "only hang-out places wait there unrated");
+const bar = SPOTS.find((place) => place.bucket === "hangout" && place.city === "kathmandu");
+assert.ok(bar);
+const withBar = must(saveReview(state, { placeId: bar.id, stars: 4 }, "r4", at(12))).state;
+assert.deepEqual(
+  rankList(bestList("hangout"), "kathmandu", scorePlaces(withBar)).ranked.map((row) => row.place.id),
+  [first.id, bar.id],
+  "a hang-out place ranks on stars alone, after tagged ones",
+);
 assert.equal(rankList(momo, "pokhara", scores).ranked.length, 0);
 assert.equal(placeReviews(state, first.id).length, 2);
 for (const list of BEST_LISTS) {
-  if (list.id === "hangout") continue;
   for (const city of ["kathmandu", "pokhara"] as const) {
     const rows = rankList(list, city, new Map());
     assert.equal(rows.ranked.length, 0, `${list.id} has no ranking without reviews`);

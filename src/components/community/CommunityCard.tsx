@@ -17,7 +17,7 @@ export function CommunityCard() {
 
   return (
     <section className="settings-group" aria-labelledby="profile-community">
-      <h2 id="profile-community">Nearby community</h2>
+      <h2 id="profile-community">Your crew</h2>
       <div className="settings-list">
         {member ? (
           <a className="settings-row" href={toHref("/join")}>
@@ -36,8 +36,8 @@ export function CommunityCard() {
           <a className="settings-row" href={toHref("/join?next=%2Fprofile")}>
             <UserPlus size={20} strokeWidth={1.9} aria-hidden />
             <span className="settings-copy">
-              <strong>Sign up or log in</strong>
-              <small>Post, like and review places near you</small>
+              <strong>Join in or log in</strong>
+              <small>Post, like and rate the places you love</small>
             </span>
             <ChevronRight size={18} aria-hidden />
           </a>
@@ -45,16 +45,16 @@ export function CommunityCard() {
         <a className="settings-row" href={toHref("/feed")}>
           <MessageCircle size={20} strokeWidth={1.9} aria-hidden />
           <span className="settings-copy">
-            <strong>Nearby now</strong>
-            <small>Posts by neighbourhood</small>
+            <strong>The buzz</strong>
+            <small>What your neighbourhood is up to</small>
           </span>
           <ChevronRight size={18} aria-hidden />
         </a>
         <a className="settings-row" href={toHref("/best")}>
           <Trophy size={20} strokeWidth={1.9} aria-hidden />
           <span className="settings-copy">
-            <strong>Best of nearby</strong>
-            <small>Best momo, coffee and hangouts</small>
+            <strong>Top picks</strong>
+            <small>Best momo, best hangouts, best everything</small>
           </span>
           <ChevronRight size={18} aria-hidden />
         </a>

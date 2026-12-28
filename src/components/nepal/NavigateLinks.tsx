@@ -46,14 +46,11 @@ export function DirectionsLink({
   lat,
   lng,
   name = "Destination",
-  compact = false,
   search = null,
 }: {
   lat: number;
   lng: number;
   name?: string;
-  prominent?: boolean;
-  compact?: boolean;
   /** When set, directions search for this place instead of routing to coordinates. */
   search?: string | null;
 }) {
@@ -61,50 +58,22 @@ export function DirectionsLink({
   const href = search ? directionsSearchHref(search, platform) : directionsHref(lat, lng, name, platform);
   const google = search ? googleMapsSearch(search) : googleMapsDir(lat, lng);
   const external = platform === "desktop";
-  if (compact) {
-    return (
-      <a
-        className="icon-btn directions-icon"
-        href={href}
-        aria-label={`Directions to ${name}`}
-        target={external ? "_blank" : undefined}
-        rel={external ? "noopener noreferrer" : undefined}
-      >
-        <Navigation size={18} strokeWidth={1.5} aria-hidden />
-      </a>
-    );
-  }
   return (
     <div className="directions">
       <a
-        className="btn-primary"
+        className="btn-secondary"
         href={href}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
       >
-        Directions
+        <Navigation size={18} strokeWidth={2.4} aria-hidden />
+        Take me there
       </a>
       {platform !== "desktop" ? (
-        <a className="text-btn" href={google} target="_blank" rel="noopener noreferrer">
+        <a className="btn-secondary" href={google} target="_blank" rel="noopener noreferrer">
           Google Maps
         </a>
       ) : null}
     </div>
   );
-}
-
-/** @deprecated Use DirectionsLink. Kept so older call sites stay a single link. */
-export function NavigateLinks({
-  lat,
-  lng,
-  name,
-  search = null,
-}: {
-  lat: number;
-  lng: number;
-  prominent?: boolean;
-  name?: string;
-  search?: string | null;
-}) {
-  return <DirectionsLink lat={lat} lng={lng} name={name} search={search} />;
 }

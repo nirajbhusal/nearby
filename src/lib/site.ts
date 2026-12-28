@@ -2,13 +2,19 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://nirajbhusal.github.io/nearby";
 export const SITE_NAME = "Nearby";
-export const SITE_TAGLINE = "All within reach.";
-export const SITE_TITLE = "Nearby · All within reach";
-/** Search and share text. The visible tagline does not repeat the country. */
+export const SITE_TAGLINE = "Go where it's happening.";
+export const SITE_TITLE = "Nearby · Go where it's happening";
+/** Search and share text. */
 export const SITE_DESCRIPTION =
-  "Nearby is a guide to charging stations, cafés and food, tech jobs, tech events, places to learn AI, and digital nomads.";
+  "Places to eat, hang out, live and have fun near you in Kathmandu and Pokhara. Close the laptop, text the group, get out there.";
 
-const OG_IMAGE = `${SITE_URL}/og.png?v=eyes`;
+/** Bump when the brand images change, so browsers fetch them again. */
+const ART = "marigold";
+const OG_IMAGE = `${SITE_URL}/og.png?v=${ART}`;
+
+export function brandAsset(path: string): string {
+  return `/nearby/${path}?v=${ART}`;
+}
 
 export function pageMeta(title: string, description: string, path = "/"): Metadata {
   const url = `${SITE_URL}${path.endsWith("/") ? path : `${path}/`}`;
