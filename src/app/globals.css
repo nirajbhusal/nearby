@@ -599,7 +599,7 @@ html[data-intro="play"] .intro-splash {
   .ticket-stub .glyph { width: 92px; }
   .ticket-body { padding: 26px 30px; font-size: 19px; }
   .dealer { padding: 30px; }
-  .dealer-head { grid-template-columns: 1fr auto; align-items: end; }
+  .dealer-head { grid-template-columns: 1fr; align-items: start; }
   .dealer-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 24px 0; }
   .dealer-cards a { grid-template-columns: 1fr; align-content: start; row-gap: 4px; padding: 14px 14px 18px; }
   .dealer-cards .flyer { grid-row: auto; width: 100%; margin-bottom: 10px; aspect-ratio: 1.25; }
@@ -650,8 +650,8 @@ body:has(.spot-stage) { height: 100dvh; overflow: hidden; }
 .spot-head { display: grid; gap: 12px; flex: none; padding: 0 16px 12px; }
 .spot-shout .shout { font-size: 42px; }
 .spot-shout p { margin: 5px 0 0; color: var(--soft); font-size: 15px; font-weight: 600; }
-.spot-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
-.dest-row { min-width: 0; }
+.spot-controls { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+.dest-row { min-width: 0; width: 100%; }
 .spot-page .dest-row, .spot-panel .dest-row, .cm-page .dest-row, .dealer .dest-row, .settings-stack .dest-row, .theme-popover .dest-row { margin: 0; padding: 0; }
 .theme-popover { max-width: min(92vw, 360px); }
 .theme-popover .dest-row { max-width: 100%; }
@@ -734,7 +734,7 @@ body:has(.spot-stage) { height: 100dvh; overflow: hidden; }
 @media (min-width: 1024px) {
   .spot-stage { height: 100dvh; }
   .spot-panel, .spot-panel[data-snap] { inset: 20px auto 20px 20px; width: 430px; height: auto; border-radius: 30px; box-shadow: var(--shade); }
-  .sheet-handle, .view-switch, .map-list-switch { display: none; }
+  .sheet-handle, .view-switch, .map-list-switch, .spot-controls { display: none; }
   .spot-head { padding-top: 22px; }
   .spot-shout .shout { font-size: 50px; }
   .spot-panel[data-mode="place"] .sheet-body { padding-top: 12px; }

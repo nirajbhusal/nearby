@@ -198,14 +198,12 @@ export function SpotExplorer({ bucket }: { bucket: Bucket }) {
           {countNoun(info, spots.length)} {state.near && state.lat != null ? "around you" : cityId === "all" ? "across every destination" : `in ${city.label}`}, closest first
         </p>
       </div>
-      <div className="spot-controls">
-        <DestinationPicker
-          includeAll
-          value={cityId}
-          onChange={(city) => replace({ city, id: null, lat: null, lng: null, near: false })}
-        />
-        {viewSwitch}
-      </div>
+      <DestinationPicker
+        includeAll
+        value={cityId}
+        onChange={(city) => replace({ city, id: null, lat: null, lng: null, near: false })}
+      />
+      <div className="spot-controls">{viewSwitch}</div>
     </div>
   );
 
