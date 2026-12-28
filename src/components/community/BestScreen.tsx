@@ -40,7 +40,7 @@ export function BestScreen() {
             <h1 className="shout page-title">Top picks</h1>
             <p className="lede">The best of everything nearby, ranked by people who actually went.</p>
           </div>
-          <Glyph id="stupa" className="page-art" />
+          <Glyph id="momo" className="page-art" />
         </div>
       </header>
 
