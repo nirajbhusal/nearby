@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronRight, Download, Info, Share, User } from "lucide-react";
+import { ChevronRight, Download, Info, Moon, Ruler, Share, Trash2, User } from "lucide-react";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { CommunityCard } from "@/components/community/CommunityCard";
 import { useInstallOffer } from "@/components/InstallPrompt";
@@ -20,11 +20,11 @@ export function ProfileScreen() {
 
   return (
     <main className="page-wrap profile-page">
-      <header className="profile-head">
+      <header className="profile-card">
         <span className="avatar-face avatar-lg" style={{ background: profile.color }} aria-hidden>
           {initial || <User size={34} strokeWidth={2.4} />}
         </span>
-        <div>
+        <div className="profile-card-copy">
           <h1 className="shout page-title">{profile.name.trim() || "Hey, you"}</h1>
           <p className="lede">Your plans, your crew, your settings.</p>
         </div>
@@ -66,7 +66,7 @@ export function ProfileScreen() {
           </div>
           <div className="settings-row settings-stack">
             <strong>Your city</strong>
-            <div className="seg" role="group" aria-label="Your city">
+            <div className="seg seg-fill" role="group" aria-label="Your city">
               {CITIES.map((city) => (
                 <button
                   key={city.id}
@@ -99,14 +99,16 @@ function Plans() {
     <section id="saved" className="settings-group" aria-labelledby="profile-plans">
       <h2 id="profile-plans">Your plans</h2>
       {saved.length === 0 ? (
-        <PeekEmpty>
-          <p>
-            <strong>No plans yet?</strong> Tap &ldquo;I&rsquo;m in&rdquo; on any place and it lands here.
-          </p>
-          <Link className="btn-primary" href="/">
-            Find something to do
-          </Link>
-        </PeekEmpty>
+        <div className="settings-list settings-empty">
+          <PeekEmpty>
+            <p>
+              <strong>No plans yet?</strong> Tap &ldquo;I&rsquo;m in&rdquo; on any place and it lands here.
+            </p>
+            <Link className="btn-primary" href="/">
+              Find something to do
+            </Link>
+          </PeekEmpty>
+        </div>
       ) : null}
       {BUCKETS.map((bucket) => {
         const rows = saved.filter((item) => item.kind === bucket.id);
@@ -120,15 +122,16 @@ function Plans() {
               {rows.map((item) => {
                 const spot = spotById(item.id);
                 return (
-                  <div key={item.id} className="settings-row">
+                  <div key={item.id} className="settings-row plan-row">
                     <Link href={item.href} className="spot-open">
-                      {spot ? <SpotFlyer spot={spot} className="is-small" /> : null}
+                      {spot ? <SpotFlyer spot={spot} className="is-thumb" /> : <span className="flyer is-thumb" data-bucket={item.kind} />}
                       <span className="settings-copy">
                         <strong>{item.title}</strong>
                         {item.subtitle ? <small>{item.subtitle}</small> : null}
                       </span>
+                      <ChevronRight size={18} strokeWidth={2.2} aria-hidden />
                     </Link>
-                    <button type="button" className="text-btn" aria-label={`I'm out of ${item.title}`} onClick={() => toggleSaved(item)}>
+                    <button type="button" className="plan-out" aria-label={`I'm out of ${item.title}`} onClick={() => toggleSaved(item)}>
                       I&rsquo;m out
                     </button>
                   </div>
@@ -152,12 +155,22 @@ function SettingsGroup() {
       <h2 id="profile-settings">Settings</h2>
       <div className="settings-list">
         <div className="settings-row settings-stack">
-          <strong>Lights</strong>
+          <span className="settings-label">
+            <span className="settings-icon" aria-hidden>
+              <Moon size={18} strokeWidth={2.2} />
+            </span>
+            <strong>Lights</strong>
+          </span>
           <ThemeChoiceControl />
         </div>
         <div className="settings-row settings-stack">
-          <strong>Distance</strong>
-          <div className="seg" role="group" aria-label="Distance units">
+          <span className="settings-label">
+            <span className="settings-icon" aria-hidden>
+              <Ruler size={18} strokeWidth={2.2} />
+            </span>
+            <strong>Distance</strong>
+          </span>
+          <div className="seg seg-fill" role="group" aria-label="Distance units">
             <button type="button" aria-pressed={units === "km"} onClick={() => writeUnits("km")}>
               Kilometres
             </button>
@@ -168,15 +181,20 @@ function SettingsGroup() {
         </div>
         {install.mode === "prompt" ? (
           <button type="button" className="settings-row" onClick={() => void install.install()}>
-            <Download size={20} strokeWidth={2.2} aria-hidden />
+            <span className="settings-icon" aria-hidden>
+              <Download size={18} strokeWidth={2.2} />
+            </span>
             <span className="settings-copy">
               <strong>Put Nearby on your home screen</strong>
               <small>One tap to your next plan</small>
             </span>
+            <ChevronRight size={18} strokeWidth={2.2} aria-hidden />
           </button>
         ) : install.mode === "ios" ? (
           <p className="settings-row">
-            <Share size={20} strokeWidth={2.2} aria-hidden />
+            <span className="settings-icon" aria-hidden>
+              <Share size={18} strokeWidth={2.2} />
+            </span>
             <span className="settings-copy">
               <strong>Put Nearby on your home screen</strong>
               <small>Tap Share, then Add to Home Screen</small>
@@ -184,13 +202,19 @@ function SettingsGroup() {
           </p>
         ) : null}
         <Link className="settings-row" href="/about">
-          <Info size={20} strokeWidth={2.2} aria-hidden />
+          <span className="settings-icon" aria-hidden>
+            <Info size={18} strokeWidth={2.2} />
+          </span>
           <span className="settings-copy">
             <strong>About Nearby</strong>
+            <small>Where the places come from</small>
           </span>
-          <ChevronRight size={18} aria-hidden />
+          <ChevronRight size={18} strokeWidth={2.2} aria-hidden />
         </Link>
         <button type="button" className="settings-row settings-danger" onClick={() => (clearArmed ? clearLocalData() : setClearArmed(true))}>
+          <span className="settings-icon is-danger" aria-hidden>
+            <Trash2 size={18} strokeWidth={2.2} />
+          </span>
           <span className="settings-copy">
             <strong>{clearArmed ? "Yes, clear everything" : "Clear this device"}</strong>
             <small>

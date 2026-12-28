@@ -30,33 +30,39 @@ export function CommunityCard() {
                   .join(" · ")}
               </small>
             </span>
-            <ChevronRight size={18} aria-hidden />
+            <ChevronRight size={18} strokeWidth={2.2} aria-hidden />
           </a>
         ) : (
           <a className="settings-row" href={toHref("/join?next=%2Fprofile")}>
-            <UserPlus size={20} strokeWidth={1.9} aria-hidden />
+            <span className="settings-icon" aria-hidden>
+              <UserPlus size={18} strokeWidth={2.2} />
+            </span>
             <span className="settings-copy">
               <strong>Join in or log in</strong>
               <small>Post, like and rate the places you love</small>
             </span>
-            <ChevronRight size={18} aria-hidden />
+            <ChevronRight size={18} strokeWidth={2.2} aria-hidden />
           </a>
         )}
         <a className="settings-row" href={toHref("/feed")}>
-          <MessageCircle size={20} strokeWidth={1.9} aria-hidden />
+          <span className="settings-icon" aria-hidden>
+            <MessageCircle size={18} strokeWidth={2.2} />
+          </span>
           <span className="settings-copy">
             <strong>The buzz</strong>
             <small>What your neighbourhood is up to</small>
           </span>
-          <ChevronRight size={18} aria-hidden />
+          <ChevronRight size={18} strokeWidth={2.2} aria-hidden />
         </a>
         <a className="settings-row" href={toHref("/best")}>
-          <Trophy size={20} strokeWidth={1.9} aria-hidden />
+          <span className="settings-icon" aria-hidden>
+            <Trophy size={18} strokeWidth={2.2} />
+          </span>
           <span className="settings-copy">
             <strong>Top picks</strong>
             <small>Best momo, best hangouts, best everything</small>
           </span>
-          <ChevronRight size={18} aria-hidden />
+          <ChevronRight size={18} strokeWidth={2.2} aria-hidden />
         </a>
       </div>
     </section>
