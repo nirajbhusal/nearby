@@ -136,7 +136,7 @@ export function SpotExplorer({ bucket }: { bucket: Bucket }) {
   }, []);
 
   function open(id: string) {
-    replace({ id, view: "map", sheet: "half" });
+    replace({ id, sheet: desktop || state.view === "map" ? "half" : null });
   }
 
   function onHandleDown(event: React.PointerEvent<HTMLButtonElement>) {
@@ -174,7 +174,20 @@ export function SpotExplorer({ bucket }: { bucket: Bucket }) {
     else if (dy < -28 || velocity < -0.45) settle(SNAPS[Math.max(0, index - 1)]);
   }
 
-  const listPage = state.view === "list" && !desktop && !selectedSpot;
+  const mobileMap = !desktop && state.view === "map";
+  const listPage = !desktop && !mobileMap && !selectedSpot;
+  const listDetail = !desktop && !mobileMap && Boolean(selectedSpot);
+
+  const viewSwitch = (
+    <button
+      type="button"
+      className="view-switch"
+      onClick={() => replace({ view: mobileMap ? "list" : "map", sheet: mobileMap ? null : selectedSpot ? "half" : null })}
+    >
+      {mobileMap ? <List size={18} strokeWidth={2.2} aria-hidden /> : <MapIcon size={18} strokeWidth={2.2} aria-hidden />}
+      {mobileMap ? "List" : "Map"}
+    </button>
+  );
 
   const head = (
     <div className="spot-head">
@@ -197,10 +210,7 @@ export function SpotExplorer({ bucket }: { bucket: Bucket }) {
             </button>
           ))}
         </div>
-        <button type="button" className="view-switch" onClick={() => replace({ view: listPage ? "map" : "list" })}>
-          {listPage ? <MapIcon size={18} strokeWidth={2.2} aria-hidden /> : <List size={18} strokeWidth={2.2} aria-hidden />}
-          {listPage ? "Map" : "List"}
-        </button>
+        {viewSwitch}
       </div>
     </div>
   );
@@ -244,9 +254,27 @@ export function SpotExplorer({ bucket }: { bucket: Bucket }) {
     );
   }
 
+  if (listDetail && selectedSpot) {
+    return (
+      <main className="spot-page spot-page-detail" data-bucket={bucket}>
+        <div className="spot-detail-bar">
+          {viewSwitch}
+        </div>
+        <SpotDetail
+          spot={selectedSpot}
+          unit={unit}
+          backLabel={info.title}
+          onBack={() => replace({ id: null, sheet: null })}
+        />
+      </main>
+    );
+  }
+
+  const mapOnly = mobileMap && !selectedSpot;
+
   return (
-    <main className="spot-stage" data-bucket={bucket}>
-      <MapBoundary onList={() => replace({ view: "list", id: null })}>
+    <main className={`spot-stage${mobileMap ? " is-map" : ""}`} data-bucket={bucket}>
+      <MapBoundary onList={() => replace({ view: "list", id: null, sheet: null })}>
         <SpotMap
           bucket={bucket}
           spots={mapSpots}
@@ -263,39 +291,47 @@ export function SpotExplorer({ bucket }: { bucket: Bucket }) {
           onLocate={locate}
         />
       </MapBoundary>
-      <section ref={panelRef} className="spot-panel" data-snap={snap} data-mode={selectedSpot ? "place" : "list"} aria-label={selectedSpot?.name ?? info.title}>
-        <button
-          type="button"
-          className="sheet-handle"
-          aria-label={snap === "full" ? "Shrink the list" : "Pull the list up"}
-          onPointerDown={onHandleDown}
-          onPointerMove={onHandleMove}
-          onPointerUp={onHandleUp}
-          onClick={() => {
-            // The browser sends a click after a drag too. That drag already settled the sheet.
-            if (movedRef.current) {
-              movedRef.current = false;
-              return;
-            }
-            settle(SNAPS[(SNAPS.indexOf(snap) + 1) % SNAPS.length]);
-          }}
-        >
-          <span className="sheet-grab" />
-        </button>
-        {selectedSpot ? (
-          <div className="sheet-body" ref={bodyRef}>
-            <SpotDetail spot={selectedSpot} unit={unit} backLabel={info.title} onBack={() => replace({ id: null, sheet: "half" })} />
-          </div>
-        ) : (
-          <>
-            {head}
-            {filters}
+      {mobileMap ? <div className="map-list-switch">{viewSwitch}</div> : null}
+      {mapOnly ? null : (
+        <section ref={panelRef} className="spot-panel" data-snap={snap} data-mode={selectedSpot ? "place" : "list"} aria-label={selectedSpot?.name ?? info.title}>
+          <button
+            type="button"
+            className="sheet-handle"
+            aria-label={snap === "full" ? "Shrink the list" : "Pull the list up"}
+            onPointerDown={onHandleDown}
+            onPointerMove={onHandleMove}
+            onPointerUp={onHandleUp}
+            onClick={() => {
+              // The browser sends a click after a drag too. That drag already settled the sheet.
+              if (movedRef.current) {
+                movedRef.current = false;
+                return;
+              }
+              settle(SNAPS[(SNAPS.indexOf(snap) + 1) % SNAPS.length]);
+            }}
+          >
+            <span className="sheet-grab" />
+          </button>
+          {selectedSpot ? (
             <div className="sheet-body" ref={bodyRef}>
-              {results}
+              <SpotDetail
+                spot={selectedSpot}
+                unit={unit}
+                backLabel={mobileMap ? "Map" : info.title}
+                onBack={() => replace({ id: null, sheet: mobileMap ? "peek" : "half" })}
+              />
             </div>
-          </>
-        )}
-      </section>
+          ) : (
+            <>
+              {head}
+              {filters}
+              <div className="sheet-body" ref={bodyRef}>
+                {results}
+              </div>
+            </>
+          )}
+        </section>
+      )}
     </main>
   );
 }
@@ -421,9 +457,9 @@ function SpotDetail({ spot, unit, backLabel, onBack }: { spot: NearSpot; unit: D
 export function ExplorerFallback({ bucket }: { bucket: Bucket }) {
   const info = bucketInfo(bucket);
   return (
-    <main className="spot-stage" data-bucket={bucket}>
+    <main className="spot-page" data-bucket={bucket}>
       <h1 className="sr-only">{info.title}</h1>
-      <div className="map-skeleton peek-stage" role="status" aria-label={`Loading ${info.title.toLowerCase()}`}>
+      <div className="spot-list-fallback peek-stage" role="status" aria-label={`Loading ${info.title.toLowerCase()}`}>
         <Peek size={84} state="looking" />
       </div>
     </main>

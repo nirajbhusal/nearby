@@ -22,6 +22,13 @@ import type { Bucket } from "@/lib/spots/types";
 
 const BUCKET_ICON: Record<Bucket, typeof House> = { eat: Utensils, hangout: Music, live: KeyRound, play: Ticket };
 
+function scrollHomeIfHere(event: { preventDefault: () => void }) {
+  const path = normalizeRoute(window.location.pathname);
+  if (path !== "/" || window.location.hash) return;
+  event.preventDefault();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 const MAIN = [{ href: "/", label: "Home", icon: House, bucket: undefined }, ...BUCKETS.map((bucket) => ({ href: bucket.href, label: bucket.label, icon: BUCKET_ICON[bucket.id], bucket: bucket.id }))];
 
 const SOCIAL = [
@@ -53,16 +60,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [offline, setOffline] = useState(false);
 
   useEffect(() => {
-    if ("scrollRestoration" in history) history.scrollRestoration = "auto";
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const toTop = (event?: PageTransitionEvent) => {
+      if (event?.persisted) return;
+      const hash = window.location.hash.slice(1);
+      if (hash) {
+        document.getElementById(hash)?.scrollIntoView();
+        return;
+      }
+      window.scrollTo(0, 0);
+    };
+    toTop();
+    window.addEventListener("pageshow", toTop);
     const sync = () => setOffline(navigator.onLine === false);
     sync();
     window.addEventListener("offline", sync);
     window.addEventListener("online", sync);
     return () => {
+      window.removeEventListener("pageshow", toTop);
       window.removeEventListener("offline", sync);
       window.removeEventListener("online", sync);
     };
   }, []);
+
+  useEffect(() => {
+    if (window.location.hash) return;
+    window.scrollTo(0, 0);
+  }, [path]);
 
   // Shared posts and accounts load once the page is up. Nothing runs while they are kept on the device.
   useEffect(() => {
@@ -80,7 +104,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="app-shell">
         <aside id="site-sidebar" className="side-nav" aria-label="Sections">
           <div className="side-brand">
-            <a className="brand-lockup" href={toHref("/")} aria-label="Nearby home">
+            <a className="brand-lockup" href={toHref("/")} aria-label="Nearby home" onClick={scrollHomeIfHere}>
               <BrandLockup />
             </a>
             <button
@@ -100,7 +124,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </button>
           <nav className="side-links" aria-label="Main">
             {MAIN.map((item) => (
-              <a key={item.href} href={toHref(item.href)} data-label={item.label} data-bucket={item.bucket} aria-current={tabActive(path, item.href) ? "page" : undefined}>
+              <a
+                key={item.href}
+                href={toHref(item.href)}
+                data-label={item.label}
+                data-bucket={item.bucket}
+                aria-current={tabActive(path, item.href) ? "page" : undefined}
+                onClick={item.href === "/" ? scrollHomeIfHere : undefined}
+              >
                 <item.icon size={20} strokeWidth={2.2} aria-hidden />
                 <span>{item.label}</span>
               </a>
@@ -130,7 +161,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </aside>
         <div className="shell-main">
           <header className="mobile-top" data-bucket={bucket ?? undefined}>
-            <a className="brand-lockup" href={toHref("/")} aria-label="Nearby home">
+            <a className="brand-lockup" href={toHref("/")} aria-label="Nearby home" onClick={scrollHomeIfHere}>
               {path === "/" ? <BrandLockup /> : <BrandMark />}
             </a>
             <p className="mobile-title">{path === "/" ? "" : pageTitle(path)}</p>
@@ -158,7 +189,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
       <nav className="tab-bar" aria-label="Main tabs">
         {MAIN.map((item) => (
-          <a key={item.href} href={toHref(item.href)} data-bucket={item.bucket} aria-current={tabActive(path, item.href) ? "page" : undefined}>
+          <a
+            key={item.href}
+            href={toHref(item.href)}
+            data-bucket={item.bucket}
+            aria-current={tabActive(path, item.href) ? "page" : undefined}
+            onClick={item.href === "/" ? scrollHomeIfHere : undefined}
+          >
             <span className="tab-icon">
               <item.icon size={22} strokeWidth={2.2} aria-hidden />
             </span>

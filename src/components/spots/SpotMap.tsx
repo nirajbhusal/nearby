@@ -39,7 +39,7 @@ function framePadding(map: MlMap) {
   if (window.innerWidth >= 1024 && panel) {
     return { top: 72, right: 72, bottom: 48, left: Math.max(24, panel.right - canvas.left + 40) };
   }
-  const bottom = panel ? Math.max(120, canvas.bottom - panel.top + 24) : 280;
+  const bottom = panel ? Math.max(120, canvas.bottom - panel.top + 24) : 88;
   return { top: 64, right: 56, bottom: Math.min(bottom, canvas.height - 140), left: 32 };
 }
 
@@ -128,6 +128,8 @@ export default function SpotMap({ bucket, spots, origin, frame, selectedId, show
       dragRotate: false,
       pitchWithRotate: false,
       touchPitch: false,
+      // Wheel zoom stays on the map pane. The page itself does not scroll here.
+      cooperativeGestures: false,
     });
     map.once("load", () => {
       if (!alive) return;
