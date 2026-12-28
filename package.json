@@ -7,6 +7,7 @@
     "build": "node scripts/check-backend-env.mjs && node scripts/tune-map-style.mjs && node scripts/copy-map-worker.mjs && next build && node scripts/write-sw.mjs",
     "start": "next start",
     "lint": "eslint",
+    "build:extension": "node extension/build.mjs",
     "seed": "tsx prisma/seed.ts",
     "db:migrate": "prisma migrate dev",
     "db:push": "prisma db push",
