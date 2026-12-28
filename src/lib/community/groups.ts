@@ -1,11 +1,17 @@
 import { haversineKm } from "@/lib/geo";
+import { cityInfo } from "@/lib/spots/buckets";
+import type { CityId } from "@/lib/spots/types";
 
 export type GroupCity = "kathmandu" | "pokhara";
+
+export function isGroupCity(value: unknown): value is GroupCity {
+  return value === "kathmandu" || value === "pokhara";
+}
 
 export type NearbyGroup = {
   id: string;
   name: string;
-  city: GroupCity;
+  city: CityId;
   /** Short line shown under the name. */
   blurb: string;
   lat: number;
@@ -44,9 +50,13 @@ export function groupsInCity(city: GroupCity): NearbyGroup[] {
   return NEARBY_GROUPS.filter((group) => group.city === city);
 }
 
-/** Closest group in the same city. */
-export function groupForPoint(lat: number, lng: number, city: GroupCity): NearbyGroup {
-  const pool = groupsInCity(city);
+/** Closest group in the same city. Destinations without neighbourhood groups use the destination itself. */
+export function groupForPoint(lat: number, lng: number, city: CityId): NearbyGroup {
+  const pool = NEARBY_GROUPS.filter((group) => group.city === city);
+  if (pool.length === 0) {
+    const info = cityInfo(city);
+    return { id: `dest-${city}`, name: info.label, city, blurb: info.label, lat: info.lat, lng: info.lng };
+  }
   let best = pool[0];
   let bestKm = Number.POSITIVE_INFINITY;
   for (const group of pool) {

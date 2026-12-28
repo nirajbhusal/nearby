@@ -984,6 +984,428 @@
    "website": null,
    "phone": null,
    "line": "It's literally called Lovely Hill."
+  },
+  {
+   "id": "n4920462123",
+   "name": "Jungle Pub Restaurant and Bar",
+   "kinds": [
+    "bar"
+   ],
+   "city": "chitwan",
+   "area": "Riverside, Sauraha",
+   "lat": 27.574543,
+   "lng": 84.493832,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "The original bar by the river, good for watching the sun go down over the jungle."
+  },
+  {
+   "id": "n2318651595",
+   "name": "Chitwan Bar",
+   "kinds": [
+    "bar"
+   ],
+   "city": "chitwan",
+   "area": "Sauraha",
+   "lat": 27.576127,
+   "lng": 84.492708,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n4226498590",
+   "name": "Sunset View Restaurant & Bar",
+   "kinds": [
+    "sunset",
+    "bar"
+   ],
+   "city": "chitwan",
+   "area": "Riverside, Sauraha",
+   "lat": 27.575293,
+   "lng": 84.49325,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Riverside drinks while the sun sets over the Rapti."
+  },
+  {
+   "id": "n1398437048",
+   "name": "Nagarkot Tower",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "nagarkot",
+   "area": "Nagarkot",
+   "lat": 27.692168,
+   "lng": 85.519901,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "The lookout tower above Nagarkot."
+  },
+  {
+   "id": "w491899419",
+   "name": "Buddha Peace Garden",
+   "kinds": [
+    "park"
+   ],
+   "city": "nagarkot",
+   "area": "Nagarkot",
+   "lat": 27.709906,
+   "lng": 85.502546,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n4484927390",
+   "name": "Bhimsensthan Viewpoint",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "dhulikhel",
+   "area": "Dhulikhel",
+   "lat": 27.601814,
+   "lng": 85.576347,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n9849553431",
+   "name": "Dhulikhel Selfie Stone View Point",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "dhulikhel",
+   "area": "Kali Temple hill, Dhulikhel",
+   "lat": 27.611017,
+   "lng": 85.568894,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Up the steps by the Kali Temple, with the hills laid out below."
+  },
+  {
+   "id": "n4066114502",
+   "name": "Bandipur Sunset View Point",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "bandipur",
+   "area": "Thani Mai hill, Bandipur",
+   "lat": 27.936914,
+   "lng": 84.401192,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Sunset spot on the Thani Mai hill."
+  },
+  {
+   "id": "n1329317035",
+   "name": "Tundikhel Viewpoint",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "bandipur",
+   "area": "Tundikhel, Bandipur",
+   "lat": 27.943828,
+   "lng": 84.40391,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w456385566",
+   "name": "Lumbini Monastic Zone",
+   "kinds": [
+    "park"
+   ],
+   "city": "lumbini",
+   "area": "Lumbini",
+   "lat": 27.48424,
+   "lng": 83.276037,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Monasteries from around the world, quiet paths and time to slow down."
+  },
+  {
+   "id": "n5072923642",
+   "name": "Bijaypur Park",
+   "kinds": [
+    "park"
+   ],
+   "city": "dharan",
+   "area": "Dharan",
+   "lat": 26.820985,
+   "lng": 87.29093,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w342267037",
+   "name": "Yalambar Park",
+   "kinds": [
+    "park"
+   ],
+   "city": "dharan",
+   "area": "Dharan",
+   "lat": 26.799044,
+   "lng": 87.278329,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "One of Dharan's green parks."
+  },
+  {
+   "id": "n9634915990",
+   "name": "Chine Danda View Point",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "dharan",
+   "area": "Dharan",
+   "lat": 26.841812,
+   "lng": 87.274586,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w466456400",
+   "name": "Charles Tower",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "dharan",
+   "area": "Bhedetar",
+   "lat": 26.861419,
+   "lng": 87.31935,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "View tower at Bhedetar, looking down over Dharan and the plains."
+  },
+  {
+   "id": "n9793144440",
+   "name": "Aama's Backyard Lounge and Bar",
+   "kinds": [
+    "bar"
+   ],
+   "city": "biratnagar",
+   "area": "Biratnagar",
+   "lat": 26.460652,
+   "lng": 87.282178,
+   "hours": null,
+   "website": null,
+   "phone": "021-528156",
+   "line": null
+  },
+  {
+   "id": "n9793144478",
+   "name": "Feel Good Bar & Grill",
+   "kinds": [
+    "bar"
+   ],
+   "city": "biratnagar",
+   "area": "Biratnagar",
+   "lat": 26.484687,
+   "lng": 87.277505,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n9793144468",
+   "name": "Mandala Lounge and Bar",
+   "kinds": [
+    "bar"
+   ],
+   "city": "biratnagar",
+   "area": "Biratnagar",
+   "lat": 26.467043,
+   "lng": 87.276998,
+   "hours": null,
+   "website": null,
+   "phone": "021-503346",
+   "line": null
+  },
+  {
+   "id": "w1418812146",
+   "name": "UN Park",
+   "kinds": [
+    "park"
+   ],
+   "city": "biratnagar",
+   "area": "Biratnagar",
+   "lat": 26.476164,
+   "lng": 87.271176,
+   "hours": "sunrise-sunset",
+   "website": null,
+   "phone": null,
+   "line": "Park open from sunrise to sunset."
+  },
+  {
+   "id": "n12827978547",
+   "name": "Hill Park Top Station",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "butwal",
+   "area": "Hill Park, Butwal",
+   "lat": 27.700875,
+   "lng": 83.47255,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w1118409432",
+   "name": "Sano Fulbari",
+   "kinds": [
+    "park"
+   ],
+   "city": "butwal",
+   "area": "Butwal",
+   "lat": 27.711433,
+   "lng": 83.461212,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n9808552871",
+   "name": "LAB Live Music",
+   "kinds": [
+    "live",
+    "club"
+   ],
+   "city": "bhairahawa",
+   "area": "Bhairahawa",
+   "lat": 27.506043,
+   "lng": 83.45524,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Live music night spot."
+  },
+  {
+   "id": "n9806016394",
+   "name": "Bhumi Restaurant & Pub",
+   "kinds": [
+    "bar"
+   ],
+   "city": "bhairahawa",
+   "area": "Bhairahawa",
+   "lat": 27.508595,
+   "lng": 83.454611,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n9806441793",
+   "name": "Black Horse Cafe, Restaurant & Bar",
+   "kinds": [
+    "bar"
+   ],
+   "city": "bhairahawa",
+   "area": "Bhairahawa",
+   "lat": 27.513537,
+   "lng": 83.453624,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n9808041677",
+   "name": "Beer Garden",
+   "kinds": [
+    "bar"
+   ],
+   "city": "bhairahawa",
+   "area": "Bhairahawa",
+   "lat": 27.505603,
+   "lng": 83.453061,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n4457982789",
+   "name": "Antu Hill",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "ilam",
+   "area": "Shree Antu",
+   "lat": 26.872979,
+   "lng": 88.140685,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Hilltop sunrise and sunset spot above the tea country."
+  },
+  {
+   "id": "n5330416622",
+   "name": "Lepcha Tol Viewpoint",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "ilam",
+   "area": "Ilam",
+   "lat": 26.884974,
+   "lng": 87.998537,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n6121472562",
+   "name": "Yharu Jho Viewpoint",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "mustang",
+   "area": "Jomsom",
+   "lat": 28.772892,
+   "lng": 83.750888,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w353717394",
+   "name": "Janaki Mandir Park",
+   "kinds": [
+    "park"
+   ],
+   "city": "janakpur",
+   "area": "Janaki Mandir, Janakpur",
+   "lat": 26.730209,
+   "lng": 85.926648,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
   }
  ]
 }

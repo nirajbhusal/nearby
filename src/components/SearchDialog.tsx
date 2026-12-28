@@ -5,7 +5,7 @@ import { Search, X } from "lucide-react";
 import { Peek, PeekEmpty, type PeekState } from "@/components/peek/Peek";
 import { toHref } from "@/components/SiteLink";
 import { SpotFlyer } from "@/components/spots/Flyer";
-import { BUCKETS } from "@/lib/spots/buckets";
+import { BUCKETS, cityInfo } from "@/lib/spots/buckets";
 import { kindLabels, searchSpots } from "@/lib/spots/data";
 import { spotHref } from "@/lib/spots/query";
 
@@ -119,7 +119,7 @@ function SearchBox({ onClose }: { onClose: () => void }) {
                           <span className="spot-copy">
                             <span className="spot-name">{spot.name}</span>
                             <span className="spot-meta">
-                              {[kindLabels(spot)[0], spot.area, spot.city === "pokhara" ? "Pokhara" : null].filter(Boolean).join(" · ")}
+                              {[kindLabels(spot)[0], spot.area, cityInfo(spot.city).label].filter(Boolean).join(" · ")}
                             </span>
                           </span>
                         </a>

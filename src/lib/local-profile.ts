@@ -1,5 +1,5 @@
 import { formatKm } from "@/lib/nepal/format";
-import { isBucket } from "@/lib/spots/buckets";
+import { CITIES, isBucket, isCityId } from "@/lib/spots/buckets";
 import { spotHref } from "@/lib/spots/query";
 import type { Bucket, CityId } from "@/lib/spots/types";
 
@@ -42,7 +42,7 @@ export type SavedRecord = {
 
 export const AVATAR_COLORS = ["#e0431a", "#d6317f", "#7a3ff2", "#2563d9", "#3d7a1f", "#a85d00", "#0b6e56", "#5b4b8a"] as const;
 
-export const HOME_CITY_OPTIONS = ["Kathmandu", "Pokhara"] as const;
+export const HOME_CITY_OPTIONS = CITIES.map((city) => city.label);
 
 export const EMPTY_PROFILE: Profile = {
   name: "",
@@ -57,7 +57,8 @@ export function profileInitial(name: string): string {
 
 /** The city a screen opens on when the link does not name one. */
 export function homeCityId(profile: Profile): CityId {
-  return profile.homeCity === "Pokhara" ? "pokhara" : "kathmandu";
+  const match = CITIES.find((city) => city.label === profile.homeCity);
+  return match?.id ?? "kathmandu";
 }
 
 export function parseProfile(raw: string | null): Profile {
@@ -92,13 +93,15 @@ export function parseSaved(raw: string | null): SavedRecord[] {
       const old = typeof row.kind === "string" ? OLD_KINDS[row.kind] : undefined;
       const kind = old ?? row.kind;
       if (typeof id !== "string" || typeof title !== "string" || typeof href !== "string" || !isBucket(kind)) return [];
+      const cityMatch = href.match(/[?&]city=([^&]+)/);
+      const city = cityMatch && isCityId(cityMatch[1]) ? cityMatch[1] : href.includes("pokhara") ? "pokhara" : "kathmandu";
       return [
         {
           id,
           kind,
           title,
           subtitle: typeof row.subtitle === "string" ? row.subtitle : "",
-          href: old ? spotHref({ id, bucket: kind, city: href.includes("pokhara") ? "pokhara" : "kathmandu" }) : href,
+          href: old ? spotHref({ id, bucket: kind, city }) : href,
         },
       ];
     });

@@ -1,4 +1,5 @@
-import { groupForPoint, type GroupCity, type NearbyGroup } from "@/lib/community/groups";
+import { groupForPoint, type NearbyGroup } from "@/lib/community/groups";
+import type { CityId } from "@/lib/spots/types";
 import type { PlaceScore } from "@/lib/community/logic";
 import { SPOTS } from "@/lib/spots/data";
 import type { Spot } from "@/lib/spots/types";
@@ -101,7 +102,7 @@ function isRated(list: BestList, place: Spot, score: PlaceScore | null): boolean
  */
 export function rankList(
   list: BestList,
-  city: GroupCity,
+  city: CityId,
   scores: Map<string, PlaceScore>,
 ): { ranked: RankedPlace[]; unrated: RankedPlace[] } {
   const pool = SPOTS.filter((place) => place.city === city && list.candidate(place));

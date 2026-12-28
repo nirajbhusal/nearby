@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Glyph } from "@/components/spots/Flyer";
 import { countdown, dateTile, happeningDates, happeningsAt, type Happening } from "@/lib/happenings";
-import type { CityId } from "@/lib/spots/types";
+import type { ExplorerCity } from "@/lib/spots/types";
 
 /** The time on this phone, once the page runs there. The prebuilt page has no "now". */
 function useToday(): Date | null {
@@ -16,8 +16,8 @@ function useToday(): Date | null {
   return now;
 }
 
-function inCity(item: Happening, city: CityId | undefined): boolean {
-  return !city || item.city === "both" || item.city === city;
+function inCity(item: Happening, city: ExplorerCity | undefined): boolean {
+  return !city || city === "all" || item.city === "both" || item.city === city;
 }
 
 /** The big ticket on Home: what is on today, or the next thing to look forward to. */
@@ -46,7 +46,7 @@ export function HappeningNow() {
 }
 
 /** Festivals on now or coming up, soonest first. */
-export function HappeningList({ city, limit = 3, skipFirst = false }: { city?: CityId; limit?: number; skipFirst?: boolean }) {
+export function HappeningList({ city, limit = 3, skipFirst = false }: { city?: ExplorerCity; limit?: number; skipFirst?: boolean }) {
   const now = useToday();
   if (!now) return null;
   const { on, next } = happeningsAt(now);

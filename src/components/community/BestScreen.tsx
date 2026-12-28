@@ -5,15 +5,15 @@ import { Glyph } from "@/components/spots/Flyer";
 import { EmptyState } from "@/components/nepal/EmptyState";
 import { toHref } from "@/components/SiteLink";
 import { DeviceNote, Stars } from "@/components/community/parts";
+import { DestinationPicker } from "@/components/spots/DestinationPicker";
 import { BEST_LISTS, bestList, rankList, type RankedPlace } from "@/lib/community/best";
-import { GROUP_CITY_LABEL, type GroupCity } from "@/lib/community/groups";
 import { scorePlaces } from "@/lib/community/logic";
 import { useCommunity } from "@/lib/community/store";
 import { SpotFlyer } from "@/components/spots/Flyer";
+import { cityInfo, isCityId } from "@/lib/spots/buckets";
 import { kindLabels } from "@/lib/spots/data";
 import { spotHref } from "@/lib/spots/query";
-
-const CITIES: GroupCity[] = ["kathmandu", "pokhara"];
+import type { CityId } from "@/lib/spots/types";
 
 /** Best-of lists across the four buckets, ranked by reviews. */
 export function BestScreen() {
@@ -21,10 +21,11 @@ export function BestScreen() {
   const params = useSearchParams();
   const router = useRouter();
   const list = bestList(params.get("list"));
-  const city: GroupCity = params.get("city") === "pokhara" ? "pokhara" : "kathmandu";
+  const cityParam = params.get("city");
+  const city: CityId = isCityId(cityParam) ? cityParam : "kathmandu";
   const { ranked, unrated } = rankList(list, city, scorePlaces(state));
 
-  function go(next: { list: string; city: GroupCity }) {
+  function go(next: { list: string; city: CityId }) {
     const sp = new URLSearchParams();
     if (next.list !== BEST_LISTS[0].id) sp.set("list", next.list);
     if (next.city !== "kathmandu") sp.set("city", next.city);
@@ -44,13 +45,7 @@ export function BestScreen() {
         </div>
       </header>
 
-      <div className="seg" role="group" aria-label="City">
-        {CITIES.map((id) => (
-          <button key={id} type="button" aria-pressed={city === id} onClick={() => go({ list: list.id, city: id })}>
-            {GROUP_CITY_LABEL[id]}
-          </button>
-        ))}
-      </div>
+      <DestinationPicker value={city} onChange={(next) => next !== "all" && go({ list: list.id, city: next })} />
 
       <div className="chip-row cm-groups" role="group" aria-label="Lists">
         {BEST_LISTS.map((item) => (
@@ -68,7 +63,7 @@ export function BestScreen() {
 
       <section className="settings-group" aria-labelledby="best-title">
         <h2 id="best-title">
-          {list.title} in {GROUP_CITY_LABEL[city]}
+          {list.title} in {cityInfo(city).label}
         </h2>
         <p className="fine cm-group-blurb">{list.blurb}</p>
 
