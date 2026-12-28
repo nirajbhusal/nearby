@@ -35,24 +35,32 @@ const FILLER = new Set(["in", "at", "the", "a", "an", "for", "to", "near", "me",
 const storage = {
   async get() {
     if (globalThis.chrome?.storage?.local) {
-      return chrome.storage.local.get({ saved: [], prefs: { city: "kathmandu", bucket: "eat" } });
+      return chrome.storage.local.get({ saved: [], prefs: { city: "kathmandu", bucket: "eat", theme: "light" } });
     }
     try {
       return {
         saved: JSON.parse(localStorage.getItem("nearby.saved") || "[]"),
-        prefs: JSON.parse(localStorage.getItem("nearby.prefs") || '{"city":"kathmandu","bucket":"eat"}'),
+        prefs: JSON.parse(localStorage.getItem("nearby.prefs") || '{"city":"kathmandu","bucket":"eat","theme":"light"}'),
       };
     } catch {
       return { saved: [], prefs: { city: "kathmandu", bucket: "eat" } };
     }
   },
   async set( partial ) {
+    if (partial.prefs?.theme === "light" || partial.prefs?.theme === "dark") {
+      localStorage.setItem("nearby-theme-choice", partial.prefs.theme);
+    }
     if (globalThis.chrome?.storage?.local) {
       await chrome.storage.local.set(partial);
       return;
     }
     if (partial.saved) localStorage.setItem("nearby.saved", JSON.stringify(partial.saved));
-    if (partial.prefs) localStorage.setItem("nearby.prefs", JSON.stringify(partial.prefs));
+    if (partial.prefs) {
+      localStorage.setItem("nearby.prefs", JSON.stringify(partial.prefs));
+      if (partial.prefs.theme === "light" || partial.prefs.theme === "dark") {
+        localStorage.setItem("nearby-theme-choice", partial.prefs.theme);
+      }
+    }
   },
 };
 
@@ -64,7 +72,19 @@ const state = {
   query: "",
   saved: [],
   pickId: null,
+  theme: "light",
 };
+
+const SHOUTS = {
+  eat: "Let's eat",
+  hangout: "Who's around?",
+  live: "Find your people",
+  play: "Do something fun",
+  saved: "Your plans",
+};
+
+const SUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const MOON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3.2A8.5 8.5 0 1 0 20.8 16 7 7 0 0 1 16 3.2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
 
 function fold(value) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -156,7 +176,23 @@ function nearbyHref(spot) {
 }
 
 function persistPrefs() {
-  return storage.set({ prefs: { city: state.city, bucket: state.bucket === "saved" ? "eat" : state.bucket } });
+  return storage.set({
+    prefs: {
+      city: state.city,
+      bucket: state.bucket === "saved" ? "eat" : state.bucket,
+      theme: state.theme,
+    },
+  });
+}
+
+function applyTheme(theme) {
+  state.theme = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = state.theme;
+  document.documentElement.style.colorScheme = state.theme;
+  const button = document.getElementById("theme-btn");
+  const light = state.theme === "light";
+  button.innerHTML = light ? SUN : MOON;
+  button.setAttribute("aria-label", light ? "Switch to dark" : "Switch to light");
 }
 
 async function toggleSave(id) {
@@ -291,7 +327,7 @@ function renderCard(spot) {
   const saved = savedIds().has(spot.id);
   const category = kindLabels(spot)[0] || bucketInfo(spot.bucket).label;
   const heart = el("button", {
-    className: "heart",
+    className: saved ? "save-btn is-on" : "save-btn",
     type: "button",
     "aria-pressed": saved ? "true" : "false",
     "aria-label": saved ? `Remove ${spot.name} from saved` : `Save ${spot.name}`,
@@ -299,12 +335,15 @@ function renderCard(spot) {
   heart.innerHTML = saved ? HEART_ON : HEART;
   heart.addEventListener("click", () => toggleSave(spot.id));
 
-  const title = el("div", {}, [
-    el("h2", { text: spot.name }),
-    el("p", { className: "meta", text: [category, spot.area].filter(Boolean).join(" · ") }),
+  const copy = el("span", { className: "spot-copy" }, [
+    el("span", { className: "spot-name", text: spot.name }),
+    el("span", { className: "spot-meta", text: [category, spot.area].filter(Boolean).join(" · ") }),
   ]);
-  if (spot.hours) title.append(el("p", { className: "hours", text: readableHours(spot.hours) }));
-  if (spot.line) title.append(el("p", { className: "line", text: spot.line }));
+  if (spot.hours) copy.append(el("span", { className: "spot-hours", text: readableHours(spot.hours) }));
+  if (spot.line) copy.append(el("span", { className: "spot-line", text: spot.line }));
+
+  const flyer = el("span");
+  flyer.innerHTML = globalThis.NearbyFlyers.flyerHtml(spot);
 
   const maps = el("a", { href: mapsHref(spot), target: "_blank", rel: "noopener noreferrer", text: "Open in Google Maps" });
   const nearby = el("a", {
@@ -315,9 +354,14 @@ function renderCard(spot) {
     text: "Open on Nearby",
   });
 
-  return el("article", { className: `card${state.pickId === spot.id ? " is-pick" : ""}`, "data-id": spot.id }, [
-    el("div", { className: "card-top" }, [title, heart]),
-    el("div", { className: "actions" }, [maps, nearby]),
+  return el("li", { "data-id": spot.id }, [
+    el("article", { className: `spot-face${state.pickId === spot.id ? " is-pick" : ""}` }, [
+      el("div", { className: "spot-row" }, [
+        el("div", { className: "spot-open" }, [flyer.firstElementChild, copy]),
+        heart,
+      ]),
+      el("div", { className: "actions" }, [maps, nearby]),
+    ]),
   ]);
 }
 
@@ -334,7 +378,9 @@ function renderList(spots) {
     list.append(empty);
     return;
   }
-  for (const spot of spots) list.append(renderCard(spot));
+  const ul = el("ul", { className: "spot-list" });
+  for (const spot of spots) ul.append(renderCard(spot));
+  list.append(ul);
 }
 
 function renderCount(spots) {
@@ -351,6 +397,7 @@ function renderCount(spots) {
 
 function render() {
   document.getElementById("app").dataset.bucket = state.bucket;
+  document.getElementById("shout").textContent = SHOUTS[state.bucket] || "Let's eat";
   const spots = visibleSpots();
   renderTabs();
   renderCities();
@@ -370,7 +417,12 @@ async function boot() {
   const prefs = stored.prefs && typeof stored.prefs === "object" ? stored.prefs : {};
   if (prefs.city === "pokhara" || prefs.city === "kathmandu") state.city = prefs.city;
   if (state.catalog.buckets.some((bucket) => bucket.id === prefs.bucket)) state.bucket = prefs.bucket;
+  applyTheme(prefs.theme === "dark" ? "dark" : document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
+  document.getElementById("theme-btn").addEventListener("click", () => {
+    applyTheme(state.theme === "light" ? "dark" : "light");
+    persistPrefs();
+  });
   document.getElementById("search").addEventListener("input", (event) => {
     state.query = event.target.value;
     state.pickId = null;
