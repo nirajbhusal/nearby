@@ -790,6 +790,641 @@
    "price": null,
    "price_as_of": null,
    "line": "Your own balcony over the peaks."
+  },
+  {
+   "id": "area-sauraha",
+   "name": "Sauraha",
+   "kinds": [
+    "area"
+   ],
+   "city": "chitwan",
+   "area": "Chitwan & Sauraha",
+   "lat": 27.579664,
+   "lng": 84.494488,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Safari town",
+    "Riverside sunsets",
+    "Tharu culture"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "The safari town by the river. Early jungle starts, slow evenings."
+  },
+  {
+   "id": "area-nagarkot",
+   "name": "Nagarkot",
+   "kinds": [
+    "area"
+   ],
+   "city": "nagarkot",
+   "area": "Nagarkot",
+   "lat": 27.718508,
+   "lng": 85.51973,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Sunrise",
+    "Mountain views",
+    "Quiet nights"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Wake up to the mountains. Nagarkot is all about the sunrise."
+  },
+  {
+   "id": "area-bandipur-bazaar",
+   "name": "Bandipur bazaar",
+   "kinds": [
+    "area"
+   ],
+   "city": "bandipur",
+   "area": "Bandipur",
+   "lat": 27.937455,
+   "lng": 84.406123,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Heritage street",
+    "Hill views",
+    "Slow pace"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "A hilltop bazaar of old brick houses, cafés and big views."
+  },
+  {
+   "id": "area-lumbini-bazaar",
+   "name": "Lumbini bazaar",
+   "kinds": [
+    "area"
+   ],
+   "city": "lumbini",
+   "area": "Lumbini",
+   "lat": 27.470384,
+   "lng": 83.284442,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Pilgrim town",
+    "Quiet",
+    "Gardens"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Stay near the gardens and walk or cycle to the monasteries."
+  },
+  {
+   "id": "area-marpha",
+   "name": "Marpha",
+   "kinds": [
+    "area"
+   ],
+   "city": "mustang",
+   "area": "Mustang",
+   "lat": 28.75196,
+   "lng": 83.686885,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Apple orchards",
+    "Stone lanes",
+    "Mountain air"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Apple village on the Kali Gandaki trail. Pie first, hike after."
+  },
+  {
+   "id": "area-kagbeni",
+   "name": "Kagbeni",
+   "kinds": [
+    "area"
+   ],
+   "city": "mustang",
+   "area": "Mustang",
+   "lat": 28.83776,
+   "lng": 83.78431,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Old village",
+    "River valley",
+    "Trail hub"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Old mud-brick village where the trails meet."
+  },
+  {
+   "id": "area-kanyam",
+   "name": "Kanyam",
+   "kinds": [
+    "area"
+   ],
+   "city": "ilam",
+   "area": "Ilam & Kanyam",
+   "lat": 26.864858,
+   "lng": 88.081813,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Tea gardens",
+    "Green hills",
+    "Cool air"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Rolling tea gardens and cool hill air."
+  },
+  {
+   "id": "area-thakurdwara",
+   "name": "Thakurdwara",
+   "kinds": [
+    "area"
+   ],
+   "city": "bardiya",
+   "area": "Bardiya",
+   "lat": 28.452851,
+   "lng": 81.244343,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Jungle edge",
+    "Lodges",
+    "Slow evenings"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Lodge village at the edge of the jungle."
+  },
+  {
+   "id": "chi-stay-n1534450701",
+   "name": "Sapana Village Lodge",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "chitwan",
+   "area": "Sauraha",
+   "lat": 27.589772,
+   "lng": 84.49216,
+   "approx": false,
+   "website": "https://www.sapanalodge.com/",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "chi-stay-n11208824057",
+   "name": "Chitwan Gaida Lodge",
+   "kinds": [
+    "hostel"
+   ],
+   "city": "chitwan",
+   "area": "Sauraha",
+   "lat": 27.574451,
+   "lng": 84.499254,
+   "approx": false,
+   "website": "https://www.gaidalodge.com",
+   "perks": [
+    "Next to the park entrance"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "chi-stay-n1036992020",
+   "name": "Rhino Lodge",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "chitwan",
+   "area": "Gaida Chowk, Sauraha",
+   "lat": 27.577962,
+   "lng": 84.493887,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "chi-stay-n5052331778",
+   "name": "Chilax House",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "chitwan",
+   "area": "Sauraha",
+   "lat": 27.575711,
+   "lng": 84.497813,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "nag-stay-n2054039408",
+   "name": "Club Himalaya",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "nagarkot",
+   "area": "Nagarkot",
+   "lat": 27.716482,
+   "lng": 85.520745,
+   "approx": false,
+   "website": "https://www.clubhimalaya.com/",
+   "perks": [
+    "Mountain views"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Resort uphill from the Nagarkot bus stop."
+  },
+  {
+   "id": "nag-stay-n9795939617",
+   "name": "Hotel at the End of the Universe",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "nagarkot",
+   "area": "Nagarkot",
+   "lat": 27.722693,
+   "lng": 85.523426,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "dhu-stay-w341780533",
+   "name": "Dwarika's Resort Dhulikhel",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "dhulikhel",
+   "area": "Dhulikhel",
+   "lat": 27.615221,
+   "lng": 85.570361,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "dhu-stay-n1656490102",
+   "name": "Dhulikhel Lodge Resort",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "dhulikhel",
+   "area": "Dhulikhel",
+   "lat": 27.62181,
+   "lng": 85.554953,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "ban-stay-w340743765",
+   "name": "The Old Inn",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "bandipur",
+   "area": "Bandipur bazaar",
+   "lat": 27.937749,
+   "lng": 84.406668,
+   "approx": false,
+   "website": "https://rural-heritage.com/theoldInn.php",
+   "perks": [
+    "Heritage building"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Heritage inn on the old bazaar street."
+  },
+  {
+   "id": "ban-stay-n13304479276",
+   "name": "Bandipur Chhen",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "bandipur",
+   "area": "Bandipur bazaar",
+   "lat": 27.937449,
+   "lng": 84.406015,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "ban-stay-w340743763",
+   "name": "Gaun Ghar",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "bandipur",
+   "area": "Bandipur bazaar",
+   "lat": 27.937712,
+   "lng": 84.406605,
+   "approx": false,
+   "website": "https://www.gaunghar.com/",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "lum-stay-n2218694133",
+   "name": "Lumbini Hokke Hotel",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "lumbini",
+   "area": "Lumbini",
+   "lat": 27.493524,
+   "lng": 83.27911,
+   "approx": false,
+   "website": "https://www.hokkelumbini.com",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "lum-stay-n2218751706",
+   "name": "Lumbini Village Lodge",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "lumbini",
+   "area": "Lumbini bazaar",
+   "lat": 27.470375,
+   "lng": 83.284957,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "lum-stay-n2253944909",
+   "name": "Maya Devi Guest House",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "lumbini",
+   "area": "Lumbini bazaar",
+   "lat": 27.470384,
+   "lng": 83.284442,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "dha-stay-n4298688935",
+   "name": "Hotel Sechha",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "dharan",
+   "area": "Dharan",
+   "lat": 26.823615,
+   "lng": 87.285824,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "dha-stay-w466529866",
+   "name": "Hotel Majestic",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "dharan",
+   "area": "Bhedetar",
+   "lat": 26.854808,
+   "lng": 87.324078,
+   "approx": false,
+   "website": "https://www.hotelmajestic.com.np/",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "but-stay-w1455381774",
+   "name": "Hyatt Place Butwal",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "butwal",
+   "area": "Butwal",
+   "lat": 27.686218,
+   "lng": 83.471444,
+   "approx": false,
+   "website": "https://www.hyatt.com/hyatt-place/en-US/bwazb-hyatt-place-butwal",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "bha-stay-n9809299262",
+   "name": "Hotel Glasgow",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "bhairahawa",
+   "area": "Bhairahawa",
+   "lat": 27.50631,
+   "lng": 83.452176,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "ila-stay-n5150907021",
+   "name": "Hotel Mandala",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "ilam",
+   "area": "Fikkal",
+   "lat": 26.895795,
+   "lng": 88.065532,
+   "approx": false,
+   "website": "http://www.hotelmandalanepal.com",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "mus-stay-w203092106",
+   "name": "Jomsom Mountain Resort",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "mustang",
+   "area": "Jomsom",
+   "lat": 28.781019,
+   "lng": 83.717145,
+   "approx": false,
+   "website": "https://www.jmr.com.np",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "mus-stay-n1548806648",
+   "name": "OMS Home",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "mustang",
+   "area": "Jomsom",
+   "lat": 28.782926,
+   "lng": 83.72509,
+   "approx": false,
+   "website": "https://Omshomejomsom.com",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "mus-stay-n4896860522",
+   "name": "Marpha Palace",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "mustang",
+   "area": "Marpha",
+   "lat": 28.751659,
+   "lng": 83.686023,
+   "approx": false,
+   "website": null,
+   "perks": [
+    "Apple pie"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "jan-stay-n1497927174",
+   "name": "Hotel Rama",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "janakpur",
+   "area": "Janakpur",
+   "lat": 26.735332,
+   "lng": 85.931907,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "bar-stay-n4464567695",
+   "name": "Bardia Jungle Cottage",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "bardiya",
+   "area": "Thakurdwara",
+   "lat": 28.452851,
+   "lng": 81.244343,
+   "approx": false,
+   "website": "https://bardiajunglecottage.com.np/",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "bar-stay-n4766397934",
+   "name": "Bardia Wildlife Resort Paradise",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "bardiya",
+   "area": "Thakurdwara",
+   "lat": 28.444229,
+   "lng": 81.238794,
+   "approx": false,
+   "website": "https://www.wildlifeparadiseresort.com",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "bar-stay-n6982710472",
+   "name": "Wild Planet Eco Retreat",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "bardiya",
+   "area": "Thakurdwara",
+   "lat": 28.450876,
+   "lng": 81.240938,
+   "approx": false,
+   "website": "https://bardiawildplanet.com/",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "bar-stay-n4230090489",
+   "name": "Bardia Homestay",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "bardiya",
+   "area": "Thakurdwara",
+   "lat": 28.4365,
+   "lng": 81.236379,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
   }
  ]
 }

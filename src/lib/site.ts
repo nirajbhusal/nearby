@@ -6,7 +6,7 @@ export const SITE_TAGLINE = "Go where it's happening.";
 export const SITE_TITLE = "Nearby · Go where it's happening";
 /** Search and share text. */
 export const SITE_DESCRIPTION =
-  "Places to eat, hang out, live and have fun near you in Kathmandu and Pokhara. Close the laptop, text the group, get out there.";
+  "Places to eat, hang out, live and have fun near you, from Kathmandu and Pokhara to towns across the country. Close the laptop, text the group, get out there.";
 
 /** Bump when the brand images change, so browsers fetch them again. */
 const ART = "marigold-3";

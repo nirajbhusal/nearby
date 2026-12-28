@@ -976,6 +976,427 @@
    "website": null,
    "phone": null,
    "line": "A deep, narrow gorge hiding inside the city."
+  },
+  {
+   "id": "n6361490487",
+   "name": "Sauraha Tharu Cultural House",
+   "kinds": [
+    "screen"
+   ],
+   "city": "chitwan",
+   "area": "Sauraha",
+   "lat": 27.576809,
+   "lng": 84.494823,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Tharu cultural dance show in the evening."
+  },
+  {
+   "id": "n567142207",
+   "name": "Tharu Cultural Museum",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "chitwan",
+   "area": "Sauraha",
+   "lat": 27.582372,
+   "lng": 84.507543,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n11397080162",
+   "name": "Canoe Tours departure",
+   "kinds": [
+    "splash"
+   ],
+   "city": "chitwan",
+   "area": "Rapti riverside, Sauraha",
+   "lat": 27.575064,
+   "lng": 84.492439,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Start of the canoe trip down the Rapti."
+  },
+  {
+   "id": "w187141998",
+   "name": "Bis Hazaari Taal",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "chitwan",
+   "area": "Tikauli",
+   "lat": 27.617506,
+   "lng": 84.438689,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Lake chain reached by bike from Sauraha, good for birds."
+  },
+  {
+   "id": "w44696492",
+   "name": "Elephant Breeding Centre",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "chitwan",
+   "area": "Sauraha",
+   "lat": 27.581956,
+   "lng": 84.462969,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Small museum about elephants, west of Sauraha."
+  },
+  {
+   "id": "n9557617018",
+   "name": "Dhulikhel Zipline",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "dhulikhel",
+   "area": "Dhulikhel",
+   "lat": 27.62491,
+   "lng": 85.575136,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Zipline over the hills."
+  },
+  {
+   "id": "n1329319684",
+   "name": "Siddha Cave",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "bandipur",
+   "area": "Bandipur",
+   "lat": 27.94844,
+   "lng": 84.418502,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "A huge cave a short trip from the bazaar."
+  },
+  {
+   "id": "n2218694134",
+   "name": "Lumbini Museum",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "lumbini",
+   "area": "Lumbini",
+   "lat": 27.489146,
+   "lng": 83.276985,
+   "hours": "Mo-Su 10:00-17:00",
+   "website": null,
+   "phone": null,
+   "line": "Museum of finds from the sacred site. Open 10 to 5."
+  },
+  {
+   "id": "w343151593",
+   "name": "Mayadevi Temple",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "lumbini",
+   "area": "Lumbini sacred garden",
+   "lat": 27.469609,
+   "lng": 83.275831,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "The heart of the sacred garden."
+  },
+  {
+   "id": "w844764523",
+   "name": "World Peace Pagoda",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "lumbini",
+   "area": "Lumbini",
+   "lat": 27.498881,
+   "lng": 83.27626,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "White peace pagoda at the north end of the gardens."
+  },
+  {
+   "id": "w373593378",
+   "name": "Amarhat Park",
+   "kinds": [
+    "games"
+   ],
+   "city": "dharan",
+   "area": "Dharan",
+   "lat": 26.830966,
+   "lng": 87.290766,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n4930809021",
+   "name": "Fun N Food Village Resort",
+   "kinds": [
+    "games",
+    "splash"
+   ],
+   "city": "biratnagar",
+   "area": "Biratnagar",
+   "lat": 26.4572,
+   "lng": 87.293575,
+   "hours": null,
+   "website": "https://www.fnfresort.com/",
+   "phone": "021523214",
+   "line": null
+  },
+  {
+   "id": "w1236560205",
+   "name": "City Cinema",
+   "kinds": [
+    "screen"
+   ],
+   "city": "biratnagar",
+   "area": "Biratnagar",
+   "lat": 26.470687,
+   "lng": 87.285739,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w1458658306",
+   "name": "Tinau Waterpark",
+   "kinds": [
+    "splash"
+   ],
+   "city": "butwal",
+   "area": "Butwal",
+   "lat": 27.676125,
+   "lng": 83.443049,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n12811261101",
+   "name": "Hill Park",
+   "kinds": [
+    "games"
+   ],
+   "city": "butwal",
+   "area": "Butwal",
+   "lat": 27.69618,
+   "lng": 83.471382,
+   "hours": "04:00-19:00",
+   "website": null,
+   "phone": null,
+   "line": "Hillside park, open early morning to evening."
+  },
+  {
+   "id": "n13394313581",
+   "name": "QFX Butwal",
+   "kinds": [
+    "screen"
+   ],
+   "city": "butwal",
+   "area": "Butwal",
+   "lat": 27.693636,
+   "lng": 83.467797,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n12896031983",
+   "name": "Lumbini Cable Car",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "butwal",
+   "area": "Butwal to Palpa hills",
+   "lat": 27.729814,
+   "lng": 83.488158,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Cable car from the Butwal side up into the Palpa hills."
+  },
+  {
+   "id": "w1274568519",
+   "name": "Lumbini Amusement Park & Resort",
+   "kinds": [
+    "games"
+   ],
+   "city": "bhairahawa",
+   "area": "Bhairahawa",
+   "lat": 27.486656,
+   "lng": 83.463689,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n4457983089",
+   "name": "Mai Pokhari",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "ilam",
+   "area": "Ilam",
+   "lat": 27.00663,
+   "lng": 87.929627,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Hill lake and wetland north of Ilam."
+  },
+  {
+   "id": "w503694961",
+   "name": "Ilam Tea Estate",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "ilam",
+   "area": "Ilam bazaar",
+   "lat": 26.910257,
+   "lng": 87.921415,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Tea estate right by Ilam bazaar."
+  },
+  {
+   "id": "w482975094",
+   "name": "Kanyam Tea Estate",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "ilam",
+   "area": "Kanyam",
+   "lat": 26.867663,
+   "lng": 88.078701,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Walk the tea gardens of Kanyam."
+  },
+  {
+   "id": "n12039492513",
+   "name": "Dhumba Lake",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "mustang",
+   "area": "Near Jomsom",
+   "lat": 28.763974,
+   "lng": 83.717815,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Lake a short walk from Jomsom."
+  },
+  {
+   "id": "n2794682012",
+   "name": "Rhythms of Life",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "mustang",
+   "area": "Jomsom area",
+   "lat": 28.790776,
+   "lng": 83.740221,
+   "hours": null,
+   "website": "https://www.andrewrogers.org/land-art/nepal/rhythms-of-life-8/",
+   "phone": null,
+   "line": "Land art installation in the valley."
+  },
+  {
+   "id": "n3595105449",
+   "name": "Janaki Mandir",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "janakpur",
+   "area": "Janakpur",
+   "lat": 26.730411,
+   "lng": 85.92566,
+   "hours": "24/7",
+   "website": null,
+   "phone": null,
+   "line": "The grand white marble temple at the centre of town."
+  },
+  {
+   "id": "w415014511",
+   "name": "Bibah Mandap",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "janakpur",
+   "area": "Janakpur",
+   "lat": 26.730981,
+   "lng": 85.925004,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Temple marking the wedding of Ram and Sita."
+  },
+  {
+   "id": "w89406697",
+   "name": "Ganga Sagar",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "janakpur",
+   "area": "Janakpur",
+   "lat": 26.728375,
+   "lng": 85.930171,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Sacred pond in town, lively in the evening."
+  },
+  {
+   "id": "w89406696",
+   "name": "Dhanush Sagar",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "janakpur",
+   "area": "Janakpur",
+   "lat": 26.728191,
+   "lng": 85.928372,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w511437191",
+   "name": "Tharu Museum",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "bardiya",
+   "area": "Rajapur",
+   "lat": 28.461373,
+   "lng": 81.147398,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Tharu museum and information centre in Rajapur."
   }
  ]
 }

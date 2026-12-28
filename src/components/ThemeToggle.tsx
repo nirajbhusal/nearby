@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Moon, Settings, Sun } from "lucide-react";
 import { applyThemeChoice, useThemeChoice, useProfile, useUnits, writeProfile, writeUnits } from "@/lib/profile-store";
+import { DestinationPicker } from "@/components/spots/DestinationPicker";
 import { homeCityId, type ThemeChoice } from "@/lib/local-profile";
-import { CITIES } from "@/lib/spots/buckets";
+import { cityInfo } from "@/lib/spots/buckets";
 import { paintTheme } from "@/lib/tod";
 
 const CHOICES: { id: ThemeChoice; label: string }[] = [
@@ -108,13 +109,11 @@ export function SettingsMenu() {
             </button>
           </div>
           <p className="settings-pop-label">Your city</p>
-          <div className="settings-pop-row" role="group" aria-label="Your city">
-            {CITIES.map((city) => (
-              <button key={city.id} type="button" aria-pressed={homeCityId(profile) === city.id} onClick={() => writeProfile({ ...profile, homeCity: city.label })}>
-                {city.label}
-              </button>
-            ))}
-          </div>
+          <DestinationPicker
+            label="Your city"
+            value={homeCityId(profile)}
+            onChange={(city) => city !== "all" && writeProfile({ ...profile, homeCity: cityInfo(city).label })}
+          />
         </div>
       ) : null}
     </div>

@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta(
   "The buzz · Nearby",
-  "What everyone around you in Kathmandu and Pokhara is eating, seeing and doing today, by neighbourhood.",
+  "What everyone around you is eating, seeing and doing today, by neighbourhood.",
   "/feed",
 );
 

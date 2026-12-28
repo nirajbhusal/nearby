@@ -72,7 +72,22 @@ const BUCKETS = [
 const CITIES = [
   { id: "kathmandu", label: "Kathmandu" },
   { id: "pokhara", label: "Pokhara" },
+  { id: "chitwan", label: "Chitwan & Sauraha" },
+  { id: "lumbini", label: "Lumbini" },
+  { id: "bandipur", label: "Bandipur" },
+  { id: "biratnagar", label: "Biratnagar" },
+  { id: "mustang", label: "Mustang" },
+  { id: "janakpur", label: "Janakpur" },
+  { id: "butwal", label: "Butwal" },
+  { id: "dharan", label: "Dharan & Bhedetar" },
+  { id: "ilam", label: "Ilam & Kanyam" },
+  { id: "nagarkot", label: "Nagarkot" },
+  { id: "dhulikhel", label: "Dhulikhel" },
+  { id: "bhairahawa", label: "Bhairahawa" },
+  { id: "bardiya", label: "Bardiya" },
 ];
+
+const CITY_IDS = new Set(CITIES.map((city) => city.id));
 
 function text(value) {
   if (typeof value !== "string") return null;
@@ -85,10 +100,14 @@ function list(value) {
 }
 
 function cityOf(row) {
+  const destination = String(row.destination ?? "");
+  if (CITY_IDS.has(destination)) return destination;
   const city = String(row.city ?? "");
   const town = String(row.town ?? "");
-  if (city === "pokhara" || city === "Pokhara" || town === "Pokhara") return "pokhara";
-  return "kathmandu";
+  if (CITY_IDS.has(city)) return city;
+  if (city === "Pokhara" || town === "Pokhara") return "pokhara";
+  if (city === "Kathmandu Valley" || city === "Kathmandu") return "kathmandu";
+  throw new Error(`Unknown destination for ${row.id}: ${row.destination ?? row.city}`);
 }
 
 const EAT_ORDER = ["momo", "thakali", "local", "coffee", "food"];
