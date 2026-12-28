@@ -1,0 +1,981 @@
+{
+ "source": "OpenStreetMap contributors, ODbL",
+ "osm_base": "2026-12-28T11:04:34Z",
+ "places": [
+  {
+   "id": "n3092671516",
+   "name": "Astrek Climbing Wall",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.716351,
+   "lng": 85.312678,
+   "hours": null,
+   "website": "http://astrekclimbingwall.com/",
+   "phone": null,
+   "line": "Climbing wall in the middle of Thamel. Chalk up."
+  },
+  {
+   "id": "n5481584718",
+   "name": "Outdoor Adventure Centre",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.716309,
+   "lng": 85.313386,
+   "hours": "Mo-Su 10:00-21:00",
+   "website": null,
+   "phone": null,
+   "line": "Climb and train indoors, ten till nine."
+  },
+  {
+   "id": "n5420159853",
+   "name": "Kathmandu Sport Climbing Centre",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "kathmandu",
+   "area": "Paknajol",
+   "lat": 27.715993,
+   "lng": 85.307471,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Sport climbing for first-timers and wall addicts."
+  },
+  {
+   "id": "n4065088730",
+   "name": "Bouldering Gym, Patan",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "kathmandu",
+   "area": "Patan",
+   "lat": 27.673093,
+   "lng": 85.322548,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Short walls, soft landings, sore forearms."
+  },
+  {
+   "id": "n13116573452",
+   "name": "Golfutar Skate Park",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "kathmandu",
+   "area": "Golfutar",
+   "lat": 27.75173,
+   "lng": 85.344965,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Ramps, rails and a friendly crowd to fall over with."
+  },
+  {
+   "id": "n4582351699",
+   "name": "Go Kart",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "kathmandu",
+   "area": "Ring Road",
+   "lat": 27.678798,
+   "lng": 85.302695,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Last one over the line buys dinner."
+  },
+  {
+   "id": "w178431626",
+   "name": "Jump KTM Indoor Trampoline Park",
+   "kinds": [
+    "games"
+   ],
+   "city": "kathmandu",
+   "area": "Dhumbarahi",
+   "lat": 27.734716,
+   "lng": 85.34576,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Indoor trampolines. Your knees will complain, your inner kid won't."
+  },
+  {
+   "id": "n14136363739",
+   "name": "Jump Jhamsikhel",
+   "kinds": [
+    "games"
+   ],
+   "city": "kathmandu",
+   "area": "Jhamsikhel",
+   "lat": 27.682991,
+   "lng": 85.310174,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Trampolines on the Patan side. Socks on, dignity off."
+  },
+  {
+   "id": "n10032702917",
+   "name": "Fun Land",
+   "kinds": [
+    "games"
+   ],
+   "city": "kathmandu",
+   "area": "Bhrikuti Mandap",
+   "lat": 27.697588,
+   "lng": 85.318876,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "An ice rink in Kathmandu. Yes, really."
+  },
+  {
+   "id": "w186148765",
+   "name": "Kathmandu Fun Park",
+   "kinds": [
+    "games"
+   ],
+   "city": "kathmandu",
+   "area": "Bhrikuti Mandap",
+   "lat": 27.700872,
+   "lng": 85.319516,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Old-school rides and cotton-candy energy."
+  },
+  {
+   "id": "n12291042426",
+   "name": "OOPS Nepal",
+   "kinds": [
+    "games"
+   ],
+   "city": "kathmandu",
+   "area": "Chabahil",
+   "lat": 27.723588,
+   "lng": 85.339051,
+   "hours": null,
+   "website": "https://www.oopsnp.com/",
+   "phone": null,
+   "line": "Arcade night, sorted."
+  },
+  {
+   "id": "w234098633",
+   "name": "X-cel Recreation Centre",
+   "kinds": [
+    "games"
+   ],
+   "city": "kathmandu",
+   "area": "Baluwatar",
+   "lat": 27.723537,
+   "lng": 85.332452,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Futsal with friends. Trash talk included."
+  },
+  {
+   "id": "n10050716157",
+   "name": "Balkot Pool & Snooker House",
+   "kinds": [
+    "games"
+   ],
+   "city": "kathmandu",
+   "area": "Balkot",
+   "lat": 27.665126,
+   "lng": 85.367219,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Rack them up."
+  },
+  {
+   "id": "w52885782",
+   "name": "Central Zoo",
+   "kinds": [
+    "games"
+   ],
+   "city": "kathmandu",
+   "area": "Jawalakhel",
+   "lat": 27.67319,
+   "lng": 85.310719,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Tigers, rhinos and red pandas in the middle of Patan."
+  },
+  {
+   "id": "w448614133",
+   "name": "Whoopee Land",
+   "kinds": [
+    "splash"
+   ],
+   "city": "kathmandu",
+   "area": "Chobhar",
+   "lat": 27.66176,
+   "lng": 85.28649,
+   "hours": "10:00-17:00",
+   "website": null,
+   "phone": null,
+   "line": "Water slides and rides, open ten till five."
+  },
+  {
+   "id": "w302847876",
+   "name": "Kathmandu Fun Valley",
+   "kinds": [
+    "splash"
+   ],
+   "city": "kathmandu",
+   "area": "Bhaktapur side",
+   "lat": 27.647127,
+   "lng": 85.467167,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Full water-park day out. Pack a dry shirt."
+  },
+  {
+   "id": "w208412356",
+   "name": "Nature Revisited Swimming Pool",
+   "kinds": [
+    "splash"
+   ],
+   "city": "kathmandu",
+   "area": "Dhapasi",
+   "lat": 27.747303,
+   "lng": 85.330997,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w185960377",
+   "name": "Balaju Swimming Pool",
+   "kinds": [
+    "splash"
+   ],
+   "city": "kathmandu",
+   "area": "Balaju",
+   "lat": 27.732975,
+   "lng": 85.300368,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "The classic city cool-down."
+  },
+  {
+   "id": "w206093286",
+   "name": "Dibya Swimming Pool",
+   "kinds": [
+    "splash"
+   ],
+   "city": "kathmandu",
+   "area": "Boudha side",
+   "lat": 27.712984,
+   "lng": 85.359865,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n12408679301",
+   "name": "QFX Chhaya Center (Thamel)",
+   "kinds": [
+    "screen"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.715592,
+   "lng": 85.313215,
+   "hours": null,
+   "website": "https://www.qfxcinemas.com/",
+   "phone": "+977 01 5252125",
+   "line": "Big screen, bigger popcorn, right in Thamel."
+  },
+  {
+   "id": "n12408909001",
+   "name": "Big Movies",
+   "kinds": [
+    "screen"
+   ],
+   "city": "kathmandu",
+   "area": "Kamalpokhari",
+   "lat": 27.709611,
+   "lng": 85.326719,
+   "hours": null,
+   "website": "https://bigmovies.com.np/",
+   "phone": "+977 01 4011643;+977 01 4011645",
+   "line": null
+  },
+  {
+   "id": "n9412182817",
+   "name": "One Cinemas",
+   "kinds": [
+    "screen"
+   ],
+   "city": "kathmandu",
+   "area": "Baneshwor",
+   "lat": 27.6923,
+   "lng": 85.336359,
+   "hours": null,
+   "website": "https://onecinemas.com.np",
+   "phone": "+977 01 5903206;+977 01 5903207;+977 9801977486",
+   "line": null
+  },
+  {
+   "id": "w180218166",
+   "name": "Kirtipur Cineplex",
+   "kinds": [
+    "screen"
+   ],
+   "city": "kathmandu",
+   "area": "Kirtipur",
+   "lat": 27.671409,
+   "lng": 85.278741,
+   "hours": null,
+   "website": "https://www.kirtipurcineplex.com/",
+   "phone": "01-4333433",
+   "line": null
+  },
+  {
+   "id": "n4863826021",
+   "name": "Q's Cinemas",
+   "kinds": [
+    "screen"
+   ],
+   "city": "kathmandu",
+   "area": "Durbar Marg",
+   "lat": 27.709734,
+   "lng": 85.319194,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n10023273927",
+   "name": "QFX Cinemas Bhaktapur",
+   "kinds": [
+    "screen"
+   ],
+   "city": "kathmandu",
+   "area": "Bhaktapur",
+   "lat": 27.675247,
+   "lng": 85.397379,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n10973663907",
+   "name": "Kausi Theatre",
+   "kinds": [
+    "screen"
+   ],
+   "city": "kathmandu",
+   "area": "Teku",
+   "lat": 27.698029,
+   "lng": 85.304418,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Live theatre, up close."
+  },
+  {
+   "id": "w126183887",
+   "name": "National Theatre",
+   "kinds": [
+    "screen"
+   ],
+   "city": "kathmandu",
+   "area": "Jamal",
+   "lat": 27.709117,
+   "lng": 85.31424,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w24758025",
+   "name": "Narayanhiti Palace Museum",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "kathmandu",
+   "area": "Durbar Marg",
+   "lat": 27.715661,
+   "lng": 85.320161,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Wander through a former royal palace. Closed Tuesdays and Wednesdays."
+  },
+  {
+   "id": "w905518415",
+   "name": "Museum of Nepali Art",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.71506,
+   "lng": 85.309784,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Nepali art, old and new, off the Thamel lanes."
+  },
+  {
+   "id": "w502031421",
+   "name": "Taragaon Museum",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "kathmandu",
+   "area": "Boudha",
+   "lat": 27.720027,
+   "lng": 85.356623,
+   "hours": "Mo-Fr,Su 10:00-17:00; Sa,PH off",
+   "website": "https://taragaonmuseum.com/",
+   "phone": "+977 15911857",
+   "line": "Brick vaults, good light, art inside. A short walk from the stupa."
+  },
+  {
+   "id": "w136488251",
+   "name": "National Museum, Chhauni",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "kathmandu",
+   "area": "Chhauni",
+   "lat": 27.705439,
+   "lng": 85.289137,
+   "hours": null,
+   "website": "https://www.nationalmuseum.gov.np/",
+   "phone": "+977 14271478",
+   "line": "The national collection, best before a Swayambhu climb."
+  },
+  {
+   "id": "w208812198",
+   "name": "Natural History Museum",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "kathmandu",
+   "area": "Swayambhu",
+   "lat": 27.71457,
+   "lng": 85.287828,
+   "hours": "09:00-19:00",
+   "website": null,
+   "phone": "977014271899",
+   "line": null
+  },
+  {
+   "id": "n2852782177",
+   "name": "The City Museum Kathmandu",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "kathmandu",
+   "area": "Durbar Marg",
+   "lat": 27.711014,
+   "lng": 85.318259,
+   "hours": null,
+   "website": "http://thecitymuseum.org/",
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n6499243432",
+   "name": "Changu Museum",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "kathmandu",
+   "area": "Changunarayan",
+   "lat": 27.716517,
+   "lng": 85.429241,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Tiny museum, big hilltop village charm."
+  },
+  {
+   "id": "w207293089",
+   "name": "Nepal Art Council",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "kathmandu",
+   "area": "Babar Mahal",
+   "lat": 27.692219,
+   "lng": 85.323459,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Check what's hanging this week."
+  },
+  {
+   "id": "n8695713363",
+   "name": "Gallery of Creatives",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.714134,
+   "lng": 85.314102,
+   "hours": "Mo-Sa 09:00-17:00",
+   "website": "https://Galleryofcreatives.com",
+   "phone": null,
+   "line": "Small gallery, easy to fall into between coffees."
+  },
+  {
+   "id": "n14256553462",
+   "name": "Science Playground",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "kathmandu",
+   "area": "Bhaktapur",
+   "lat": 27.664203,
+   "lng": 85.399688,
+   "hours": "Mo-Su 09:00-19:00",
+   "website": "https://science-playground.com",
+   "phone": null,
+   "line": "Push it, pull it, ask why. Fun for grown-ups too."
+  },
+  {
+   "id": "w1156893063",
+   "name": "Paragliding takeoff, Mandredhunga",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "pokhara",
+   "area": "Mandredhunga",
+   "lat": 28.269719,
+   "lng": 83.92008,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Run, jump, float over Phewa Lake."
+  },
+  {
+   "id": "w1573507013",
+   "name": "Paragliding takeoff, Toripani",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "pokhara",
+   "area": "Toripani",
+   "lat": 28.259584,
+   "lng": 83.934176,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Another launch hill. Watch first, then be brave."
+  },
+  {
+   "id": "n10758437454",
+   "name": "Paragliding landing zone",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "pokhara",
+   "area": "Phewa Lake west",
+   "lat": 28.23387,
+   "lng": 83.90561,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Not flying today? Cheer the gliders in as they land."
+  },
+  {
+   "id": "n4499970892",
+   "name": "360 Paragliding",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.20632,
+   "lng": 83.962829,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w1454866352",
+   "name": "Go-Kart Pokhara",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "pokhara",
+   "area": "Phewa north shore",
+   "lat": 28.226868,
+   "lng": 83.945623,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Helmets on. Friendships tested."
+  },
+  {
+   "id": "w905839263",
+   "name": "Annapurna Skatepark",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara city",
+   "lat": 28.202566,
+   "lng": 83.987748,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "A skatepark under the Annapurnas. Hard to beat."
+  },
+  {
+   "id": "n1681282758",
+   "name": "Chhetri Sisters Cliff",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "pokhara",
+   "area": "Khahare",
+   "lat": 28.225995,
+   "lng": 83.962594,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Real rock, real climbing."
+  },
+  {
+   "id": "w544475497",
+   "name": "Maurice Herzog Climbing Wall",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "pokhara",
+   "area": "Ratopahiro",
+   "lat": 28.18935,
+   "lng": 83.982852,
+   "hours": null,
+   "website": "https://internationalmountainmuseum.org/?page_id=77",
+   "phone": null,
+   "line": "Climb a wall at the Mountain Museum. On theme."
+  },
+  {
+   "id": "n568497246",
+   "name": "Boats on Phewa Lake",
+   "kinds": [
+    "splash"
+   ],
+   "city": "pokhara",
+   "area": "Phewa Lake",
+   "lat": 28.203489,
+   "lng": 83.962608,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Grab a paddle and drift. The most Pokhara thing you can do."
+  },
+  {
+   "id": "w570024311",
+   "name": "Big Splash Waterpark",
+   "kinds": [
+    "splash"
+   ],
+   "city": "pokhara",
+   "area": "Kundahar",
+   "lat": 28.203815,
+   "lng": 84.020708,
+   "hours": "Mo-Su 07:30-19:00",
+   "website": "https://www.facebook.com/bigbitefastfood",
+   "phone": null,
+   "line": "Slides, pools and a proper splash day."
+  },
+  {
+   "id": "w399598419",
+   "name": "CM Swimming Pool",
+   "kinds": [
+    "splash"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara city",
+   "lat": 28.22789,
+   "lng": 83.988216,
+   "hours": "8:00 - 18:00",
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w438981610",
+   "name": "Penguin Swimming Pool",
+   "kinds": [
+    "splash"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara north",
+   "lat": 28.256246,
+   "lng": 83.963029,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "A pool called Penguin. Sold."
+  },
+  {
+   "id": "w922509026",
+   "name": "Disneyland Pokhara",
+   "kinds": [
+    "games"
+   ],
+   "city": "pokhara",
+   "area": "Khahare",
+   "lat": 28.218196,
+   "lng": 83.958101,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Not that Disneyland. This one's by the lake."
+  },
+  {
+   "id": "w423371882",
+   "name": "Chacha Hue Fun Park",
+   "kinds": [
+    "games"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara city",
+   "lat": 28.196032,
+   "lng": 83.981451,
+   "hours": "9:00-18:00",
+   "website": null,
+   "phone": null,
+   "line": "Rides, noise and snacks, nine till six."
+  },
+  {
+   "id": "n5158248653",
+   "name": "P and B Game House",
+   "kinds": [
+    "games"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara city",
+   "lat": 28.23183,
+   "lng": 83.988138,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n10928955710",
+   "name": "SBG Game House",
+   "kinds": [
+    "games"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara north",
+   "lat": 28.242376,
+   "lng": 83.986981,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Pool cues and game nights."
+  },
+  {
+   "id": "w435773057",
+   "name": "Himalayan Golf Course",
+   "kinds": [
+    "games"
+   ],
+   "city": "pokhara",
+   "area": "Majheripatan",
+   "lat": 28.172326,
+   "lng": 84.032386,
+   "hours": null,
+   "website": "https://www.himalayangolfcourse.com",
+   "phone": null,
+   "line": "Golf with mountains watching."
+  },
+  {
+   "id": "w1272055909",
+   "name": "Movie Garden",
+   "kinds": [
+    "screen"
+   ],
+   "city": "pokhara",
+   "area": "Khahare",
+   "lat": 28.219922,
+   "lng": 83.958897,
+   "hours": "Mo-Su 18:00-23:00",
+   "website": null,
+   "phone": null,
+   "line": "Films outdoors, six till eleven. Bring a layer and someone to share popcorn with."
+  },
+  {
+   "id": "n5124042653",
+   "name": "Midtown Cinemas",
+   "kinds": [
+    "screen"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara city",
+   "lat": 28.211395,
+   "lng": 83.984398,
+   "hours": null,
+   "website": null,
+   "phone": "+97761530781",
+   "line": null
+  },
+  {
+   "id": "n3700730527",
+   "name": "8D-Magic Theater",
+   "kinds": [
+    "screen"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara city",
+   "lat": 28.222406,
+   "lng": 83.987911,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Eight whole D's."
+  },
+  {
+   "id": "w564752772",
+   "name": "Pokhara Planetarium & Science Centre",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "pokhara",
+   "area": "Batulechaur",
+   "lat": 28.265824,
+   "lng": 83.976123,
+   "hours": "Su-Fr 08:00-16:00",
+   "website": null,
+   "phone": "9856087780",
+   "line": "Lie back and look at stars in the daytime."
+  },
+  {
+   "id": "w419608190",
+   "name": "International Mountain Museum",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "pokhara",
+   "area": "Ratopahiro",
+   "lat": 28.189305,
+   "lng": 83.981064,
+   "hours": "Su-Sa 9:00-16:30",
+   "website": "https://www.internationalmountainmuseum.org",
+   "phone": "977-61-460742",
+   "line": "Everything about the peaks you've been staring at."
+  },
+  {
+   "id": "w564059950",
+   "name": "Gurkha Memorial Museum",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara north",
+   "lat": 28.246206,
+   "lng": 83.988533,
+   "hours": "08:00-16:30",
+   "website": "https://gurkhamuseum.org.np/",
+   "phone": "061-441762",
+   "line": "Gurkha stories, told properly."
+  },
+  {
+   "id": "w120747249",
+   "name": "Annapurna Butterfly Museum",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara city",
+   "lat": 28.239237,
+   "lng": 83.991431,
+   "hours": "10:00 -17:00",
+   "website": null,
+   "phone": null,
+   "line": "Wings in every colour."
+  },
+  {
+   "id": "n4213348389",
+   "name": "Devi's Falls",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "pokhara",
+   "area": "Chhorepatan",
+   "lat": 28.189896,
+   "lng": 83.95888,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "The river drops straight into the ground. Loud in monsoon."
+  },
+  {
+   "id": "w454210722",
+   "name": "Mahendra Cave",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "pokhara",
+   "area": "Batulechaur",
+   "lat": 28.272365,
+   "lng": 83.979135,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Duck your head and go underground."
+  },
+  {
+   "id": "w568646426",
+   "name": "Bat Cave",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "pokhara",
+   "area": "Batulechaur",
+   "lat": 28.267778,
+   "lng": 83.97546,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Yes, there are bats. That's the whole idea."
+  },
+  {
+   "id": "w239888846",
+   "name": "Seti River Gorge",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara north",
+   "lat": 28.245652,
+   "lng": 83.989344,
+   "hours": "07:00-18:00",
+   "website": null,
+   "phone": null,
+   "line": "A deep, narrow gorge hiding inside the city."
+  }
+ ]
+}

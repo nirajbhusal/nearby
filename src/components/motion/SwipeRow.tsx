@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { Heart, Share } from "lucide-react";
+import { Hand, Share } from "lucide-react";
 import { isSaved, toggleSaved, useSaved } from "@/lib/profile-store";
 import type { SavedRecord } from "@/lib/local-profile";
 import { hapticTick, shareOrCopy } from "@/lib/item-link";
@@ -58,14 +58,17 @@ export function SwipeHint() {
       return;
     }
     if (hide) return;
-    setShow(true);
+    const timer = window.setTimeout(() => setShow(true), 0);
     const onUsed = () => setShow(false);
     window.addEventListener(USED_EVENT, onUsed);
-    return () => window.removeEventListener(USED_EVENT, onUsed);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener(USED_EVENT, onUsed);
+    };
   }, []);
 
   if (!show || !touch) return null;
-  return <p className="swipe-hint">Swipe to save or share</p>;
+  return <p className="swipe-hint">Swipe right if you&rsquo;re in, left to send it to friends.</p>;
 }
 
 export function SwipeRow({
@@ -94,7 +97,7 @@ export function SwipeRow({
       setPop(true);
       window.setTimeout(() => setPop(false), 320);
     }
-    showToast(removing ? "Removed" : "Saved", () => toggleSaved(item));
+    showToast(removing ? "Off your plans" : "You're in! It's on your plans.", () => toggleSaved(item));
   }
 
   function commitShare() {
@@ -179,12 +182,12 @@ export function SwipeRow({
     >
       {side === "save" ? (
         <div className="swipe-action is-save" aria-hidden>
-          <Heart className={pop ? "swipe-heart is-pop" : "swipe-heart"} size={22} strokeWidth={1.5} fill={on ? "currentColor" : "none"} />
+          <Hand className={pop ? "swipe-heart is-pop" : "swipe-heart"} size={26} strokeWidth={2.2} />
         </div>
       ) : null}
       {side === "share" ? (
         <div className="swipe-action is-share" aria-hidden>
-          <Share size={20} strokeWidth={1.5} />
+          <Share size={24} strokeWidth={2.2} />
         </div>
       ) : null}
       <div

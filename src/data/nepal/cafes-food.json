@@ -24,7 +24,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Home-grown coffee chain branch on the edge of Thamel.",
+  "description": "Homegrown Nepali coffee on the edge of Thamel. Caffeine first, plans second.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -54,7 +54,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Branch of the local Himalayan Java coffee chain.",
+  "description": "The local coffee chain everyone meets at. Yes, this one too.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -84,14 +84,14 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Himalayan Java branch on Pulchowk Road.",
+  "description": "Himalayan Java on Pulchowk Road. A very safe \"let's meet at\".",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
  },
  {
   "id": "n7816973945",
-  "name": "HImalayan Java Baluwatar",
+  "name": "Himalayan Java Baluwatar",
   "category": [
    "coffee"
   ],
@@ -114,7 +114,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Himalayan Java branch in Baluwatar.",
+  "description": "Java, but make it Baluwatar.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -145,7 +145,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Long-running café-restaurant with wood-fired pizza.",
+  "description": "Wood-fired pizza and a long Thamel history. Share two, regret nothing.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -176,7 +176,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Roadhouse branch near the Boudhanath stupa.",
+  "description": "Pizza a few steps from the Boudha stupa. Date night, solved.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -207,7 +207,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Roadhouse branch in the Jhamsikhel dining strip.",
+  "description": "Wood-fired pizza on the Jhamsikhel strip.",
   "known_for": "pizza",
   "known_for_source": "OSM cuisine tag",
   "cross_check_sources": []
@@ -237,7 +237,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Mediterranean-style sibling of the Roadhouse group.",
+  "description": "The Mediterranean one from the Roadhouse crew. Order for the table.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -267,7 +267,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Popular vegetarian Middle-Eastern-leaning restaurant with floor seating.",
+  "description": "Shoes off, floor cushions, big veggie plates. A Thamel favourite.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -298,7 +298,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Busy Tibetan-style eatery near Chhetrapati.",
+  "description": "Busy Tibetan spot near Chhetrapati. Busy is a good sign.",
   "known_for": "tibetan",
   "known_for_source": "OSM cuisine tag",
   "cross_check_sources": []
@@ -328,7 +328,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Cultural dining house in a restored mansion with set meals and performances.",
+  "description": "Set feast, live performances, old mansion. Bring the visiting cousins.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": [
@@ -360,7 +360,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Multi-course traditional banquet restaurant inside Dwarika's Hotel.",
+  "description": "Course after course of Nepali banquet, inside Dwarika's. Come very hungry.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -391,7 +391,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Traditional-style restaurant in an old Thamel townhouse.",
+  "description": "Traditional plates in an old Thamel townhouse. Candlelit-dinner energy.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -421,7 +421,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Garden restaurant serving Bhutanese and Tibetan dishes.",
+  "description": "Bhutanese and Tibetan dishes in a hidden Thamel garden.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -451,7 +451,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Budget tandoori and naan spot in Thamel.",
+  "description": "Hot naan, tiny bill.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -482,7 +482,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Small Thamel momo restaurant.",
+  "description": "Small room, serious momo.",
   "known_for": "momo",
   "known_for_source": "name",
   "cross_check_sources": []
@@ -512,7 +512,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Restaurant set in a historic garden compound off Kantipath.",
+  "description": "A historic garden compound off Kantipath. Dress up a bit.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -543,7 +543,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Long-standing Tibetan restaurant in Thamel.",
+  "description": "Old-school Tibetan that Thamel has loved for years.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -574,7 +574,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Thamel café with breakfasts and coffee.",
+  "description": "Breakfasts and coffee for slow Thamel mornings.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -604,7 +604,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Specialty coffee bar from a local roaster.",
+  "description": "Specialty coffee from a local roaster. Go on, ask about the beans.",
   "known_for": "specialty coffee",
   "known_for_source": "OSM cuisine tag (coffee_shop)",
   "cross_check_sources": []
@@ -634,7 +634,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Kar.ma Coffee outlet in Jhamsikhel.",
+  "description": "The Jhamsikhel home of Kar.ma Coffee.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -664,7 +664,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Compact Thamel coffee shop.",
+  "description": "Compact, cosy and very good at coffee.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -694,7 +694,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Local coffee brand café.",
+  "description": "Local beans, open till eight.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -724,7 +724,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Rooftop-style café-restaurant with international menu.",
+  "description": "Up on the roof with a menu that goes everywhere. Open till eleven.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -755,7 +755,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Multi-floor Thamel restaurant with a rooftop and bakery.",
+  "description": "Keep climbing. The rooftop and the bakery are both worth it.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -786,7 +786,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "French café-restaurant in the Babar Mahal Revisited courtyard.",
+  "description": "French café in the prettiest courtyard at Babar Mahal Revisited.",
   "known_for": "french",
   "known_for_source": "OSM cuisine tag",
   "cross_check_sources": []
@@ -816,7 +816,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Café in an older house setting.",
+  "description": "Coffee in a lovely old house.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -846,7 +846,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": "aggregated listing; review count not shown",
-  "description": "Neighbourhood Newari kitchen often recommended by locals.",
+  "description": "Chhoila the locals swear by.",
   "known_for": "buff chhoila",
   "known_for_source": "exploreallaboutnepal.com guide",
   "cross_check_sources": [
@@ -878,7 +878,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Newari restaurant branch with low floor seating.",
+  "description": "Low seats, big Newari flavours.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": [
@@ -910,7 +910,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Family-run Newari eatery right on Patan Durbar Square.",
+  "description": "Bara and chatamari right on Patan Durbar Square. A rite of passage.",
   "known_for": "bara and chatamari",
   "known_for_source": "Condé Nast Traveller ME",
   "cross_check_sources": [
@@ -944,7 +944,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Rooftop café overlooking the temple roofs of the square.",
+  "description": "Rooftop seats over the temple roofs of Patan. Golden hour, please.",
   "known_for": "rooftop view",
   "known_for_source": "katajaam.com",
   "cross_check_sources": [
@@ -977,7 +977,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Smaller rooftop café-restaurant by the square.",
+  "description": "The smaller rooftop on the square. Shh.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": [
@@ -1010,7 +1010,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Café run in support of local women artisans and cooks.",
+  "description": "Run in support of local women cooks and artisans. Eat well, do good.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": [
@@ -1042,7 +1042,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Café on the quiet Swotha square in Patan.",
+  "description": "Coffee on quiet little Swotha square.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1073,7 +1073,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Courtyard restaurant and wine café in Jhamsikhel.",
+  "description": "Courtyard, wine and no hurry at all.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1104,7 +1104,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Restaurant serving regional dishes from across the hills and plains.",
+  "description": "Dishes from the hills to the plains, all on one menu.",
   "known_for": "newari, thakali, mithila",
   "known_for_source": "OSM cuisine tag",
   "cross_check_sources": []
@@ -1135,7 +1135,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Jhamsikhel eatery with a café menu.",
+  "description": "An easy Jhamsikhel yes when nobody can decide.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1165,7 +1165,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Thakali kitchen serving set meals.",
+  "description": "Thakali sets in Jhamsikhel. Bring an appetite.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1195,7 +1195,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Thakali-style restaurant named after the Himalayan herb.",
+  "description": "Named after the herb that gives Himalayan dal its kick.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1225,7 +1225,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Thakali set-meal kitchen in central Kathmandu.",
+  "description": "Thakali sets right in the middle of the city.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1255,7 +1255,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Thakali kitchen in central Kathmandu.",
+  "description": "Dal bhat power, Naxal side.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1285,7 +1285,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Thakali restaurant with its own website.",
+  "description": "A whole house of Thakali. Say less.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1315,7 +1315,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Thakali restaurant in a courtyard setting.",
+  "description": "Thakali in a courtyard up in Bansbari.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1345,7 +1345,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Thakali and local cuisine restaurant.",
+  "description": "Thakali with a few local extras.",
   "known_for": "thakali",
   "known_for_source": "OSM cuisine tag",
   "cross_check_sources": []
@@ -1376,7 +1376,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Thakali and momo restaurant near Boudha.",
+  "description": "Thakali or momo? Boudha says both.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1406,7 +1406,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Newari kitchen in central Kathmandu.",
+  "description": "A Newari kitchen in the middle of town.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1436,7 +1436,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Newari restaurant with an extensive traditional menu.",
+  "description": "Chatamari, bara, samay baji and a menu that keeps going.",
   "known_for": "chatamari, bara, samay baji",
   "known_for_source": "OSM cuisine tag",
   "cross_check_sources": []
@@ -1466,7 +1466,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Branch of the Newa Lahana Newari chain.",
+  "description": "A west-side branch of the Newari favourite.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": [
@@ -1498,7 +1498,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Bhaktapur branch of Newa Lahana near Taumadhi Square.",
+  "description": "Samay baji a short stroll from Taumadhi Square.",
   "known_for": "samay baji",
   "known_for_source": "fulltimeexplorer.com",
   "cross_check_sources": [
@@ -1530,7 +1530,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Newa Lahana branch in Kirtipur.",
+  "description": "Newari plates up in Kirtipur. Worth the hill.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1560,7 +1560,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Newari restaurant near Uma Maheshwor temple.",
+  "description": "Newari food by the Uma Maheshwor temple.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1591,7 +1591,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Restaurant facing the Nyatapola temple.",
+  "description": "Lunch with the Nyatapola temple staring right at you.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1621,7 +1621,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Shop selling Bhaktapur's famous sweet curd.",
+  "description": "Bhaktapur's famous sweet curd, straight from the clay pot.",
   "known_for": "juju dhau",
   "known_for_source": "name",
   "cross_check_sources": []
@@ -1651,7 +1651,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Heritage café near the Changu Narayan temple.",
+  "description": "Coffee stop by the Changu Narayan temple. Opens early.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1682,7 +1682,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Rooftop café looking onto the Boudhanath stupa.",
+  "description": "A rooftop looking straight at the Boudhanath stupa.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1712,7 +1712,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Garden restaurant close to the stupa.",
+  "description": "Garden tables near the stupa. Breathe out.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1742,7 +1742,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Vietnamese restaurant near Boudha.",
+  "description": "Big bowls of pho near Boudha.",
   "known_for": "vietnamese",
   "known_for_source": "OSM cuisine tag",
   "cross_check_sources": []
@@ -1772,7 +1772,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Vietnamese restaurant in Patan.",
+  "description": "Pho on the Patan side. Slurping encouraged.",
   "known_for": "vietnamese",
   "known_for_source": "OSM cuisine tag",
   "cross_check_sources": []
@@ -1802,7 +1802,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Korean restaurant branch.",
+  "description": "Korean plates for a loud table.",
   "known_for": "korean",
   "known_for_source": "OSM cuisine tag",
   "cross_check_sources": []
@@ -1833,7 +1833,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Momo specialist.",
+  "description": "Momo specialists. The clue is in the name.",
   "known_for": "momo",
   "known_for_source": "OSM cuisine tag",
   "cross_check_sources": []
@@ -1864,7 +1864,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Bota momo chain outlet.",
+  "description": "Bota momo in Anamnagar. Order one more plate than you think.",
   "known_for": "momo",
   "known_for_source": "name",
   "cross_check_sources": []
@@ -1894,7 +1894,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Branch of the Nanglo bakery café chain.",
+  "description": "Bakes and coffee from a name Kathmandu grew up with.",
   "known_for": "bakery",
   "known_for_source": "OSM cuisine tag",
   "cross_check_sources": []
@@ -1925,7 +1925,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Bakery Cafe chain outlet.",
+  "description": "The Bakery Cafe, still a reliable catch-up spot.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1956,7 +1956,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Organic café with lake views.",
+  "description": "Organic plates with the lake right there.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -1986,7 +1986,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Long-running Lakeside restaurant and bar.",
+  "description": "A long-running Lakeside hangout for dinner that turns into drinks.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2016,7 +2016,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Pizzeria popular on Lakeside.",
+  "description": "Pizza by the lake. An offer you can't refuse.",
   "known_for": "pizza",
   "known_for_source": "OSM cuisine tag",
   "cross_check_sources": []
@@ -2047,7 +2047,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Pokhara branch of the vegetarian OR2K.",
+  "description": "The Lakeside branch of the veggie crowd-pleaser.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2077,14 +2077,14 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Restaurant on Lakeside with its own website.",
+  "description": "Easy-going Lakeside plates.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
  },
  {
   "id": "n5537615880",
-  "name": "Moondance Resturant and Bar",
+  "name": "Moondance Restaurant and Bar",
   "category": [
    "food"
   ],
@@ -2107,7 +2107,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Long-established Lakeside restaurant and bar.",
+  "description": "Dinner, drinks and a proper Lakeside old-timer.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2137,7 +2137,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Lakeside café.",
+  "description": "A Lakeside café for doing very little.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2168,7 +2168,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Lakeside café-kitchen with breakfasts.",
+  "description": "Breakfast people, this one's yours.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2198,7 +2198,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Multi-cuisine Lakeside restaurant.",
+  "description": "A bit of everything, all by the lake.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2229,7 +2229,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Restaurant serving local and Indian dishes.",
+  "description": "Local and Indian plates on the Lakeside strip.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2259,7 +2259,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Garden restaurant by the lake.",
+  "description": "Garden tables by the water. Stay for sunset.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2289,7 +2289,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Restaurant attached to a Lakeside hotel.",
+  "description": "A Lakeside staple. Come hungry, obviously.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2319,7 +2319,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Italian restaurant on Lakeside Marg.",
+  "description": "Italian on Lakeside Marg.",
   "known_for": "italian",
   "known_for_source": "OSM cuisine tag",
   "cross_check_sources": []
@@ -2349,7 +2349,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "International bar-restaurant.",
+  "description": "Little windows, big menu, good drinks.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2379,7 +2379,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Lakeside restaurant near the water.",
+  "description": "Tables near the water. Bring someone nice.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2409,7 +2409,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": "aggregated listing; review count not shown",
-  "description": "Lakeside coffee shop.",
+  "description": "Follow the white rabbit to coffee.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2439,7 +2439,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": "aggregated listing; review count not shown",
-  "description": "Tea and coffee house on Lakeside.",
+  "description": "Tea or coffee? This place does both properly.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2469,7 +2469,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Specialty coffee shop with a barista school.",
+  "description": "Specialty coffee with a barista school attached. They know.",
   "known_for": "specialty coffee",
   "known_for_source": "nako.com.np",
   "cross_check_sources": [
@@ -2502,7 +2502,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": "aggregated listing; review count not shown",
-  "description": "Pokhara branch of Roadhouse Cafe.",
+  "description": "Pizza night, Pokhara edition.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2532,7 +2532,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": "aggregated listing; review count not shown",
-  "description": "Lakeside café.",
+  "description": "Chilled café on the north end of Lakeside.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2562,7 +2562,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Coffee house known for bagels.",
+  "description": "Bagels in Pokhara. We're as happy as you are.",
   "known_for": "bagels",
   "known_for_source": "name/website",
   "cross_check_sources": []
@@ -2592,7 +2592,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Coffee house with breakfasts and crêpes.",
+  "description": "Crêpes and coffee by Hallan Chowk. Early birds welcome.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2622,7 +2622,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Himalayan Java Pokhara branch.",
+  "description": "Your Java fix, now with a lake.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2652,7 +2652,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Café with Korean and Japanese-influenced menu.",
+  "description": "Coffee with a Korean and Japanese twist.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2682,7 +2682,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Breakfast and coffee café.",
+  "description": "Breakfast from six. Perfect after a Sarangkot sunrise.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2712,7 +2712,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Café of a local coffee producer.",
+  "description": "Coffee from people who produce it themselves.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2742,7 +2742,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Dessert café with cakes and ice cream.",
+  "description": "Cakes. Ice cream. No notes.",
   "known_for": "desserts",
   "known_for_source": "OSM cuisine tag",
   "cross_check_sources": []
@@ -2772,7 +2772,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": "aggregated listing; review count not shown",
-  "description": "Lakeside restaurant and bar.",
+  "description": "Lakeside dinner and drinks.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2802,7 +2802,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Thakali kitchen recommended by locals.",
+  "description": "Go for the veg khana set. Locals do.",
   "known_for": "veg khana set",
   "known_for_source": "fulltimeexplorer.com",
   "cross_check_sources": [
@@ -2834,7 +2834,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Thakali kitchen with lodge-style décor.",
+  "description": "Dal bhat in a cosy lodge-style room.",
   "known_for": "dal bhat",
   "known_for_source": "fulltimeexplorer.com",
   "cross_check_sources": [
@@ -2866,7 +2866,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": "aggregated listing; review count not shown",
-  "description": "Thakali set-meal house on Lakeside Marg.",
+  "description": "Thakali sets on Lakeside Marg.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2896,7 +2896,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Thakali kitchen on Lakeside.",
+  "description": "The KTM name, the Pokhara pace.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2926,7 +2926,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Thakali kitchen on Lakeside.",
+  "description": "Marpha-inspired Thakali on Lakeside.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2956,7 +2956,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Thakali bhanchha ghar on Lakeside.",
+  "description": "Royal by name, Thakali by heart.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -2986,7 +2986,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Thakali bhanchha ghar on Lakeside.",
+  "description": "Pull up a seat and eat like family.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -3016,7 +3016,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Thakali kitchen in the city centre.",
+  "description": "Thakali in the city, away from the Lakeside crowd.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -3047,7 +3047,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Homestyle bhanchha ghar.",
+  "description": "Homestyle cooking at the south end of Lakeside.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -3077,7 +3077,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Newari snack house in Damside.",
+  "description": "Newari snacks in Damside. Perfect with a cold drink.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -3107,7 +3107,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Newari restaurant.",
+  "description": "A full Newari feast in the city.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -3137,7 +3137,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Newari snack house.",
+  "description": "Quick Newari bites, city side.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -3168,7 +3168,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Momo restaurant.",
+  "description": "Momo with a Kathmandu accent.",
   "known_for": "momo",
   "known_for_source": "name",
   "cross_check_sources": []
@@ -3199,7 +3199,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Momo restaurant.",
+  "description": "Mitho means tasty. They mean it.",
   "known_for": "momo",
   "known_for_source": "OSM cuisine tag (dumplings)",
   "cross_check_sources": []
@@ -3230,7 +3230,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Local and breakfast restaurant.",
+  "description": "Breakfasts and local plates by the lake.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -3261,7 +3261,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Tibetan and local restaurant.",
+  "description": "Tibetan and local plates. Good for groups.",
   "known_for": null,
   "known_for_source": null,
   "cross_check_sources": []
@@ -3291,7 +3291,7 @@
   "rating_source": null,
   "rating_date": null,
   "rating_note": null,
-  "description": "Korean restaurant.",
+  "description": "Korean by the lake. Order the spicy one.",
   "known_for": "korean",
   "known_for_source": "OSM/website",
   "cross_check_sources": []

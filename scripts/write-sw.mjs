@@ -15,17 +15,14 @@ function walk(dir, acc = []) {
 
 const shell = [
   "index.html",
-  "charge/index.html",
-  "food/index.html",
+  "eat/index.html",
+  "hangout/index.html",
+  "live/index.html",
+  "play/index.html",
   "feed/index.html",
   "best/index.html",
   "join/index.html",
-  "jobs/index.html",
-  "learn/index.html",
-  "events/index.html",
-  "nomad/index.html",
-  "nomad/kathmandu/index.html",
-  "nomad/pokhara/index.html",
+  "profile/index.html",
   "about/index.html",
   "manifest.webmanifest",
   "icon.svg",
@@ -50,7 +47,7 @@ for (const file of walk(join(outDir, "_next/static"))) {
   urls.add(`/nearby/${rel}`);
 }
 
-const body = `const CACHE = "nearby-shell-v6";
+const body = `const CACHE = "nearby-shell-v7";
 const PRECACHE = ${JSON.stringify([...urls], null, 2)};
 
 self.addEventListener("install", (event) => {

@@ -27,15 +27,15 @@ export class MapBoundary extends Component<Props, State> {
   render() {
     if (this.state.message === null) return this.props.children;
     return (
-      <div className="charge-map map-fallback" role="status">
+      <div className="spot-map map-fallback" role="status">
         <MapPinOff size={32} strokeWidth={1.6} aria-hidden className="map-fallback-icon" />
-        <p className="map-fallback-title">The map could not open here</p>
+        <p className="map-fallback-title">The map bailed on us</p>
         <div className="map-fallback-actions">
           <button type="button" className="btn-primary" onClick={this.props.onList}>
             Show the list
           </button>
           <button type="button" className="btn-secondary" onClick={() => window.location.reload()}>
-            Reload
+            Try again
           </button>
         </div>
         <p className="fine map-fallback-detail">Details: {this.state.message}</p>

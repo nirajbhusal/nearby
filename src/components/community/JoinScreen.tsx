@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Check, LocateFixed } from "lucide-react";
-import { HomeIllustration } from "@/components/home/HomeIllustrations";
+import { Glyph } from "@/components/spots/Flyer";
 import { toHref } from "@/components/SiteLink";
 import { MemberAvatar } from "@/components/community/parts";
 import { community } from "@/lib/community/backend";
@@ -26,9 +26,9 @@ import { showToast } from "@/lib/toast";
 const CITIES: GroupCity[] = ["kathmandu", "pokhara"];
 
 const HOUSE_RULES = [
-  "Post what you saw, ate or know yourself.",
-  "Be kind. No hate, no harassment, no private details about other people.",
-  "No spam or paid reviews. Owners say so when they review their own place.",
+  "Post what you saw, ate or did yourself.",
+  "Be the guest people invite back. No hate, no harassment, no private details about anyone.",
+  "No spam or paid reviews. If it's your own place, say so.",
 ];
 
 /** Only same-site paths are allowed as the place to go after signing up. */
@@ -55,12 +55,12 @@ export function JoinScreen() {
       <header className="page-hero section-hero">
         <div className="section-banner">
           <div className="section-hero-copy">
-            <h1 className="font-display page-title">{member ? "You are in" : "Join Nearby"}</h1>
+            <h1 className="shout page-title">{member ? "You're in!" : "Join in"}</h1>
             <p className="lede">
-              {member ? "Post, like and review as yourself." : "Sign up to post, like and review places near you."}
+              {member ? "Go on, tell people what's good." : "Post what's happening, rate your favourites and find your people."}
             </p>
           </div>
-          <HomeIllustration kind="join" className="page-art" />
+          <Glyph id="party" className="page-art" />
         </div>
       </header>
 
@@ -68,7 +68,7 @@ export function JoinScreen() {
         <SignedIn member={member} next={next} posts={state.posts.filter((post) => post.authorId === member.id).length} reviews={state.reviews.filter((review) => review.authorId === member.id).length} />
       ) : (
         <>
-          <div className="segment cm-city" role="group" aria-label="Sign up or log in">
+          <div className="seg" role="group" aria-label="Sign up or log in">
             <button type="button" aria-pressed={mode === "signup"} onClick={() => setMode("signup")}>
               Sign up
             </button>
@@ -218,7 +218,7 @@ function SignUpForm({ taken, onConfirmEmail }: { taken: string[]; onConfirmEmail
       onConfirmEmail();
       return;
     }
-    showToast(`Welcome, ${result.value.name}`);
+    showToast(`${result.value.name}, you're in!`);
   }
 
   return (
@@ -280,10 +280,10 @@ function SignUpForm({ taken, onConfirmEmail }: { taken: string[]; onConfirmEmail
         </>
       ) : null}
       <div className="cm-field">
-        <span id="join-area">Your home area</span>
+        <span id="join-area">Your neighbourhood</span>
         <div className="cm-row">
           <select className="cm-input" aria-labelledby="join-area" value={groupId} onChange={(event) => setGroupId(event.target.value)}>
-            <option value="">Choose an area</option>
+            <option value="">Pick your patch</option>
             {CITIES.map((id) => (
               <optgroup key={id} label={GROUP_CITY_LABEL[id]}>
                 {NEARBY_GROUPS.filter((item) => item.city === id).map((item) => (
@@ -328,7 +328,7 @@ function SignUpForm({ taken, onConfirmEmail }: { taken: string[]; onConfirmEmail
         </ul>
         <label className="cm-check">
           <input type="checkbox" checked={agreed} onChange={(event) => setAgreed(event.target.checked)} />
-          <span>I will follow the house rules.</span>
+          <span>Sounds fair, I&rsquo;m in.</span>
         </label>
       </div>
       {error ? (
@@ -338,7 +338,7 @@ function SignUpForm({ taken, onConfirmEmail }: { taken: string[]; onConfirmEmail
       ) : null}
       <div className="cm-form-foot">
         <button type="submit" className="btn-primary" disabled={busy}>
-          Create account
+          Let me in
         </button>
       </div>
     </form>
@@ -410,7 +410,7 @@ function LogIn({ members }: { members: Member[] }) {
   if (members.length === 0) {
     return (
       <section className="cm-form" aria-label="Log in">
-        <p className="cm-form-title">No account on this phone yet</p>
+        <p className="cm-form-title">Nobody&rsquo;s joined on this phone yet</p>
         <p className="group-note">Sign up first. Logging in from another phone arrives when Nearby accounts are switched on.</p>
       </section>
     );

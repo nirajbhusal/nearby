@@ -17,12 +17,13 @@ import {
 } from "@/lib/community/logic";
 import { useCommunity } from "@/lib/community/store";
 import type { Review, ReviewTag } from "@/lib/community/types";
+import type { Bucket } from "@/lib/spots/types";
 import { showToast } from "@/lib/toast";
 
 const TAG_LABEL = new Map(REVIEW_TAGS.map((tag) => [tag.id, tag.label]));
 
 /** Reviews and ratings for one place: the summary, your own review, and everyone else's. */
-export function PlaceReviews({ placeId, placeName, next }: { placeId: string; placeName: string; next: string }) {
+export function PlaceReviews({ placeId, placeName, bucket, next }: { placeId: string; placeName: string; bucket: Bucket; next: string }) {
   const state = useCommunity();
   const now = useNow();
   const member = currentMember(state);
@@ -34,7 +35,7 @@ export function PlaceReviews({ placeId, placeName, next }: { placeId: string; pl
   return (
     <section className="cm-reviews" aria-labelledby={`reviews-${placeId}`}>
       <div className="cm-reviews-head">
-        <h3 id={`reviews-${placeId}`}>Reviews</h3>
+        <h3 id={`reviews-${placeId}`}>The verdict</h3>
         {score?.average != null ? (
           <p className="cm-score">
             <Stars value={score.average} />
@@ -45,18 +46,19 @@ export function PlaceReviews({ placeId, placeName, next }: { placeId: string; pl
           </p>
         ) : (
           <p className="cm-score">
-            <span>No reviews yet</span>
+            <span>Nobody&rsquo;s called it yet</span>
           </p>
         )}
       </div>
 
-      {!member ? <JoinPrompt action="review this place" next={next} /> : null}
+      {!member ? <JoinPrompt action="rate this place" next={next} /> : null}
 
       {member && (!mine || editing) ? (
         <ReviewForm
           key={mine?.id ?? "new"}
           placeId={placeId}
           placeName={placeName}
+          bucket={bucket}
           existing={mine}
           onDone={() => setEditing(false)}
         />
@@ -104,7 +106,7 @@ export function PlaceReviews({ placeId, placeName, next }: { placeId: string; pl
                     }}
                   >
                     <ThumbsUp size={16} strokeWidth={1.6} aria-hidden />
-                    <span>Helpful{likes > 0 ? ` · ${likes}` : ""}</span>
+                    <span>Same{likes > 0 ? ` · ${likes}` : ""}</span>
                   </button>
                   {own ? (
                     <>
@@ -140,11 +142,13 @@ export function PlaceReviews({ placeId, placeName, next }: { placeId: string; pl
 function ReviewForm({
   placeId,
   placeName,
+  bucket,
   existing,
   onDone,
 }: {
   placeId: string;
   placeName: string;
+  bucket: Bucket;
   existing: Review | null;
   onDone: () => void;
 }) {
@@ -165,45 +169,47 @@ function ReviewForm({
       return;
     }
     setError(null);
-    showToast(existing ? "Review updated" : "Review saved");
+    showToast(existing ? "Verdict updated" : "Verdict in. Nice one.");
     onDone();
   }
 
   return (
     <form className="cm-form" onSubmit={submit}>
-      <p className="cm-form-title">{existing ? "Edit your review" : `How was ${placeName}?`}</p>
+      <p className="cm-form-title">{existing ? "Change your verdict" : `So, how was ${placeName}?`}</p>
       <StarInput value={stars} onChange={setStars} />
+      {bucket === "eat" ? (
+        <label className="cm-field">
+          <span>What did you order? (optional)</span>
+          <input
+            className="cm-input"
+            value={dish}
+            maxLength={DISH_MAX}
+            onChange={(event) => setDish(event.target.value)}
+            placeholder="Jhol momo, flat white"
+            autoComplete="off"
+          />
+        </label>
+      ) : null}
       <label className="cm-field">
-        <span>What did you have? (optional)</span>
-        <input
-          className="cm-input"
-          value={dish}
-          maxLength={DISH_MAX}
-          onChange={(event) => setDish(event.target.value)}
-          placeholder="Jhol momo, flat white"
-          autoComplete="off"
-        />
-      </label>
-      <label className="cm-field">
-        <span>Your review (optional)</span>
+        <span>Spill it (optional)</span>
         <textarea
           className="cm-input cm-textarea"
           value={text}
           maxLength={REVIEW_MAX}
           rows={3}
           onChange={(event) => setText(event.target.value)}
-          placeholder="What should someone know before they go?"
+          placeholder="What should a friend know before they go?"
         />
       </label>
       <div className="chip-wrap" role="group" aria-label="This place is">
-        {REVIEW_TAGS.map((tag) => {
+        {REVIEW_TAGS.filter((tag) => tag.id !== "work" || tags.includes("work")).map((tag) => {
           const on = tags.includes(tag.id);
           return (
             <button
               key={tag.id}
               type="button"
               aria-pressed={on}
-              className={on ? "chip chip-on" : "chip"}
+              className="chip"
               onClick={() => setTags(on ? tags.filter((id) => id !== tag.id) : [...tags, tag.id])}
             >
               {tag.label}
@@ -226,7 +232,7 @@ function ReviewForm({
           </button>
         ) : null}
         <button type="submit" className="btn-primary" disabled={busy}>
-          {existing ? "Update review" : "Save review"}
+          {existing ? "Update it" : "Post it"}
         </button>
       </div>
     </form>

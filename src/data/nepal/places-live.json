@@ -1,0 +1,795 @@
+{
+ "source": "Neighbourhoods and stays from nomad-stays.json, which holds the sources for each record",
+ "places": [
+  {
+   "id": "area-thamel",
+   "name": "Thamel",
+   "kinds": [
+    "area"
+   ],
+   "city": "kathmandu",
+   "area": "Kathmandu Valley",
+   "lat": 27.716658,
+   "lng": 85.312702,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Never sleeps",
+    "Cafés everywhere",
+    "Loud"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Live inside the party. Bars, cafés and gigs at your door, earplugs in your drawer."
+  },
+  {
+   "id": "area-jhamsikhel",
+   "name": "Jhamsikhel & Sanepa",
+   "kinds": [
+    "area"
+   ],
+   "city": "kathmandu",
+   "area": "Kathmandu Valley",
+   "lat": 27.6834,
+   "lng": 85.3048,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Café strip",
+    "Chilled",
+    "International"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Brunch neighbourhood. Good coffee, good dinners and calmer nights than Thamel."
+  },
+  {
+   "id": "area-patan",
+   "name": "Old Patan",
+   "kinds": [
+    "area"
+   ],
+   "city": "kathmandu",
+   "area": "Kathmandu Valley",
+   "lat": 27.673399,
+   "lng": 85.325056,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Courtyards",
+    "Heritage",
+    "Easygoing"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Temple squares, tiny courtyards and rooftops. Your evening walk is a UNESCO site."
+  },
+  {
+   "id": "area-boudha",
+   "name": "Boudha",
+   "kinds": [
+    "area"
+   ],
+   "city": "kathmandu",
+   "area": "Kathmandu Valley",
+   "lat": 27.721391,
+   "lng": 85.36204,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Calm",
+    "Spiritual",
+    "Rooftops"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Prayer flags, rooftop cafés and slow laps of the stupa at dusk."
+  },
+  {
+   "id": "area-lazimpat",
+   "name": "Lazimpat",
+   "kinds": [
+    "area"
+   ],
+   "city": "kathmandu",
+   "area": "Kathmandu Valley",
+   "lat": 27.721508,
+   "lng": 85.320765,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Central",
+    "Walkable",
+    "Grown-up"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Close enough to walk to Thamel, far enough to sleep after it."
+  },
+  {
+   "id": "area-baluwatar",
+   "name": "Baluwatar",
+   "kinds": [
+    "area"
+   ],
+   "city": "kathmandu",
+   "area": "Kathmandu Valley",
+   "lat": 27.724603,
+   "lng": 85.331017,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Leafy",
+    "Quiet",
+    "Tea houses"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Quiet streets with a surprising number of cafés and tea houses."
+  },
+  {
+   "id": "area-lakeside",
+   "name": "Lakeside",
+   "kinds": [
+    "area"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara",
+   "lat": 28.213142,
+   "lng": 83.957286,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Lake life",
+    "Live music",
+    "Walkable"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "The heart of it all. Live music, lake walks and somebody always up for one more."
+  },
+  {
+   "id": "area-baidam",
+   "name": "Baidam",
+   "kinds": [
+    "area"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara",
+   "lat": 28.208664,
+   "lng": 83.963109,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Side streets",
+    "Garden vibes",
+    "Near the lake"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Slip off the main strip and keep the lake a short walk away."
+  },
+  {
+   "id": "area-khahare",
+   "name": "Khahare",
+   "kinds": [
+    "area"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara",
+   "lat": 28.217645,
+   "lng": 83.958969,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Lake views",
+    "Backpackers",
+    "Mellow"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "The mellow north end. Lake views, simple stays and long breakfasts."
+  },
+  {
+   "id": "area-sarangkot",
+   "name": "Sarangkot",
+   "kinds": [
+    "area"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara",
+   "lat": 28.244522,
+   "lng": 83.947654,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Sunrise",
+    "Big peaks",
+    "Quiet"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Wake up above the clouds with the Annapurnas for neighbours."
+  },
+  {
+   "id": "area-damside",
+   "name": "Damside",
+   "kinds": [
+    "area"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara",
+   "lat": 28.195281,
+   "lng": 83.970392,
+   "approx": true,
+   "website": null,
+   "perks": [
+    "Lake",
+    "Slow",
+    "Low-key"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "The quieter shore of Phewa for people who like their evenings slow."
+  },
+  {
+   "id": "ktm-stay-tiny-living-putalisadak",
+   "name": "Tiny Living Apartments",
+   "kinds": [
+    "apartment"
+   ],
+   "city": "kathmandu",
+   "area": "Putalisadak",
+   "lat": 27.707392,
+   "lng": 85.322398,
+   "approx": true,
+   "website": "https://www.tinylivingapartments.com/",
+   "perks": [
+    "Rooftop terrace",
+    "Kitchen"
+   ],
+   "price": "From NPR 95,000 a month",
+   "price_as_of": "2026-09-26",
+   "line": "Small apartments, big rooftop. Your friends will want to come over."
+  },
+  {
+   "id": "ktm-stay-zen-nest-thamel",
+   "name": "Zen Nest",
+   "kinds": [
+    "coliving"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.711207,
+   "lng": 85.308615,
+   "approx": true,
+   "website": "https://zennestnepal.com/",
+   "perks": [
+    "In-house café",
+    "Shared living"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Coliving in Thamel with a café downstairs. Instant housemates."
+  },
+  {
+   "id": "ktm-stay-nomad-hotel-lazimpat",
+   "name": "Nomad Hotel Lazimpat",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "kathmandu",
+   "area": "Lazimpat",
+   "lat": 27.720123,
+   "lng": 85.320541,
+   "approx": false,
+   "website": "https://nomad.com.np/",
+   "perks": [
+    "Kitchenette",
+    "Long stays"
+   ],
+   "price": "From USD 85 a night",
+   "price_as_of": "2026-09-26",
+   "line": "Hotel perks with your own little kitchen."
+  },
+  {
+   "id": "ktm-stay-namaste-residence-lazimpat",
+   "name": "Namaste Residence",
+   "kinds": [
+    "apartment"
+   ],
+   "city": "kathmandu",
+   "area": "Lazimpat",
+   "lat": 27.721508,
+   "lng": 85.320765,
+   "approx": true,
+   "website": "https://namasteresidence.com/",
+   "perks": [
+    "Rooftop terrace",
+    "Kitchen"
+   ],
+   "price": "From NPR 40,000 a month",
+   "price_as_of": "2026-09-26",
+   "line": "Your own flat in Lazimpat, with a rooftop for sundowners."
+  },
+  {
+   "id": "ktm-stay-maya-manor-hattisar",
+   "name": "Maya Manor",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "kathmandu",
+   "area": "Hattisar",
+   "lat": 27.713372,
+   "lng": 85.322658,
+   "approx": false,
+   "website": "https://mayamanorhotel.com/",
+   "perks": [
+    "Courtyard",
+    "Lounge"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "A boutique hotel with a courtyard made for long chats."
+  },
+  {
+   "id": "ktm-stay-sagarmatha-apartment-sanepa",
+   "name": "Sagarmatha Apartment B&B",
+   "kinds": [
+    "apartment"
+   ],
+   "city": "kathmandu",
+   "area": "Jhamsikhel & Sanepa",
+   "lat": 27.681175,
+   "lng": 85.306767,
+   "approx": false,
+   "website": "https://sagarmathaapartment.com/en-us/",
+   "perks": [
+    "Kitchen",
+    "Short or long stays"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Breakfast sorted, Jhamsikhel's cafés next."
+  },
+  {
+   "id": "ktm-stay-hotel-harmony-jhamsikhel",
+   "name": "Hotel Harmony Bistro",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "kathmandu",
+   "area": "Jhamsikhel & Sanepa",
+   "lat": 27.680859,
+   "lng": 85.310293,
+   "approx": true,
+   "website": "https://www.hotelharmonynepal.com/home",
+   "perks": [
+    "Bistro downstairs",
+    "Dorms and rooms"
+   ],
+   "price": "From USD 22 a night",
+   "price_as_of": "2026-09-26",
+   "line": "Dorms, doubles and a bistro, right on Patan's fun side."
+  },
+  {
+   "id": "ktm-stay-cosy-nepal-patan",
+   "name": "Cosy Nepal",
+   "kinds": [
+    "apartment"
+   ],
+   "city": "kathmandu",
+   "area": "Old Patan",
+   "lat": 27.674825,
+   "lng": 85.32541,
+   "approx": false,
+   "website": "https://cosynepal.com/",
+   "perks": [
+    "Old Patan",
+    "Short or long stays"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Homes tucked into old Patan. Live like you grew up there."
+  },
+  {
+   "id": "ktm-stay-newa-chen-patan",
+   "name": "Newa Chén",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "kathmandu",
+   "area": "Old Patan",
+   "lat": 27.675325,
+   "lng": 85.326147,
+   "approx": false,
+   "website": "https://www.newachen.com/",
+   "perks": [
+    "Courtyard garden",
+    "Heritage"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "A traditional Newari house with a courtyard garden."
+  },
+  {
+   "id": "ktm-stay-thamel-nomads",
+   "name": "Thamel Nomads",
+   "kinds": [
+    "hostel"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.719489,
+   "lng": 85.311723,
+   "approx": false,
+   "website": "https://www.thamelnomads.com/",
+   "perks": [
+    "Social hostel",
+    "Private rooms"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Meet the whole hostel by dinner, or take a private room and don't."
+  },
+  {
+   "id": "ktm-stay-kgh-thamel",
+   "name": "Kathmandu Guest House",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.715583,
+   "lng": 85.310125,
+   "approx": false,
+   "website": "https://ktmgh.com/kathmandu-guest-house/",
+   "perks": [
+    "Garden courtyard",
+    "Café on site"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "The Thamel legend. The garden is the best place to plan absolutely nothing."
+  },
+  {
+   "id": "ktm-stay-alobar1000",
+   "name": "Alobar1000 Hostel",
+   "kinds": [
+    "hostel"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.715619,
+   "lng": 85.314336,
+   "approx": false,
+   "website": "https://alobar1000.com/",
+   "perks": [
+    "Hostel crowd",
+    "Library"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Classic Thamel hostel. Arrive solo, leave with a group chat."
+  },
+  {
+   "id": "ktm-stay-flock-hostel",
+   "name": "Flock Hostel Kathmandu",
+   "kinds": [
+    "hostel"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.716835,
+   "lng": 85.30652,
+   "approx": true,
+   "website": "https://flockhostels.com/",
+   "perks": [
+    "Rooftop bar",
+    "Library"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "There's a rooftop bar. That's the pitch."
+  },
+  {
+   "id": "ktm-stay-dragon-guesthouse-boudha",
+   "name": "Dragon Guesthouse",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "kathmandu",
+   "area": "Boudha",
+   "lat": 27.725291,
+   "lng": 85.361035,
+   "approx": false,
+   "website": "https://dragonguesthouse.info/",
+   "perks": [
+    "Garden",
+    "Long stays welcome"
+   ],
+   "price": "From NPR 1,300 a night",
+   "price_as_of": "2026-09-26",
+   "line": "A garden guesthouse near the stupa. Come for a night, stay for weeks."
+  },
+  {
+   "id": "ktm-stay-bodhi-guest-house-boudha",
+   "name": "Bodhi Guest House",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "kathmandu",
+   "area": "Boudha",
+   "lat": 27.725921,
+   "lng": 85.360833,
+   "approx": false,
+   "website": "https://www.bodhiguesthouse.com/",
+   "perks": [
+    "Rooftop",
+    "Garden"
+   ],
+   "price": "From USD 7 a night",
+   "price_as_of": "2026-09-26",
+   "line": "Rooftop, garden and Boudha at your feet."
+  },
+  {
+   "id": "pkr-stay-nomad-basecamp",
+   "name": "Nomad Basecamp",
+   "kinds": [
+    "coliving"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.213142,
+   "lng": 83.957286,
+   "approx": true,
+   "website": "https://www.nomadhausnepal.com/",
+   "perks": [
+    "Pool",
+    "Monthly crew"
+   ],
+   "price": "From USD 699 a month",
+   "price_as_of": "2026-09-26",
+   "line": "Move in with a crew for a month. Pool, ridge views and new best friends."
+  },
+  {
+   "id": "pkr-stay-comfort-suites-apartment",
+   "name": "Comfort Suites Apartment",
+   "kinds": [
+    "apartment"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.213142,
+   "lng": 83.957286,
+   "approx": true,
+   "website": "https://gitagautam.com.np/",
+   "perks": [
+    "Rooftop terrace",
+    "Kitchen"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "A Lakeside flat with a rooftop to call your own."
+  },
+  {
+   "id": "pkr-stay-new-pokhara-lodge",
+   "name": "New Pokhara Lodge",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "pokhara",
+   "area": "Baidam",
+   "lat": 28.204333,
+   "lng": 83.967058,
+   "approx": false,
+   "website": "https://www.pokharalodge.com/",
+   "perks": [
+    "Garden",
+    "Shared kitchen"
+   ],
+   "price": "From NPR 35,000 a month",
+   "price_as_of": "2026-09-26",
+   "line": "Garden lodge with a shared kitchen, where dinner turns social."
+  },
+  {
+   "id": "pkr-stay-north-star-guest-house",
+   "name": "North Star Guest House",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.213142,
+   "lng": 83.957286,
+   "approx": true,
+   "website": "http://www.pokharaguesthouse.com/",
+   "perks": [
+    "Rooftop",
+    "Long stays"
+   ],
+   "price": "From USD 150 a month",
+   "price_as_of": "2026-09-26",
+   "line": "Rooftop hangs and long, lazy lake months."
+  },
+  {
+   "id": "pkr-stay-montana-inn",
+   "name": "Montana Inn",
+   "kinds": [
+    "apartment"
+   ],
+   "city": "pokhara",
+   "area": "Baidam",
+   "lat": 28.208665,
+   "lng": 83.964979,
+   "approx": false,
+   "website": "https://montana.com.np/",
+   "perks": [
+    "Balcony",
+    "Kitchen"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Cook in, eat on the balcony, wander to the lake."
+  },
+  {
+   "id": "pkr-stay-holiday-home-apartment",
+   "name": "Holiday Home Apartment",
+   "kinds": [
+    "apartment"
+   ],
+   "city": "pokhara",
+   "area": "Baidam",
+   "lat": 28.208664,
+   "lng": 83.963109,
+   "approx": true,
+   "website": "https://holidayhomeapartment.com/",
+   "perks": [
+    "Rooftop views",
+    "Kitchen"
+   ],
+   "price": "From NPR 35,000 a month",
+   "price_as_of": "2026-09-26",
+   "line": "Your own place in Baidam with views from the top."
+  },
+  {
+   "id": "pkr-stay-silver-oaks-inn",
+   "name": "The Silver Oaks Inn",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.212573,
+   "lng": 83.959902,
+   "approx": false,
+   "website": "http://www.hotelpokhara.com/",
+   "perks": [
+    "Garden"
+   ],
+   "price": "From USD 20 a night",
+   "price_as_of": "2026-09-26",
+   "line": "Lakeside rooms with a garden to come home to."
+  },
+  {
+   "id": "pkr-stay-the-mountain-house",
+   "name": "The Mountain House",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.211869,
+   "lng": 83.959954,
+   "approx": false,
+   "website": "https://pokhara-guesthouse.com/",
+   "perks": [
+    "Rooftop yoga",
+    "Terraces"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Yoga on the roof, tea on the terrace, lake down the road."
+  },
+  {
+   "id": "pkr-stay-forest-lake-backpackers",
+   "name": "Forest Lake Backpackers",
+   "kinds": [
+    "hostel"
+   ],
+   "city": "pokhara",
+   "area": "Khahare",
+   "lat": 28.221996,
+   "lng": 83.955069,
+   "approx": false,
+   "website": null,
+   "perks": [
+    "Rooftop hangout",
+    "Hostel crowd"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "A rooftop hangout with a hostel attached."
+  },
+  {
+   "id": "pkr-stay-zostel-pokhara",
+   "name": "Zostel Pokhara",
+   "kinds": [
+    "hostel"
+   ],
+   "city": "pokhara",
+   "area": "Khahare",
+   "lat": 28.223209,
+   "lng": 83.952926,
+   "approx": true,
+   "website": "https://www.zostel.com/destination/pokhara/stay/zostel-pokhara-pkhh648",
+   "perks": [
+    "Rooftop lounge",
+    "Lakeside café"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Rooftop lounge, lakeside café and backpackers from everywhere."
+  },
+  {
+   "id": "pkr-stay-haven-o-ganga",
+   "name": "Hotel Haven O'Ganga",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.210889,
+   "lng": 83.960084,
+   "approx": false,
+   "website": "https://www.havenoganga.com/",
+   "perks": [
+    "Rooftop terrace",
+    "Balconies"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Balcony by day, rooftop by night."
+  },
+  {
+   "id": "pkr-stay-superview-lodge-sarangkot",
+   "name": "Superview Lodge",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "pokhara",
+   "area": "Sarangkot",
+   "lat": 28.244626,
+   "lng": 83.94871,
+   "approx": false,
+   "website": "https://www.superview.com.np/",
+   "perks": [
+    "Mountain terrace",
+    "Sunrise"
+   ],
+   "price": "From USD 40 a night",
+   "price_as_of": "2026-09-26",
+   "line": "The view does the talking. Roll out of bed for sunrise."
+  },
+  {
+   "id": "pkr-stay-sarangkot-mountain-lodge",
+   "name": "Sarangkot Mountain Lodge",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "pokhara",
+   "area": "Sarangkot",
+   "lat": 28.244522,
+   "lng": 83.947654,
+   "approx": true,
+   "website": "https://barahi.com/properties/sarangkot-mountain-lodge/",
+   "perks": [
+    "Mountain balcony",
+    "Quiet"
+   ],
+   "price": null,
+   "price_as_of": null,
+   "line": "Your own balcony over the peaks."
+  }
+ ]
+}

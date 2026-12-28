@@ -1,42 +1,27 @@
 import assert from "node:assert/strict";
-import { isChargeRoute, isFoodRoute, moreActive, pageTitle, tabActive } from "../src/lib/route-chrome";
+import { pageTitle, routeBucket, tabActive } from "../src/lib/route-chrome";
 
-assert.equal(pageTitle("/events"), "Tech events");
-assert.equal(pageTitle("/events/"), "Tech events");
-assert.equal(pageTitle("/nearby/events/"), "Tech events");
-assert.equal(isChargeRoute("/events"), false);
-assert.equal(tabActive("/events", "/charge"), false);
-assert.equal(tabActive("/events", "/events"), true);
-assert.equal(tabActive("/ev/station", "/charge"), true);
-assert.equal(tabActive("/events", "/events"), true);
-assert.equal(pageTitle("/ev/station"), "Charging stations");
-assert.equal(pageTitle("/charge"), "Charging stations");
-assert.equal(pageTitle("/food"), "Cafés & food");
-assert.equal(pageTitle("/food/"), "Cafés & food");
-assert.equal(isFoodRoute("/food"), true);
-assert.equal(tabActive("/food", "/food"), true);
-assert.equal(tabActive("/food", "/charge"), false);
-assert.equal(moreActive("/food"), false);
-assert.equal(pageTitle("/"), "Nearby");
+for (const [path, title, bucket] of [
+  ["/", "Nearby", null],
+  ["/nearby/", "Nearby", null],
+  ["/eat", "Places to eat", "eat"],
+  ["/nearby/eat/", "Places to eat", "eat"],
+  ["/hangout/", "Places to hang out", "hangout"],
+  ["/live?city=pokhara", "Places to live", "live"],
+  ["/play", "Fun activities", "play"],
+  ["/feed", "The buzz", null],
+  ["/best", "Top picks", null],
+  ["/join", "Join in", null],
+  ["/profile", "You", null],
+  ["/about", "About", null],
+] as const) {
+  assert.equal(pageTitle(path), title, `${path} title`);
+  assert.equal(routeBucket(path), bucket, `${path} bucket`);
+}
+
 assert.equal(tabActive("/", "/"), true);
-assert.equal(tabActive("/learn", "/learn"), true);
-assert.equal(moreActive("/learn"), true);
-assert.equal(moreActive("/events"), false);
-assert.equal(pageTitle("/nomad/pokhara"), "Pokhara");
-assert.equal(pageTitle("/nomad"), "Digital nomads");
-assert.equal(pageTitle("/nomad/kathmandu"), "Digital nomads");
-assert.equal(pageTitle("/jobs"), "Tech jobs");
-assert.equal(pageTitle("/learn"), "Learn AI");
-assert.equal(pageTitle("/profile"), "Profile");
-assert.equal(pageTitle("/feed"), "Nearby now");
-assert.equal(pageTitle("/nearby/feed/"), "Nearby now");
-assert.equal(pageTitle("/best"), "Best of nearby");
-assert.equal(pageTitle("/join"), "Join Nearby");
-assert.equal(tabActive("/feed", "/feed"), true);
-assert.equal(tabActive("/feed", "/food"), false);
-assert.equal(moreActive("/feed"), false);
-assert.equal(moreActive("/best"), true);
-assert.equal(moreActive("/jobs"), true);
-assert.equal(moreActive("/join"), true);
+assert.equal(tabActive("/eat", "/"), false);
+assert.equal(tabActive("/eat/", "/eat"), true);
+assert.equal(tabActive("/eating", "/eat"), false, "a longer word is not the same section");
 
 console.log("route chrome unit checks passed");

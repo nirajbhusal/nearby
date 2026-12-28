@@ -1,72 +1,72 @@
-import { HeroSketch, HomeIllustration } from "@/components/home/HomeIllustrations";
-import { HomePeek } from "@/components/peek/Peek";
-import { DayGreeting } from "@/components/home/DayGreeting";
+import { ArrowRight } from "lucide-react";
+import { HappeningList, HappeningNow } from "@/components/home/Happenings";
 import { NepalClock } from "@/components/home/NepalClock";
+import { PlanDealer } from "@/components/home/PlanDealer";
+import { VibeLine } from "@/components/home/VibeLine";
 import { toHref } from "@/components/SiteLink";
-import { BEST_LISTS } from "@/lib/community/best";
-import { NEARBY_GROUPS } from "@/lib/community/groups";
-import { evIndex } from "@/lib/nepal/ev";
-import { foodPlaces } from "@/lib/nepal/food";
-import { eventTiming, nepalEvents } from "@/lib/nepal/events";
-import { companiesNear, jobRoleCards } from "@/lib/nepal/jobs";
-import { learnPlaces } from "@/lib/nepal/learn";
-import { nomadCities } from "@/lib/nepal/nomad";
-import { NEPAL } from "@/lib/nepal/places";
-import { pageMeta } from "@/lib/site";
+import { Glyph } from "@/components/spots/Flyer";
+import type { GlyphId } from "@/components/spots/glyphs";
+import { SITE_DESCRIPTION, SITE_TITLE, pageMeta } from "@/lib/site";
+import { BUCKETS } from "@/lib/spots/buckets";
+import { BUCKET_COUNTS } from "@/lib/spots/data";
+import type { Bucket } from "@/lib/spots/types";
 
-export const metadata = pageMeta(
-  "Nearby · All within reach",
-  "What is happening near you in Nepal: posts by neighbourhood, cafés and food with reviews, best-of lists, events, charging stations, tech jobs and more.",
-  "/",
-);
+export const metadata = pageMeta(SITE_TITLE, SITE_DESCRIPTION, "/");
 
-function noun(count: number, one: string, many: string) {
-  return count === 1 ? one : many;
-}
+const ART: Record<Bucket, [GlyphId, GlyphId, GlyphId]> = {
+  eat: ["momo", "cup", "pizza"],
+  hangout: ["disco", "beer", "vinyl"],
+  live: ["house", "key", "sofa"],
+  play: ["glider", "boat", "popcorn"],
+};
 
 export default function HomePage() {
-  const now = new Date();
-  const chargers = evIndex.length;
-  const roles = jobRoleCards(
-    companiesNear(NEPAL, { category: null, city: null, remoteOnly: false, nationwide: true }).near,
-  ).length;
-  const events = nepalEvents.filter((event) => eventTiming(event, now) !== "past").length;
-  const learn = learnPlaces.length;
-  const cities = nomadCities.length;
-  const sections = [
-    { href: "/feed", name: "Nearby now", count: NEARBY_GROUPS.length, meta: "neighbourhood groups", art: "feed" },
-    { href: "/food", name: "Cafés & food", count: foodPlaces.length, meta: noun(foodPlaces.length, "place", "places"), art: "food" },
-    { href: "/best", name: "Best of nearby", count: BEST_LISTS.length, meta: "lists, ranked by reviews", art: "best" },
-    { href: "/charge", name: "Charging stations", count: chargers, meta: noun(chargers, "charger", "chargers"), art: "charge" },
-    { href: "/jobs", name: "Tech jobs", count: roles, meta: noun(roles, "open role", "open roles"), art: "jobs" },
-    { href: "/events", name: "Tech events", count: events, meta: noun(events, "coming up", "coming up"), art: "events" },
-    { href: "/learn", name: "Learn AI", count: learn, meta: noun(learn, "place", "places"), art: "learn" },
-    { href: "/nomad", name: "Digital nomads", count: cities, meta: noun(cities, "city", "cities"), art: "nomad" },
-  ] as const;
   return (
     <main className="home">
-      <section className="start-screen">
-        <div className="home-hero">
-          <div className="home-hero-row">
-            <HomePeek />
-            <HeroSketch />
-          </div>
-          <div className="reveal-greet">
-            <DayGreeting />
-            <NepalClock />
-          </div>
-          <h1 className="font-display hero-title">Everything near you, in one place.</h1>
-        </div>
-        <div className="home-sections">
-          {sections.map((section) => (
-            <a key={section.href} className="home-section" href={toHref(section.href)}>
-              <HomeIllustration kind={section.art} />
-              <span className="home-section-name">{section.name}</span>
-              <strong className="tabular">{section.count}</strong>
-              <small>{section.meta}</small>
-            </a>
-          ))}
-        </div>
+      <header className="hero">
+        <VibeLine />
+        <h1 className="shout">Go where it&rsquo;s happening.</h1>
+        <p>Eat, hang out, live and play around Kathmandu and Pokhara. Text the group. We&rsquo;ll handle the where.</p>
+        <NepalClock />
+      </header>
+
+      <nav className="tiles" aria-label="What are you up for?">
+        {BUCKETS.map((bucket) => (
+          <a key={bucket.id} className="tile" data-bucket={bucket.id} href={toHref(bucket.href)}>
+            <span className="tile-art" aria-hidden>
+              {ART[bucket.id].map((glyph) => (
+                <Glyph key={glyph} id={glyph} />
+              ))}
+            </span>
+            <span className="shout">{bucket.label}</span>
+            <span className="tile-line">{bucket.tile}</span>
+            <span className="tile-count">
+              {BUCKET_COUNTS[bucket.id]} spots
+              <ArrowRight size={18} strokeWidth={2.6} aria-hidden />
+            </span>
+          </a>
+        ))}
+      </nav>
+
+      <HappeningNow />
+      <PlanDealer />
+      <HappeningList skipFirst />
+
+      <section className="home-social" aria-label="From people nearby">
+        <a href={toHref("/feed")}>
+          <Glyph id="vinyl" />
+          <span>
+            <strong className="shout">The buzz</strong>
+            <span>What people around you are up to right now.</span>
+          </span>
+        </a>
+        <a href={toHref("/best")}>
+          <Glyph id="momo" />
+          <span>
+            <strong className="shout">Top picks</strong>
+            <span>Best momo, best hangouts, best everything. You vote.</span>
+          </span>
+        </a>
       </section>
     </main>
   );

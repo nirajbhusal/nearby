@@ -1,0 +1,989 @@
+{
+ "source": "OpenStreetMap contributors, ODbL",
+ "osm_base": "2026-12-28T11:04:34Z",
+ "places": [
+  {
+   "id": "n4327597890",
+   "name": "Purple Haze",
+   "kinds": [
+    "live",
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.714787,
+   "lng": 85.310431,
+   "hours": "Mo-Su 17:00-24:00",
+   "website": "https://www.purplehazerockbar.com/",
+   "phone": null,
+   "line": "Rock bar, loud guitars, late finish. Bring your air-drumming friend."
+  },
+  {
+   "id": "n4697090889",
+   "name": "House of Music",
+   "kinds": [
+    "live",
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.717355,
+   "lng": 85.313229,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "The name says it. Go for the band, stay for the encore."
+  },
+  {
+   "id": "n6231328428",
+   "name": "Reggae Bar Thamel",
+   "kinds": [
+    "live",
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.714749,
+   "lng": 85.310209,
+   "hours": null,
+   "website": "http://reggaebarthamel.com/",
+   "phone": "+977 9851053436",
+   "line": "One love, cold drinks and a very relaxed dress code."
+  },
+  {
+   "id": "n4104026289",
+   "name": "Roots Restro and Bar Nepal",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.714303,
+   "lng": 85.310801,
+   "hours": "Su-Th 12:00-23:30; Fr 12:00-24:00; Sa 13:00-24:00",
+   "website": null,
+   "phone": "977014700490",
+   "line": "Right on the chowk, which makes it the easiest meet-up point in Thamel."
+  },
+  {
+   "id": "n4764660021",
+   "name": "Tom & Jerry's",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.715575,
+   "lng": 85.310485,
+   "hours": "Mo-Su 16:00-23:59",
+   "website": null,
+   "phone": "+9779851072794",
+   "line": "Pub that opens at four. So does your evening."
+  },
+  {
+   "id": "n6316039085",
+   "name": "Paddy Foley’s Irish Pub",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.715103,
+   "lng": 85.310377,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Irish pub energy in the middle of Thamel. Someone will start singing."
+  },
+  {
+   "id": "n4363030845",
+   "name": "Everest Irish Pub",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.716714,
+   "lng": 85.310143,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n4764659922",
+   "name": "Sam's Bar",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.716269,
+   "lng": 85.310055,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Small pub, big chats. The kind of place you leave with new friends."
+  },
+  {
+   "id": "n6078491985",
+   "name": "Electric Pagoda",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.715667,
+   "lng": 85.309665,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n13306573301",
+   "name": "BlackBird",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.714926,
+   "lng": 85.310137,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n4774872364",
+   "name": "Beta House",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.716005,
+   "lng": 85.31172,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n8402298659",
+   "name": "Grasshopper Cafe and Bar",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.715754,
+   "lng": 85.30956,
+   "hours": null,
+   "website": null,
+   "phone": "+9779841225722",
+   "line": "Café by day, bar by night. No need to change seats."
+  },
+  {
+   "id": "n5066973421",
+   "name": "Shamrock Rooftop Bar",
+   "kinds": [
+    "bar",
+    "sunset"
+   ],
+   "city": "kathmandu",
+   "area": "Paknajol",
+   "lat": 27.712561,
+   "lng": 85.308574,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Rooftop drinks above the Thamel buzz."
+  },
+  {
+   "id": "n9076898201",
+   "name": "Bitters & Co.",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Lazimpat",
+   "lat": 27.723194,
+   "lng": 85.32158,
+   "hours": "Su-Sa 14:00-24:00",
+   "website": null,
+   "phone": null,
+   "line": "Open from two, pouring until midnight."
+  },
+  {
+   "id": "w204881928",
+   "name": "Attic Bar",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Lazimpat",
+   "lat": 27.719075,
+   "lng": 85.320406,
+   "hours": null,
+   "website": "http://www.attic.com.np/",
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n13260745701",
+   "name": "Bar 1 Durbarmarg",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Durbar Marg",
+   "lat": 27.711295,
+   "lng": 85.318903,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Dress up a little. It's Durbar Marg."
+  },
+  {
+   "id": "n13304539501",
+   "name": "Barc Cocktails",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Thapathali",
+   "lat": 27.691828,
+   "lng": 85.316919,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Cocktails first, decisions later."
+  },
+  {
+   "id": "n9529645929",
+   "name": "Fudo Eats and Drinks",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Baluwatar",
+   "lat": 27.729432,
+   "lng": 85.330749,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n1892815646",
+   "name": "Vesper House",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Jhamsikhel",
+   "lat": 27.67606,
+   "lng": 85.313838,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "A Jhamsikhel classic for long, slow evenings."
+  },
+  {
+   "id": "n9951983477",
+   "name": "Bunker Hill Pub",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Jhamsikhel",
+   "lat": 27.685645,
+   "lng": 85.312752,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n9944043218",
+   "name": "Drishya",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Patan",
+   "lat": 27.672489,
+   "lng": 85.324854,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "A drink a few steps from Patan Durbar Square."
+  },
+  {
+   "id": "n1964968475",
+   "name": "Factory",
+   "kinds": [
+    "club"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.714841,
+   "lng": 85.310826,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Thamel dance floor. Save some energy for after midnight."
+  },
+  {
+   "id": "n3632902993",
+   "name": "Club 25 Hours",
+   "kinds": [
+    "club"
+   ],
+   "city": "kathmandu",
+   "area": "Tangal",
+   "lat": 27.717178,
+   "lng": 85.331333,
+   "hours": null,
+   "website": "http://www.tangal-wood.com/club-25-hours/",
+   "phone": null,
+   "line": "Twenty-five hours is a promise, not a typo."
+  },
+  {
+   "id": "n8695713357",
+   "name": "Fahrenheit Club",
+   "kinds": [
+    "club"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.714915,
+   "lng": 85.314144,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w85650618",
+   "name": "Garden of Dreams",
+   "kinds": [
+    "park"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.714105,
+   "lng": 85.314827,
+   "hours": null,
+   "website": "https://gardenofdreams.org.np/",
+   "phone": null,
+   "line": "Fountains, lawns and total quiet, one wall away from Thamel's horns."
+  },
+  {
+   "id": "w56688296",
+   "name": "Boudhanath Stupa",
+   "kinds": [
+    "park"
+   ],
+   "city": "kathmandu",
+   "area": "Boudha",
+   "lat": 27.721478,
+   "lng": 85.362012,
+   "hours": null,
+   "website": "http://boudhanathstupa.org/#_home",
+   "phone": "+977 01 4471908",
+   "line": "Join the evening loop around the stupa, then grab a rooftop seat."
+  },
+  {
+   "id": "n2230569085",
+   "name": "Patan Durbar Square",
+   "kinds": [
+    "park"
+   ],
+   "city": "kathmandu",
+   "area": "Patan",
+   "lat": 27.673399,
+   "lng": 85.325056,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Sit on the temple steps and people-watch until the lights come on."
+  },
+  {
+   "id": "r21498033",
+   "name": "Basantapur Durbar Square",
+   "kinds": [
+    "park"
+   ],
+   "city": "kathmandu",
+   "area": "Basantapur",
+   "lat": 27.704305,
+   "lng": 85.307668,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Pigeons, palaces and half the city passing through."
+  },
+  {
+   "id": "n12287948902",
+   "name": "Pottery Square",
+   "kinds": [
+    "park"
+   ],
+   "city": "kathmandu",
+   "area": "Bhaktapur",
+   "lat": 27.669897,
+   "lng": 85.427743,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Rows of clay pots drying in the sun. Bring a camera."
+  },
+  {
+   "id": "n6807710417",
+   "name": "Rani Pokhari",
+   "kinds": [
+    "park"
+   ],
+   "city": "kathmandu",
+   "area": "Jamal",
+   "lat": 27.707811,
+   "lng": 85.315315,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w171231503",
+   "name": "Hariyo Chowk Urban Garden and Art Space",
+   "kinds": [
+    "park"
+   ],
+   "city": "kathmandu",
+   "area": "Patan",
+   "lat": 27.668779,
+   "lng": 85.325596,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Urban garden meets art space. Very sit-down-and-stay-a-while."
+  },
+  {
+   "id": "w208532790",
+   "name": "Balaju Park",
+   "kinds": [
+    "park"
+   ],
+   "city": "kathmandu",
+   "area": "Balaju",
+   "lat": 27.733632,
+   "lng": 85.30082,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "r2617276",
+   "name": "Love Garden",
+   "kinds": [
+    "park"
+   ],
+   "city": "kathmandu",
+   "area": "Pulchowk",
+   "lat": 27.681233,
+   "lng": 85.318134,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "It's called Love Garden. You know who to bring."
+  },
+  {
+   "id": "w301887470",
+   "name": "UN Park",
+   "kinds": [
+    "park"
+   ],
+   "city": "kathmandu",
+   "area": "Kupondole",
+   "lat": 27.68563,
+   "lng": 85.32458,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Riverside stretch for walks, games and evening air."
+  },
+  {
+   "id": "w172774287",
+   "name": "Manjushree Park",
+   "kinds": [
+    "park"
+   ],
+   "city": "kathmandu",
+   "area": "Chobhar",
+   "lat": 27.659691,
+   "lng": 85.293272,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w680349047",
+   "name": "Ghyoi Lisang Peace Park",
+   "kinds": [
+    "park"
+   ],
+   "city": "kathmandu",
+   "area": "Boudha",
+   "lat": 27.722359,
+   "lng": 85.361441,
+   "hours": "Mo-Su 06:00-19:00",
+   "website": null,
+   "phone": null,
+   "line": "A calmer corner near the stupa."
+  },
+  {
+   "id": "w1158356596",
+   "name": "Amideva Buddha Park",
+   "kinds": [
+    "park"
+   ],
+   "city": "kathmandu",
+   "area": "Swayambhu",
+   "lat": 27.71617,
+   "lng": 85.284328,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Giant golden Buddhas at the foot of the Swayambhu hill."
+  },
+  {
+   "id": "n14073012705",
+   "name": "Selfie Dada View Spot",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "kathmandu",
+   "area": "West rim",
+   "lat": 27.706207,
+   "lng": 85.248155,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "A hill named after selfies. No further questions."
+  },
+  {
+   "id": "n14073012701",
+   "name": "Hal Chowk View Spot",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "kathmandu",
+   "area": "Halchowk",
+   "lat": 27.725331,
+   "lng": 85.274382,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "The whole valley, lit up, from the west side."
+  },
+  {
+   "id": "n14072964997",
+   "name": "Amitabha Monastery View Spot",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "kathmandu",
+   "area": "West rim",
+   "lat": 27.724447,
+   "lng": 85.262236,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Monastery hill with the city laid out below."
+  },
+  {
+   "id": "n2365593755",
+   "name": "Pharping View Point",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "kathmandu",
+   "area": "Pharping",
+   "lat": 27.612382,
+   "lng": 85.28809,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Out of town, up a hill, worth the ride."
+  },
+  {
+   "id": "n14061119417",
+   "name": "Subarneshowr Viewpoint",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "kathmandu",
+   "area": "Bhaktapur",
+   "lat": 27.66142,
+   "lng": 85.412567,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n3635819232",
+   "name": "Busy Bee",
+   "kinds": [
+    "live",
+    "bar"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.210891,
+   "lng": 83.956928,
+   "hours": "11:00-24:00",
+   "website": "https://www.cafebusybee.com/",
+   "phone": "9846394315",
+   "line": "A Lakeside institution that opens at eleven and goes till midnight."
+  },
+  {
+   "id": "n4800813806",
+   "name": "The Old Blues Bar",
+   "kinds": [
+    "live",
+    "bar"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.21304,
+   "lng": 83.957473,
+   "hours": null,
+   "website": null,
+   "phone": "061-464934",
+   "line": "Blues, beers and Lakeside just outside."
+  },
+  {
+   "id": "w515904657",
+   "name": "Rolling Stone Rock Bar",
+   "kinds": [
+    "live",
+    "bar"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.211522,
+   "lng": 83.956576,
+   "hours": "14:00-24:00",
+   "website": null,
+   "phone": null,
+   "line": "Rock bar on the main strip. Loud is the point."
+  },
+  {
+   "id": "n4290990090",
+   "name": "Planet Purple",
+   "kinds": [
+    "bar"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.210368,
+   "lng": 83.955836,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n4800743286",
+   "name": "Irish Pub",
+   "kinds": [
+    "bar"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.210618,
+   "lng": 83.956299,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Irish pub, Himalayan backdrop. Somehow it works."
+  },
+  {
+   "id": "n13344332241",
+   "name": "Beyond the Wall",
+   "kinds": [
+    "bar"
+   ],
+   "city": "pokhara",
+   "area": "Khahare",
+   "lat": 28.220921,
+   "lng": 83.956918,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n8578807773",
+   "name": "The Roof",
+   "kinds": [
+    "bar",
+    "sunset"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.213451,
+   "lng": 83.957498,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Up top, where the evening looks better."
+  },
+  {
+   "id": "n4688687989",
+   "name": "Krazy Gecko Bar & Restaurant",
+   "kinds": [
+    "bar"
+   ],
+   "city": "pokhara",
+   "area": "Khahare",
+   "lat": 28.221472,
+   "lng": 83.95312,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "North Lakeside bar for barefoot kind of evenings."
+  },
+  {
+   "id": "n4707657489",
+   "name": "Sugar Cane Bar",
+   "kinds": [
+    "bar"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.211452,
+   "lng": 83.957062,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n12876569727",
+   "name": "Flamingo",
+   "kinds": [
+    "bar"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.210084,
+   "lng": 83.956065,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w423531153",
+   "name": "Happy Belly",
+   "kinds": [
+    "bar"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.214563,
+   "lng": 83.958714,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Pub with a name that doubles as a plan."
+  },
+  {
+   "id": "n4800970676",
+   "name": "Paradiso Sports Bar and Grill",
+   "kinds": [
+    "bar"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.209705,
+   "lng": 83.956905,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Match on, grill going, everyone shouting at the same screen."
+  },
+  {
+   "id": "n4247734889",
+   "name": "Ozone",
+   "kinds": [
+    "club"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.212415,
+   "lng": 83.955929,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n4690113177",
+   "name": "Marque Night Club",
+   "kinds": [
+    "club"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.211572,
+   "lng": 83.958245,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Lakeside after dark, bass turned up."
+  },
+  {
+   "id": "w203969496",
+   "name": "Dam Side Park",
+   "kinds": [
+    "park"
+   ],
+   "city": "pokhara",
+   "area": "Damside",
+   "lat": 28.197329,
+   "lng": 83.969542,
+   "hours": "24/7",
+   "website": null,
+   "phone": null,
+   "line": "Quiet end of the lake, with room to lie down."
+  },
+  {
+   "id": "n11812281742",
+   "name": "Tal Barahi Temple Island",
+   "kinds": [
+    "park"
+   ],
+   "city": "pokhara",
+   "area": "Phewa Lake",
+   "lat": 28.207452,
+   "lng": 83.953443,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "A temple on its own tiny island. The boat ride is half the fun."
+  },
+  {
+   "id": "n10187741487",
+   "name": "Botanical Garden",
+   "kinds": [
+    "park"
+   ],
+   "city": "pokhara",
+   "area": "Ratopahiro",
+   "lat": 28.18961,
+   "lng": 83.979904,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w554650644",
+   "name": "Sunset-watching kiosk",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "pokhara",
+   "area": "Phewa Lake",
+   "lat": 28.201594,
+   "lng": 83.940399,
+   "hours": "sunrise-sunset",
+   "website": null,
+   "phone": null,
+   "line": "A kiosk whose entire job is sunsets. Respect."
+  },
+  {
+   "id": "n3485963579",
+   "name": "Sarangkot View Point",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "pokhara",
+   "area": "Sarangkot",
+   "lat": 28.246253,
+   "lng": 83.948809,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "The famous sunrise one. Set the alarm, thank us later."
+  },
+  {
+   "id": "n4161865224",
+   "name": "Phewa Lake View Point",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.214786,
+   "lng": 83.955723,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Water, boats and hills in one frame."
+  },
+  {
+   "id": "n4666814990",
+   "name": "Pumdi Bhumdi View Tower",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "pokhara",
+   "area": "Pumdikot",
+   "lat": 28.199947,
+   "lng": 83.92982,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Climb the tower, get the lake and the peaks."
+  },
+  {
+   "id": "n5500051503",
+   "name": "Methlang View Point",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "pokhara",
+   "area": "Methlang",
+   "lat": 28.231782,
+   "lng": 83.965749,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Halfway up the hill, all of the view."
+  },
+  {
+   "id": "n5504193918",
+   "name": "Lovely Hill View Point",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "pokhara",
+   "area": "Pokhara city",
+   "lat": 28.229269,
+   "lng": 83.977942,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "It's literally called Lovely Hill."
+  }
+ ]
+}

@@ -1,34 +1,34 @@
 {
   "name": "Nearby",
   "short_name": "Nearby",
-  "description": "Nearby · All within reach",
+  "description": "Go where it's happening. Places to eat, hang out, live and play.",
   "start_url": "/nearby/",
   "scope": "/nearby/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#15110f",
+  "theme_color": "#15110f",
   "icons": [
     {
-      "src": "/nearby/icons/icon-192.png?v=eyes",
+      "src": "/nearby/icons/icon-192.png?v=marigold",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/nearby/icons/icon-512.png?v=eyes",
+      "src": "/nearby/icons/icon-512.png?v=marigold",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/nearby/icons/icon-maskable-192.png?v=eyes",
+      "src": "/nearby/icons/icon-maskable-192.png?v=marigold",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/nearby/icons/icon-maskable-512.png?v=eyes",
+      "src": "/nearby/icons/icon-maskable-512.png?v=marigold",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -36,22 +36,48 @@
   ],
   "shortcuts": [
     {
-      "name": "Charging stations",
-      "short_name": "Charging",
-      "url": "/nearby/charge/?near=1",
-      "icons": [{ "src": "/nearby/icons/icon-192.png?v=eyes", "sizes": "192x192" }]
+      "name": "Places to eat",
+      "short_name": "Eat",
+      "url": "/nearby/eat/",
+      "icons": [
+        {
+          "src": "/nearby/icons/icon-192.png?v=marigold",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
-      "name": "Cafés & food",
-      "short_name": "Food",
-      "url": "/nearby/food/",
-      "icons": [{ "src": "/nearby/icons/icon-192.png?v=eyes", "sizes": "192x192" }]
+      "name": "Places to hang out",
+      "short_name": "Hang out",
+      "url": "/nearby/hangout/",
+      "icons": [
+        {
+          "src": "/nearby/icons/icon-192.png?v=marigold",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
-      "name": "Tech events",
-      "short_name": "Events",
-      "url": "/nearby/events/",
-      "icons": [{ "src": "/nearby/icons/icon-192.png?v=eyes", "sizes": "192x192" }]
+      "name": "Places to live",
+      "short_name": "Live",
+      "url": "/nearby/live/",
+      "icons": [
+        {
+          "src": "/nearby/icons/icon-192.png?v=marigold",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Fun activities",
+      "short_name": "Play",
+      "url": "/nearby/play/",
+      "icons": [
+        {
+          "src": "/nearby/icons/icon-192.png?v=marigold",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
