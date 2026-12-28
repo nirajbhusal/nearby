@@ -5,7 +5,7 @@ import { Peek } from "@/components/peek/Peek";
 export function EmptyState({ title, body }: { title: string; body: string }) {
   return (
     <div className="empty-state">
-      <Peek size={64} state="empty" />
+      <Peek size={92} state="empty" />
       <h3>{title}</h3>
       <p>{body}</p>
     </div>

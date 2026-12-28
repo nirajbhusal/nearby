@@ -35,10 +35,10 @@ export function currentPeriod(date = new Date()): DayPeriod {
 }
 
 export function greetingFor(period: DayPeriod): string {
-  if (period === "morning") return "Good morning";
-  if (period === "afternoon") return "Good afternoon";
-  if (period === "evening") return "Good evening";
-  return "Good night";
+  if (period === "morning") return "Rise and brunch";
+  if (period === "afternoon") return "Momo o'clock";
+  if (period === "evening") return "Golden hour";
+  return "The night is young";
 }
 
 export function themeForPeriod(period: DayPeriod): "light" | "dark" {
@@ -80,7 +80,7 @@ function computePaint(choice: ThemeChoice, _ignoreQuery: boolean): Paint {
   return { period, theme, atmosphere: "plain", greeting };
 }
 
-const THEME_COLOR = { light: "#ffffff", dark: "#0a0a0a" } as const;
+const THEME_COLOR = { light: "#f5efe6", dark: "#15110f" } as const;
 
 /** Browser chrome follows an explicit choice, and the system when that choice is cleared. */
 export function syncBrowserChrome(theme: "light" | "dark", choice: ThemeChoice) {
@@ -145,7 +145,7 @@ export function paintTheme(choice: ThemeChoice, opts?: { ignoreQuery?: boolean; 
 }
 
 export function readGreeting(): string {
-  if (typeof document === "undefined") return "Good night";
+  if (typeof document === "undefined") return "The night is young";
   return document.documentElement.dataset.greeting || greetingFor(currentPeriod());
 }
 
@@ -167,7 +167,7 @@ export const TOD_EVENT = "nearby-tod";
 export const themeBoot = `(function(){
 function hour(){try{var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kathmandu",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date());for(var i=0;i<parts.length;i++){if(parts[i].type==="hour")return parseInt(parts[i].value,10)}}catch(e){}return new Date().getHours()}
 function period(h){if(h>=5&&h<11)return"morning";if(h>=11&&h<16)return"afternoon";if(h>=16&&h<19)return"evening";return"night"}
-function greet(p){return p==="morning"?"Good morning":p==="afternoon"?"Good afternoon":p==="evening"?"Good evening":"Good night"}
+function greet(p){return p==="morning"?"Rise and brunch":p==="afternoon"?"Momo o'clock":p==="evening"?"Golden hour":"The night is young"}
 function choice(){try{var stored=localStorage.getItem("nearby-theme-choice");if(stored==="light"||stored==="dark")return stored;if(stored==="auto"||stored==="system")return"system"}catch(e){}return"system"}
 function apply(nextChoice){
   var theme=nextChoice==="light"||nextChoice==="dark"?nextChoice:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
@@ -187,7 +187,7 @@ function apply(nextChoice){
   var override=document.querySelector('meta[name="theme-color"][data-theme-override]');
   if(explicit){
     if(!override){override=document.createElement("meta");override.setAttribute("name","theme-color");override.setAttribute("data-theme-override","1");document.head.appendChild(override)}
-    override.setAttribute("content",theme==="light"?"#ffffff":"#0a0a0a");
+    override.setAttribute("content",theme==="light"?"#f5efe6":"#15110f");
     override.removeAttribute("media");
   }else if(override){override.remove()}
 }

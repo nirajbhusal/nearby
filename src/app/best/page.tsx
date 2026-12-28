@@ -3,14 +3,14 @@ import { BestScreen } from "@/components/community/BestScreen";
 import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta(
-  "Best of nearby · Nearby",
-  "Best momo, coffee, Thakali, Newari food and places to hang out in Kathmandu and Pokhara, ranked by reviews.",
+  "Top picks · Nearby",
+  "Best momo, best hangouts, best homes and best fun in Kathmandu and Pokhara, ranked by people who went.",
   "/best",
 );
 
 export default function BestPage() {
   return (
-    <Suspense fallback={<main className="page-wrap"><p className="lede">Loading the best-of lists…</p></main>}>
+    <Suspense fallback={<main className="page-wrap"><p className="lede">Getting the party started…</p></main>}>
       <BestScreen />
     </Suspense>
   );

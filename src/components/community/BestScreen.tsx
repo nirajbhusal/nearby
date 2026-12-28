@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { HomeIllustration } from "@/components/home/HomeIllustrations";
+import { Glyph } from "@/components/spots/Flyer";
 import { EmptyState } from "@/components/nepal/EmptyState";
 import { toHref } from "@/components/SiteLink";
 import { DeviceNote, Stars } from "@/components/community/parts";
@@ -9,12 +9,13 @@ import { BEST_LISTS, bestList, rankList, type RankedPlace } from "@/lib/communit
 import { GROUP_CITY_LABEL, type GroupCity } from "@/lib/community/groups";
 import { scorePlaces } from "@/lib/community/logic";
 import { useCommunity } from "@/lib/community/store";
-import { foodHref } from "@/lib/item-link";
-import { categoryLabels } from "@/lib/nepal/food";
+import { SpotFlyer } from "@/components/spots/Flyer";
+import { kindLabels } from "@/lib/spots/data";
+import { spotHref } from "@/lib/spots/query";
 
 const CITIES: GroupCity[] = ["kathmandu", "pokhara"];
 
-/** Best-of lists: best momo, coffee, Thakali, Newari and places to hang out, ranked by reviews. */
+/** Best-of lists across the four buckets, ranked by reviews. */
 export function BestScreen() {
   const state = useCommunity();
   const params = useSearchParams();
@@ -36,14 +37,14 @@ export function BestScreen() {
       <header className="page-hero section-hero">
         <div className="section-banner">
           <div className="section-hero-copy">
-            <h1 className="font-display page-title">Best of nearby</h1>
-            <p className="lede">The best momo, coffee and places to hang out, ranked by people who went.</p>
+            <h1 className="shout page-title">Top picks</h1>
+            <p className="lede">The best of everything nearby, ranked by people who actually went.</p>
           </div>
-          <HomeIllustration kind="best" className="page-art" />
+          <Glyph id="stupa" className="page-art" />
         </div>
       </header>
 
-      <div className="segment cm-city" role="group" aria-label="City">
+      <div className="seg" role="group" aria-label="City">
         {CITIES.map((id) => (
           <button key={id} type="button" aria-pressed={city === id} onClick={() => go({ list: list.id, city: id })}>
             {GROUP_CITY_LABEL[id]}
@@ -57,7 +58,7 @@ export function BestScreen() {
             key={item.id}
             type="button"
             aria-pressed={list.id === item.id}
-            className={list.id === item.id ? "chip chip-on" : "chip"}
+            className="chip"
             onClick={() => go({ list: item.id, city })}
           >
             {item.short}
@@ -74,27 +75,23 @@ export function BestScreen() {
         {ranked.length > 0 ? (
           <ol className="cm-best">
             {ranked.map((row) => (
-              <BestRow key={row.place.id} row={row} city={city} />
+              <BestRow key={row.place.id} row={row} />
             ))}
           </ol>
         ) : (
           <EmptyState
-            title="No ranking yet"
-            body={
-              list.id === "hangout"
-                ? "Review a place and mark it as good to hang out. It will show up here."
-                : "This list fills in as people review. Open a place below and add the first review."
-            }
+            title="No winner yet"
+            body="Someone has to go first. Pick a place below and give it your verdict."
           />
         )}
       </section>
 
       {unrated.length > 0 ? (
         <section className="settings-group" aria-labelledby="best-unrated">
-          <h2 id="best-unrated">Waiting for a first review</h2>
+          <h2 id="best-unrated">Up for the crown</h2>
           <ol className="cm-best">
             {unrated.map((row) => (
-              <BestRow key={row.place.id} row={row} city={city} />
+              <BestRow key={row.place.id} row={row} />
             ))}
           </ol>
         </section>
@@ -105,19 +102,20 @@ export function BestScreen() {
   );
 }
 
-function BestRow({ row, city }: { row: RankedPlace; city: GroupCity }) {
+function BestRow({ row }: { row: RankedPlace }) {
   const { place, score, rank, group } = row;
-  const labels = categoryLabels(place).join(" · ");
+  const labels = kindLabels(place).slice(0, 2).join(" · ");
   return (
     <li>
-      <a className="cm-best-row" href={toHref(foodHref(place.id, city))}>
-        <span className={rank ? "cm-rank tabular" : "cm-rank is-empty tabular"} aria-hidden={!rank}>
-          {rank ?? "·"}
-        </span>
+      <a className="cm-best-row" href={toHref(spotHref(place))}>
+        <SpotFlyer spot={place} className="is-small" />
         <span className="cm-best-copy">
-          <strong>{place.name}</strong>
+          <strong>
+            {rank ? <span className="cm-rank tabular">{rank}</span> : null}
+            {place.name}
+          </strong>
           <small>{[group.name, labels].filter(Boolean).join(" · ")}</small>
-          {place.known_for ? <small>Known for {place.known_for}</small> : null}
+          {place.line ? <small className="cm-best-line">{place.line}</small> : null}
         </span>
         {score?.average != null ? (
           <span className="cm-best-score">
@@ -129,7 +127,7 @@ function BestRow({ row, city }: { row: RankedPlace; city: GroupCity }) {
           </span>
         ) : (
           <span className="cm-best-score">
-            <small>Review it</small>
+            <small>Rate it</small>
           </span>
         )}
       </a>

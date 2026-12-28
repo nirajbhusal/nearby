@@ -1,19 +1,12 @@
 import { Suspense } from "react";
 import { ProfileScreen } from "@/components/profile/ProfileScreen";
-import { HOSTED } from "@/lib/community/config";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta(
-  "Profile — Nearby · All within reach",
-  HOSTED
-    ? "Your Nearby profile: home city, EV connectors, interests, and saved places."
-    : "A profile saved on this device: home city, EV connectors, interests, and saved places. Sign-in is not available yet.",
-  "/profile",
-);
+export const metadata = pageMeta("You · Nearby", "Your plans, your crew and your settings.", "/profile");
 
 export default function ProfilePage() {
   return (
-    <Suspense fallback={<main className="page-wrap"><p className="lede">Loading profile…</p></main>}>
+    <Suspense fallback={<main className="page-wrap"><p className="lede">Getting your plans…</p></main>}>
       <ProfileScreen />
     </Suspense>
   );

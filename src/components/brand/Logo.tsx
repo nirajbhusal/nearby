@@ -1,97 +1,63 @@
-"use client";
+/** A scalloped ring: arcs that bulge outward between evenly spaced points. */
+function petals(cx: number, cy: number, radius: number, count: number, turn = 0): string {
+  const point = (index: number) => {
+    const angle = turn + (index * 2 * Math.PI) / count;
+    return `${(cx + radius * Math.cos(angle)).toFixed(2)} ${(cy + radius * Math.sin(angle)).toFixed(2)}`;
+  };
+  const bulge = (radius * Math.sin(Math.PI / count) * 1.06).toFixed(2);
+  let path = `M${point(0)}`;
+  for (let index = 1; index <= count; index += 1) path += `A${bulge} ${bulge} 0 0 1 ${point(index)}`;
+  return `${path}Z`;
+}
 
-import { useEffect, useRef } from "react";
+export const MARIGOLD_BOX = "-11 -14 48 48";
+const OUTER = petals(13, 10, 19.4, 12);
+const INNER = petals(13, 10, 15.4, 12, Math.PI / 12);
 
-type Props = {
-  className?: string;
-  title?: string;
-};
-
-/** Location pin for maps and “open on the map”. Not the brand mark. */
-export function LogoMark({ className, title }: Props) {
+/** The flower head behind the face. Marigolds are what Nepal hangs up when it celebrates. */
+export function MarigoldHead() {
   return (
-    <svg className={className} viewBox="0 0 32 32" role={title ? "img" : "presentation"} aria-hidden={title ? undefined : true} aria-label={title}>
-      {title ? <title>{title}</title> : null}
-      <path
-        fill="currentColor"
-        d="M16 2.2c-6.2 0-10.8 4.6-10.8 10.6 0 7.4 8.8 16 10.1 17.2.4.4 1 .4 1.4 0 1.3-1.2 10.1-9.8 10.1-17.2C26.8 6.8 22.2 2.2 16 2.2Z"
-      />
-      <circle cx="16" cy="12.6" r="3.2" fill="var(--bg)" />
+    <>
+      <path className="mari-outer" d={OUTER} />
+      <path className="mari-inner" d={INNER} />
+    </>
+  );
+}
+
+export function MarigoldGrin() {
+  return <path className="mari-grin" d="M5.500 18.500c4.500 1.600 10.500 1.600 15 0-.6 5.200-3.600 8-7.500 8s-6.900-2.800-7.500-8z" />;
+}
+
+/** The Nearby mark: a grinning marigold. */
+export function BrandMark({ className, title }: { className?: string; title?: string }) {
+  return (
+    <svg
+      className={className ? `brand-mark ${className}` : "brand-mark"}
+      viewBox={MARIGOLD_BOX}
+      role={title ? "img" : "presentation"}
+      aria-hidden={title ? undefined : true}
+      aria-label={title}
+    >
+      <MarigoldHead />
+      <g className="mari-eye">
+        <rect x="3.500" y="1" width="7" height="12.500" rx="3.500" />
+        <circle className="mari-glint" cx="8.200" cy="4.600" r="1.300" />
+      </g>
+      <g className="mari-eye">
+        <rect x="15.500" y="1" width="7" height="12.500" rx="3.500" />
+        <circle className="mari-glint" cx="20.200" cy="4.600" r="1.300" />
+      </g>
+      <MarigoldGrin />
     </svg>
   );
 }
 
-function placeEye(origin: number, scaleY: number) {
-  const drop = 8 * (1 - scaleY);
-  return `translate(${origin} ${drop.toFixed(2)}) scale(1 ${scaleY.toFixed(3)})`;
-}
-
-/** Brand mark: the same two pills as Peek. Blinks, and otherwise stays still. */
-export function BrandEyes({ className, title }: Props) {
-  const leftRef = useRef<SVGGElement>(null);
-  const rightRef = useRef<SVGGElement>(null);
-  const labelled = Boolean(title);
-
-  useEffect(() => {
-    const left = leftRef.current;
-    const right = rightRef.current;
-    if (!left || !right) return;
-    let stopped = false;
-    let frame = 0;
-    let timer = 0;
-
-    const place = (scaleY: number) => {
-      left.setAttribute("transform", placeEye(0, scaleY));
-      right.setAttribute("transform", placeEye(16, scaleY));
-    };
-    const blink = () => {
-      const start = performance.now();
-      const step = (now: number) => {
-        if (stopped) return;
-        const p = Math.min(1, (now - start) / 170);
-        const scaleY = p < 0.42 ? 1 - (p / 0.42) * 0.88 : 0.12 + ((p - 0.42) / 0.58) * 0.88;
-        place(scaleY);
-        if (p < 1) frame = requestAnimationFrame(step);
-        else place(1);
-      };
-      frame = requestAnimationFrame(step);
-    };
-    const arm = () => {
-      timer = window.setTimeout(() => {
-        if (!document.hidden) blink();
-        arm();
-      }, 8000 + Math.random() * 7000);
-    };
-    const onVis = () => {
-      window.clearTimeout(timer);
-      if (!document.hidden) arm();
-    };
-    document.addEventListener("visibilitychange", onVis);
-    arm();
-    return () => {
-      stopped = true;
-      cancelAnimationFrame(frame);
-      window.clearTimeout(timer);
-      document.removeEventListener("visibilitychange", onVis);
-    };
-  }, []);
-
+/** Mark and name together. The name is live text in the display face. */
+export function BrandLockup() {
   return (
-    <svg
-      className={className ? `logo-eyes ${className}` : "logo-eyes"}
-      viewBox="0 0 26 16"
-      role={labelled ? "img" : "presentation"}
-      aria-hidden={labelled ? undefined : true}
-      aria-label={title}
-    >
-      <g ref={leftRef} className="peek-eye">
-        <rect width="10" height="16" rx="5" />
-        <circle className="peek-glint" cx="6.7" cy="4.3" r="1.45" />
-      </g>
-      <g ref={rightRef} className="peek-eye" transform="translate(16 0)">
-        <rect width="10" height="16" rx="5" />
-        <circle className="peek-glint" cx="6.7" cy="4.3" r="1.45" />
-      </g>
-    </svg>
+    <>
+      <BrandMark />
+      <span className="brand-word">nearby</span>
+    </>
   );
 }

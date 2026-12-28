@@ -28,11 +28,11 @@ assert.equal(clock.bs, "Asoj 11, 2083 BS");
 assert.equal(formatNepalAd(morning).ad, clock.ad);
 assert.equal(formatBikram(morning), clock.bs);
 assert.equal(kathmanduHour(morning), 9);
-assert.equal(greetingFor(currentPeriod(morning)), "Good morning");
+assert.equal(greetingFor(currentPeriod(morning)), "Rise and brunch");
 
 const evening = new Date("2026-09-27T12:30:00.000Z");
 assert.equal(formatNepalAd(evening).ad, "Sunday, 27 Sep · 6:15 PM");
-assert.equal(greetingFor(currentPeriod(evening)), "Good evening");
+assert.equal(greetingFor(currentPeriod(evening)), "Golden hour");
 
 const beforeMidnight = new Date("2026-09-26T18:14:59.000Z");
 const atMidnight = new Date("2026-09-26T18:15:00.000Z");
