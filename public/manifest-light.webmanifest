@@ -1,37 +1,83 @@
 {
   "name": "Nearby",
   "short_name": "Nearby",
-  "description": "Nearby · All within reach",
+  "description": "Go where it's happening. Places to eat, hang out, live and play.",
   "start_url": "/nearby/",
   "scope": "/nearby/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#f5efe6",
+  "theme_color": "#f5efe6",
   "icons": [
     {
-      "src": "/nearby/icons/icon-192.png?v=eyes",
+      "src": "/nearby/icons/icon-192.png?v=marigold",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/nearby/icons/icon-512.png?v=eyes",
+      "src": "/nearby/icons/icon-512.png?v=marigold",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/nearby/icons/icon-maskable-192.png?v=eyes",
+      "src": "/nearby/icons/icon-maskable-192.png?v=marigold",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/nearby/icons/icon-maskable-512.png?v=eyes",
+      "src": "/nearby/icons/icon-maskable-512.png?v=marigold",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Places to eat",
+      "short_name": "Eat",
+      "url": "/nearby/eat/",
+      "icons": [
+        {
+          "src": "/nearby/icons/icon-192.png?v=marigold",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Places to hang out",
+      "short_name": "Hang out",
+      "url": "/nearby/hangout/",
+      "icons": [
+        {
+          "src": "/nearby/icons/icon-192.png?v=marigold",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Places to live",
+      "short_name": "Live",
+      "url": "/nearby/live/",
+      "icons": [
+        {
+          "src": "/nearby/icons/icon-192.png?v=marigold",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Fun activities",
+      "short_name": "Play",
+      "url": "/nearby/play/",
+      "icons": [
+        {
+          "src": "/nearby/icons/icon-192.png?v=marigold",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
