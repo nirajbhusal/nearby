@@ -233,6 +233,9 @@ html[data-intro="play"] .intro-splash {
 .chip[data-bucket], [data-bucket] .chip[aria-pressed="true"] { background: var(--pop); color: var(--ink); }
 
 .seg { display: inline-flex; justify-self: start; max-width: 100%; padding: 4px; border-radius: 999px; background: var(--card-2); }
+.seg-fill { display: flex; width: 100%; }
+.seg-fill button { flex: 1; }
+.seg-compact button { min-height: 36px; padding: 0 10px; font-size: 13px; }
 .seg button {
   min-height: 40px;
   padding: 0 16px;
@@ -392,16 +395,19 @@ html[data-intro="play"] .intro-splash {
   z-index: 60;
   display: grid;
   gap: 8px;
-  width: max-content;
+  width: min(280px, calc(100vw - 32px));
   padding: 16px;
+  border: 1px solid var(--line);
   border-radius: 24px;
   background: var(--card);
   box-shadow: var(--shade);
 }
-.settings-pop-label { margin: 0; font-size: 13px; font-weight: 700; color: var(--soft); }
+.settings-pop-label { margin: 4px 2px 0; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--soft); }
 .settings-pop-row { display: flex; gap: 6px; }
-.settings-pop-row button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--card-2); font-size: 15px; font-weight: 700; }
+.settings-pop-row button { flex: 1; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--card-2); font-size: 15px; font-weight: 700; }
 .settings-pop-row button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.settings-popover .seg { width: 100%; }
+.settings-popover .seg button { flex: 1; padding: 0 8px; font-size: 13px; }
 
 .scrim { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: rgba(12, 9, 8, 0.62); }
 .toast {
@@ -449,6 +455,7 @@ html[data-intro="play"] .intro-splash {
 .flyer[data-tone="2"] { --gp: var(--pop); background: var(--marigold); }
 .flyer[data-tone="2"] .flyer-back { fill: color-mix(in srgb, var(--marigold) 58%, #fff); }
 .flyer.is-small { width: 52px; border-radius: 15px; }
+.flyer.is-thumb { width: 64px; border-radius: 18px; box-shadow: inset 0 0 0 1px rgba(23, 18, 15, 0.08); }
 .flyer.is-big { width: 108px; border-radius: 26px; }
 .glyph { --gi: var(--ink); --gw: #fff; --gp: var(--marigold); display: block; flex: none; }
 
@@ -833,24 +840,117 @@ body:has(.spot-stage) { height: 100dvh; overflow: hidden; }
 .avatar-face { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 999px; color: #fff; font-weight: 800; }
 .avatar-face.tab-avatar { width: 28px; height: 28px; font-size: 14px; }
 .avatar-lg { width: 76px; height: 76px; font-size: 34px; }
+.profile-page { display: grid; gap: 4px; }
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 18px 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--card);
+}
+.profile-card-copy { min-width: 0; }
+.profile-card .lede { margin-top: 6px; font-size: 16px; }
 .profile-head { display: flex; align-items: center; gap: 18px; }
 .profile-head > div { min-width: 0; }
 .settings-group { margin-top: 28px; }
-.settings-group h2 { margin: 0 2px 12px; font-family: var(--display); font-size: 28px; font-weight: 400; line-height: 1; }
-.settings-group h3 { margin: 18px 4px 8px; font-size: 16px; font-weight: 800; }
-.settings-list { overflow: hidden; border-radius: 26px; background: var(--card); }
-.settings-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; margin: 0; padding: 10px 16px; border: 0; background: none; color: var(--text); text-align: left; text-decoration: none; }
+.settings-group h2 { margin: 0 4px 12px; font-family: var(--display); font-size: 28px; font-weight: 400; line-height: 1; }
+.settings-group h3 { display: flex; align-items: center; gap: 8px; margin: 18px 4px 8px; font-size: 15px; font-weight: 800; }
+.settings-list { overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: var(--card); }
+.settings-empty { padding: 6px 8px 10px; }
+.settings-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; margin: 0; padding: 12px 16px; border: 0; background: none; color: var(--text); text-align: left; text-decoration: none; }
 .settings-row + .settings-row { border-top: 1px solid var(--line); }
 a.settings-row:hover, button.settings-row:hover { background: var(--card-2); }
-.settings-row > svg { flex: none; }
-.settings-row .spot-open { padding: 0; }
-.settings-copy { display: grid; flex: 1; min-width: 0; }
+.settings-row > svg { flex: none; color: var(--soft); }
+.settings-row .spot-open { padding: 0; gap: 12px; }
+.settings-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--card-2);
+  color: var(--text);
+}
+.settings-icon.is-danger { background: color-mix(in srgb, var(--danger) 16%, var(--card-2)); color: var(--danger); }
+.settings-label { display: flex; align-items: center; gap: 12px; }
+.settings-copy { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.settings-copy strong, .plan-row .settings-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settings-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .settings-row strong { font-size: 16px; font-weight: 700; }
 .settings-copy small { color: var(--soft); font-size: 14px; }
-.settings-stack { flex-direction: column; align-items: stretch; gap: 10px; padding-block: 16px; }
-.settings-stack .seg { align-self: flex-start; }
+.settings-stack { flex-direction: column; align-items: stretch; gap: 12px; padding-block: 16px; }
+.settings-stack .seg { align-self: stretch; }
 .settings-danger strong { color: var(--danger); }
+.plan-group + .plan-group { margin-top: 8px; }
+.plan-row { gap: 8px; padding-right: 10px; }
+.plan-row .spot-open { min-height: 64px; }
+.plan-out {
+  flex: none;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card-2);
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 800;
+}
+.plan-out:hover { color: var(--text); background: color-mix(in srgb, var(--card-2) 70%, var(--text)); }
 #saved, #settings { scroll-margin-top: 76px; }
+.profile-page .fine { margin: 18px 4px 8px; }
+
+.share-layer { position: fixed; inset: 0; z-index: 90; display: grid; align-items: end; }
+.share-sheet {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 16px;
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 28px 28px 0 0;
+  background: var(--bg);
+  box-shadow: var(--shade);
+}
+.share-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.share-sheet-head .shout { font-size: 32px; }
+.share-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 168px;
+  padding: 18px 16px 18px 18px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #f5efe6;
+  color: #17120f;
+}
+.share-card-copy { display: grid; gap: 6px; min-width: 0; }
+.share-card-brand { display: flex; align-items: center; gap: 8px; margin: 0; font-family: var(--display); font-size: 22px; line-height: 1; }
+.share-card-brand .brand-mark { width: 28px; height: 28px; }
+.share-card strong { font-family: var(--display); font-size: 28px; font-weight: 400; line-height: 0.98; overflow-wrap: anywhere; }
+.share-card p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: #655a50;
+  font-size: 14px;
+  font-weight: 600;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.share-card small { color: #655a50; font-size: 12px; font-weight: 700; }
+.share-card-mark { width: 92px; height: 92px; }
+.share-sheet-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.share-sheet-actions .btn-primary, .share-sheet-actions .btn-secondary { flex: 1; }
+@media (min-width: 768px) {
+  .share-layer { align-items: center; padding: 24px; }
+  .share-sheet { border-radius: 28px; padding: 22px; }
+}
 
 /* ---------- The buzz, Top picks, Join in, reviews ---------- */
 
