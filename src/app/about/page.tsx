@@ -28,7 +28,7 @@ export default function AboutPage() {
         </p>
         <h2 className="shout">Where it all comes from</h2>
         <p>
-          We picked the places by hand from OpenStreetMap, and took the details for places to live from their own websites. The hangouts and
+          We picked the places by hand, from OpenStreetMap and, for places to live, mostly from their own websites. The hangouts and
           fun were last pulled on 28 December 2026, the food and places to live in September 2026. We haven&rsquo;t knocked on every door,
           so check before a big trip. The flyers are drawings, not photos of the venue.
         </p>

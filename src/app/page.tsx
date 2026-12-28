@@ -61,7 +61,7 @@ export default function HomePage() {
           </span>
         </a>
         <a href={toHref("/best")}>
-          <Glyph id="stupa" />
+          <Glyph id="momo" />
           <span>
             <strong className="shout">Top picks</strong>
             <span>Best momo, best hangouts, best everything. You vote.</span>
