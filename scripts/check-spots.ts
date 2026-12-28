@@ -5,7 +5,7 @@ import { countdown, HAPPENINGS, happeningsAt } from "../src/lib/happenings";
 import { parseProfile, parseSaved } from "../src/lib/local-profile";
 import { readableHours } from "../src/lib/nepal/format";
 import { BUCKETS, CITIES } from "../src/lib/spots/buckets";
-import { SPOTS, dealPlan, kindLabels, nearestCity, searchSpots, spotById, spotsInBucket, spotsNear } from "../src/lib/spots/data";
+import { PLAN_CITIES, SPOTS, dealPlan, kindLabels, nearestCity, searchSpots, spotById, spotsInBucket, spotsNear } from "../src/lib/spots/data";
 import { readExplorerState, spotHref, writeExplorerSearch } from "../src/lib/spots/query";
 
 // Every place is usable on the map and belongs to a filter in its bucket.
@@ -14,8 +14,8 @@ for (const spot of SPOTS) {
   const info = BUCKETS.find((bucket) => bucket.id === spot.bucket);
   assert.ok(info && spot.name && spot.kinds.length > 0, `${spot.id} is complete`);
   assert.ok(spot.kinds.every((kind) => info.filters.some((filter) => filter.id === kind)), `${spot.id} has only known kinds`);
-  const inBounds = spot.city === "pokhara" ? spot.lat > 28.1 && spot.lat < 28.35 : spot.lat > 27.55 && spot.lat < 27.85;
-  assert.ok(inBounds && spot.lng > 83.8 && spot.lng < 85.6, `${spot.name} sits in ${spot.city}`);
+  assert.ok(CITIES.some((city) => city.id === spot.city), `${spot.name} belongs to a known destination`);
+  assert.ok(spot.lat > 26.3 && spot.lat < 30.5 && spot.lng > 80.0 && spot.lng < 88.3, `${spot.name} sits inside the country`);
   assert.ok(glyphFor(spot) in GLYPHS, `${spot.name} has a drawing`);
 }
 
@@ -30,10 +30,18 @@ for (const bucket of BUCKETS) {
   assert.equal(seen.size, spotsInBucket(bucket.id).length, `every ${bucket.id} place shows under some filter`);
   for (const city of CITIES) {
     const near = spotsNear(bucket.id, city.id, city);
-    assert.ok(near.length >= 15, `${bucket.id} has a real choice in ${city.id}`);
+    const minimum = city.id === "kathmandu" || city.id === "pokhara" ? 15 : 0;
+    assert.ok(near.length >= minimum, `${bucket.id} has a real choice in ${city.id}`);
     assert.ok(near.every((row, index) => index === 0 || near[index - 1].distanceKm <= row.distanceKm), "closest first");
   }
 }
+
+assert.equal(CITIES.length, 15, "fifteen destinations");
+assert.equal(SPOTS.length, 426, "every listed place is loaded");
+for (const city of CITIES) {
+  assert.ok(SPOTS.some((spot) => spot.city === city.id), `${city.id} has places`);
+}
+assert.ok(spotsNear("eat", "all", CITIES[0]).length === spotsInBucket("eat").length, "All lists every eat place");
 
 // The work, charging and course sections are gone from what people read.
 const PRACTICAL = /\b(charg(er|ing)|EV|tech jobs?|hiring|cowork\w*|wi-?fi|visa|sim card|bootcamp|remote work)\b/i;
@@ -59,13 +67,19 @@ assert.equal(readExplorerState("eat", new URLSearchParams()).view, "list", "a bu
 assert.equal(readExplorerState("eat", new URLSearchParams("view=list")).view, "list");
 assert.equal(writeExplorerSearch(readExplorerState("eat", new URLSearchParams("view=list"))), "", "list is the default, so it stays out of the address");
 assert.equal(readExplorerState("eat", new URLSearchParams("cat=sunset")).filter, "all", "a filter from another bucket is ignored");
+assert.equal(readExplorerState("eat", new URLSearchParams("city=chitwan")).city, "chitwan");
+assert.equal(readExplorerState("eat", new URLSearchParams("city=all")).city, "all");
+assert.equal(readExplorerState("eat", new URLSearchParams("city=bandipur")).city, "bandipur");
 const busyBee = SPOTS.find((spot) => spot.name === "Busy Bee");
 assert.ok(busyBee);
 assert.equal(spotHref(busyBee), `/hangout/?city=pokhara&id=${busyBee.id}`);
 assert.equal(nearestCity(28.2, 83.9), "pokhara");
+assert.equal(nearestCity(27.5785, 84.4945), "chitwan");
+assert.equal(nearestCity(27.9378, 84.4063), "bandipur");
+assert.equal(nearestCity(28.4499, 81.2433), "bardiya");
 
 // A dealt plan goes eat, hang out, play, in one city, with stops close together
-for (const city of CITIES) {
+for (const city of PLAN_CITIES) {
   for (let step = 0; step < 40; step += 1) {
     const plan = dealPlan(city.id, () => step / 40);
     assert.deepEqual(plan.map((spot) => spot.bucket), ["eat", "hangout", "play"]);

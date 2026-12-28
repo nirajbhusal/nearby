@@ -1,11 +1,11 @@
-import { bucketInfo } from "@/lib/spots/buckets";
-import type { Bucket, CityId, Spot } from "@/lib/spots/types";
+import { bucketInfo, isExplorerCity } from "@/lib/spots/buckets";
+import type { Bucket, ExplorerCity, Spot } from "@/lib/spots/types";
 
 export type SheetSnap = "peek" | "half" | "full";
 
 export type ExplorerState = {
   /** Null until the link names one, so the home city can fill in. */
-  city: CityId | null;
+  city: ExplorerCity | null;
   filter: string;
   id: string | null;
   view: "map" | "list";
@@ -29,7 +29,7 @@ export function readExplorerState(bucket: Bucket, sp: SearchReader): ExplorerSta
   const filter = sp.get("cat");
   const sheet = sp.get("sheet");
   return {
-    city: city === "pokhara" || city === "kathmandu" ? city : null,
+    city: isExplorerCity(city) ? city : null,
     filter: filter && bucketInfo(bucket).filters.some((item) => item.id === filter) ? filter : "all",
     id: sp.get("id"),
     view: sp.get("view") === "map" ? "map" : "list",

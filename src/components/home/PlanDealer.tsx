@@ -7,8 +7,8 @@ import { SpotFlyer } from "@/components/spots/Flyer";
 import { shareOrCopy } from "@/lib/item-link";
 import { homeCityId } from "@/lib/local-profile";
 import { useProfile } from "@/lib/profile-store";
-import { CITIES } from "@/lib/spots/buckets";
-import { dealPlan } from "@/lib/spots/data";
+import { DestinationPicker } from "@/components/spots/DestinationPicker";
+import { dealPlan, PLAN_CITIES } from "@/lib/spots/data";
 import { spotHref } from "@/lib/spots/query";
 import type { CityId } from "@/lib/spots/types";
 
@@ -26,7 +26,8 @@ export function PlanDealer() {
   const home = homeCityId(useProfile());
   const [picked, setPicked] = useState<CityId | null>(null);
   const [dealt, setDealt] = useState<{ round: number; plan: ReturnType<typeof dealPlan> } | null>(null);
-  const city = picked ?? home;
+  const fallback = PLAN_CITIES.some((city) => city.id === home) ? home : "kathmandu";
+  const city = picked ?? fallback;
   const plan = dealt?.plan[0].city === city ? dealt.plan : opening(city);
   const round = dealt?.round ?? 0;
 
@@ -39,13 +40,7 @@ export function PlanDealer() {
           </h2>
           <p>We&rsquo;ll deal you a plan. Three stops, all close together.</p>
         </div>
-        <div className="seg" role="group" aria-label="City for the plan">
-          {CITIES.map((item) => (
-            <button key={item.id} type="button" aria-pressed={city === item.id} onClick={() => setPicked(item.id)}>
-              {item.label}
-            </button>
-          ))}
-        </div>
+        <DestinationPicker cities={PLAN_CITIES} label="Destination for the plan" value={city} onChange={(next) => next !== "all" && setPicked(next)} />
       </div>
       <ol className="dealer-cards" key={`${city}-${round}`} aria-live="polite">
         {plan.map((spot, index) => (

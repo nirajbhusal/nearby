@@ -3,8 +3,8 @@ import hangoutJson from "@/data/nepal/places-hangout.json";
 import liveJson from "@/data/nepal/places-live.json";
 import playJson from "@/data/nepal/places-play.json";
 import { haversineKm } from "@/lib/geo";
-import { BUCKETS, CITIES, bucketInfo } from "@/lib/spots/buckets";
-import type { Bucket, CityId, NearSpot, Spot } from "@/lib/spots/types";
+import { BUCKETS, CITIES, bucketInfo, cityInfo, isCityId } from "@/lib/spots/buckets";
+import type { Bucket, CityId, ExplorerCity, NearSpot, Spot } from "@/lib/spots/types";
 
 type Row = Record<string, unknown>;
 
@@ -18,13 +18,24 @@ function list(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
 }
 
+/** Map a data-file city or destination onto a CityId. Never guess Kathmandu. */
+function cityOf(row: Row): CityId {
+  const destination = text(row.destination);
+  if (destination && isCityId(destination)) return destination;
+  const city = text(row.city);
+  if (city && isCityId(city)) return city;
+  if (city === "Pokhara" || text(row.town) === "Pokhara") return "pokhara";
+  if (city === "Kathmandu Valley" || city === "Kathmandu") return "kathmandu";
+  throw new Error(`Unknown destination for ${String(row.id)}: ${String(row.destination ?? row.city)}`);
+}
+
 function toSpot(bucket: Bucket, row: Row, extra: Partial<Spot> = {}): Spot {
   return {
     id: String(row.id),
     bucket,
     name: String(row.name),
     kinds: list(row.kinds),
-    city: row.city === "pokhara" || row.city === "Pokhara" ? "pokhara" : "kathmandu",
+    city: cityOf(row),
     area: text(row.area),
     lat: Number(row.lat),
     lng: Number(row.lng),
@@ -91,9 +102,9 @@ function matches(spot: Spot, filter: string): boolean {
   return spot.kinds.includes(filter);
 }
 
-/** Closest first. */
-export function spotsNear(bucket: Bucket, city: CityId, origin: { lat: number; lng: number }, filter = "all"): NearSpot[] {
-  return SPOTS.filter((spot) => spot.bucket === bucket && spot.city === city && matches(spot, filter))
+/** Closest first. Pass `"all"` to list every destination. */
+export function spotsNear(bucket: Bucket, city: ExplorerCity, origin: { lat: number; lng: number }, filter = "all"): NearSpot[] {
+  return SPOTS.filter((spot) => spot.bucket === bucket && (city === "all" || spot.city === city) && matches(spot, filter))
     .map((spot) => ({ ...spot, distanceKm: haversineKm(origin.lat, origin.lng, spot.lat, spot.lng) }))
     .sort((a, b) => a.distanceKm - b.distanceKm || a.name.localeCompare(b.name));
 }
@@ -102,10 +113,17 @@ export function nearestCity(lat: number, lng: number): CityId {
   return [...CITIES].sort((a, b) => haversineKm(lat, lng, a.lat, a.lng) - haversineKm(lat, lng, b.lat, b.lng))[0].id;
 }
 
-/** Kilometres from the middle of the closest city, to tell when someone is far from both. */
+/** Kilometres from the middle of the closest destination, to tell when someone is far from every one of them. */
 export function kmToNearestCity(lat: number, lng: number): number {
   return Math.min(...CITIES.map((city) => haversineKm(lat, lng, city.lat, city.lng)));
 }
+
+/** Destinations that can fill a three-stop plan: eat, hang out, then play. */
+export function canDealPlan(city: CityId): boolean {
+  return (["eat", "hangout", "play"] as const).every((bucket) => SPOTS.some((spot) => spot.bucket === bucket && spot.city === city));
+}
+
+export const PLAN_CITIES = CITIES.filter((city) => canDealPlan(city.id));
 
 export type SpotHit = { spot: Spot; labels: string[] };
 
@@ -154,7 +172,7 @@ export function searchSpots(query: string, limit = 24): Spot[] {
   const scored: { spot: Spot; score: number }[] = [];
   for (const spot of SPOTS) {
     const name = fold(spot.name);
-    const place = fold(`${spot.area ?? ""} ${spot.city}`);
+    const place = fold(`${spot.area ?? ""} ${spot.city} ${cityInfo(spot.city).label}`);
     const about = fold(`${kindLabels(spot).join(" ")} ${spot.knownFor ?? ""} ${spot.perks.join(" ")} ${spot.line ?? ""} ${bucketInfo(spot.bucket).label}`);
     let score = 0;
     for (const word of words) {

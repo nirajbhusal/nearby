@@ -1,5 +1,22 @@
 export type Bucket = "eat" | "hangout" | "live" | "play";
-export type CityId = "kathmandu" | "pokhara";
+export type CityId =
+  | "kathmandu"
+  | "pokhara"
+  | "chitwan"
+  | "nagarkot"
+  | "dhulikhel"
+  | "bandipur"
+  | "lumbini"
+  | "dharan"
+  | "biratnagar"
+  | "butwal"
+  | "bhairahawa"
+  | "ilam"
+  | "mustang"
+  | "janakpur"
+  | "bardiya";
+/** Destination picker value, including the nationwide view. */
+export type ExplorerCity = CityId | "all";
 
 /** One place, whichever bucket it sits in. */
 export type Spot = {

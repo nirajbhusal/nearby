@@ -133,6 +133,7 @@ assert.deepEqual(
   "a hang-out place ranks on stars alone, after tagged ones",
 );
 assert.equal(rankList(momo, "pokhara", scores).ranked.length, 0);
+assert.ok(rankList(bestList("hangout"), "chitwan", new Map()).unrated.length > 0, "new destinations can rank without neighbourhood groups");
 assert.equal(placeReviews(state, first.id).length, 2);
 for (const list of BEST_LISTS) {
   for (const city of ["kathmandu", "pokhara"] as const) {

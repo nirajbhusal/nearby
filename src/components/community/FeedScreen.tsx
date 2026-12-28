@@ -8,7 +8,7 @@ import { EmptyState } from "@/components/nepal/EmptyState";
 import { toHref } from "@/components/SiteLink";
 import { DeviceNote, JoinPrompt, MemberAvatar, ReportMenu, useNow } from "@/components/community/parts";
 import { community } from "@/lib/community/backend";
-import { GROUP_CITY_LABEL, NEARBY_GROUPS, groupById, groupsInCity, type GroupCity } from "@/lib/community/groups";
+import { GROUP_CITY_LABEL, NEARBY_GROUPS, groupById, groupsInCity, isGroupCity, type GroupCity } from "@/lib/community/groups";
 import { POST_KINDS, POST_MAX, currentMember, feedPosts, hasLiked, likeCount, timeAgo } from "@/lib/community/logic";
 import { useCommunity } from "@/lib/community/store";
 import type { Member, Post, PostKind } from "@/lib/community/types";
@@ -31,8 +31,16 @@ export function FeedScreen() {
 
   const group = groupById(params.get("group"));
   const cityParam = params.get("city");
-  const city: GroupCity =
-    group?.city ?? (cityParam === "pokhara" ? "pokhara" : cityParam === "kathmandu" ? "kathmandu" : (groupById(member?.groupId)?.city ?? "kathmandu"));
+  const memberCity = groupById(member?.groupId)?.city;
+  const city: GroupCity = isGroupCity(group?.city)
+    ? group.city
+    : cityParam === "pokhara"
+      ? "pokhara"
+      : cityParam === "kathmandu"
+        ? "kathmandu"
+        : isGroupCity(memberCity)
+          ? memberCity
+          : "kathmandu";
 
   function go(next: { city: GroupCity; groupId: string | null }) {
     const sp = new URLSearchParams();

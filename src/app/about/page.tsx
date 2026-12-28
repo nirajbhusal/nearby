@@ -6,7 +6,7 @@ import { SPOTS } from "@/lib/spots/data";
 
 export const metadata = pageMeta(
   "About · Nearby",
-  "Nearby is the going-out guide to Kathmandu and Pokhara: where to eat, hang out, live and have fun.",
+  "Nearby is the going-out guide to Kathmandu, Pokhara and towns across the country: where to eat, hang out, live and have fun.",
   "/about",
 );
 
@@ -20,7 +20,7 @@ export default function AboutPage() {
       <div className="prose">
         <p>
           Nearby is for the bit where someone texts &ldquo;what are we doing?&rdquo; and nobody answers. It&rsquo;s {SPOTS.length} places
-          across Kathmandu and Pokhara, sorted by what you&rsquo;re up for: eat, hang out, live or play.
+          across Kathmandu, Pokhara and towns across the country, sorted by what you&rsquo;re up for: eat, hang out, live or play.
         </p>
         <p>
           The face is a marigold. It&rsquo;s the flower Nepal strings up over doors, cars and dogs whenever there&rsquo;s something to

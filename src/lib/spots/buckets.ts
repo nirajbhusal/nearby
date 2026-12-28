@@ -1,4 +1,4 @@
-import type { Bucket, CityId } from "@/lib/spots/types";
+import type { Bucket, CityId, ExplorerCity } from "@/lib/spots/types";
 
 export type BucketFilter = { id: string; label: string };
 
@@ -27,7 +27,7 @@ export const BUCKETS: BucketInfo[] = [
     title: "Places to eat",
     shout: "Let's eat",
     tile: "Momo o'clock is any time.",
-    description: "Momo, coffee, Thakali and Newari feasts near you in Kathmandu and Pokhara. Come hungry.",
+    description: "Momo, coffee, Thakali and Newari feasts near you, from the valley to the hills and the plains. Come hungry.",
     noun: ["spot to eat", "spots to eat"],
     filters: [
       { id: "coffee", label: "Coffee" },
@@ -45,7 +45,7 @@ export const BUCKETS: BucketInfo[] = [
     title: "Places to hang out",
     shout: "Who's around?",
     tile: "Rooftops, gigs, sunsets, repeat.",
-    description: "Live music, bars, rooftops, parks and sunset spots near you in Kathmandu and Pokhara.",
+    description: "Live music, bars, rooftops, parks and sunset spots near you, wherever the evening is going.",
     noun: ["place to hang", "places to hang"],
     filters: [
       { id: "live", label: "Live music" },
@@ -63,7 +63,7 @@ export const BUCKETS: BucketInfo[] = [
     title: "Places to live",
     shout: "Find your people",
     tile: "Pick a neighbourhood with a pulse.",
-    description: "Neighbourhoods, hostels and homes with good company near you in Kathmandu and Pokhara.",
+    description: "Neighbourhoods, hostels and homes with good company near you, in cities and hill towns alike.",
     noun: ["place to live", "places to live"],
     filters: [
       { id: "area", label: "Neighbourhoods" },
@@ -82,7 +82,7 @@ export const BUCKETS: BucketInfo[] = [
     title: "Fun activities",
     shout: "Do something fun",
     tile: "Climb it, paddle it, jump off it.",
-    description: "Paragliding, climbing, water parks, movies, museums and festivals near you in Kathmandu and Pokhara.",
+    description: "Paragliding, climbing, water parks, movies, museums and festivals near you, from lakeside towns to jungle trails.",
     noun: ["fun thing to do", "fun things to do"],
     filters: [
       { id: "adrenaline", label: "Adrenaline" },
@@ -100,7 +100,33 @@ export const BUCKET_IDS: Bucket[] = BUCKETS.map((bucket) => bucket.id);
 export const CITIES: { id: CityId; label: string; lat: number; lng: number }[] = [
   { id: "kathmandu", label: "Kathmandu", lat: 27.7061, lng: 85.3148 },
   { id: "pokhara", label: "Pokhara", lat: 28.2096, lng: 83.9556 },
+  { id: "chitwan", label: "Chitwan & Sauraha", lat: 27.5785, lng: 84.4945 },
+  { id: "lumbini", label: "Lumbini", lat: 27.47, lng: 83.28 },
+  { id: "bandipur", label: "Bandipur", lat: 27.9378, lng: 84.4063 },
+  { id: "biratnagar", label: "Biratnagar", lat: 26.46, lng: 87.279 },
+  { id: "mustang", label: "Mustang", lat: 28.7838, lng: 83.7305 },
+  { id: "janakpur", label: "Janakpur", lat: 26.7304, lng: 85.9257 },
+  { id: "butwal", label: "Butwal", lat: 27.69, lng: 83.465 },
+  { id: "dharan", label: "Dharan & Bhedetar", lat: 26.812, lng: 87.284 },
+  { id: "ilam", label: "Ilam & Kanyam", lat: 26.909, lng: 87.926 },
+  { id: "nagarkot", label: "Nagarkot", lat: 27.7185, lng: 85.5197 },
+  { id: "dhulikhel", label: "Dhulikhel", lat: 27.6207, lng: 85.5528 },
+  { id: "bhairahawa", label: "Bhairahawa", lat: 27.506, lng: 83.453 },
+  { id: "bardiya", label: "Bardiya", lat: 28.4499, lng: 81.2433 },
 ];
+
+export const CITY_IDS: CityId[] = CITIES.map((city) => city.id);
+
+/** Map centre used when the explorer is showing every destination. */
+export const ALL_DESTINATIONS = { id: "all" as const, label: "All", lat: 28.2, lng: 84.1 };
+
+export function isCityId(value: unknown): value is CityId {
+  return typeof value === "string" && (CITY_IDS as string[]).includes(value);
+}
+
+export function isExplorerCity(value: unknown): value is ExplorerCity {
+  return value === "all" || isCityId(value);
+}
 
 export function isBucket(value: unknown): value is Bucket {
   return typeof value === "string" && (BUCKET_IDS as string[]).includes(value);
@@ -110,7 +136,8 @@ export function bucketInfo(id: Bucket): BucketInfo {
   return BUCKETS.find((bucket) => bucket.id === id) ?? BUCKETS[0];
 }
 
-export function cityInfo(id: CityId) {
+export function cityInfo(id: ExplorerCity) {
+  if (id === "all") return ALL_DESTINATIONS;
   return CITIES.find((city) => city.id === id) ?? CITIES[0];
 }
 
