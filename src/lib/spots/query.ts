@@ -32,7 +32,7 @@ export function readExplorerState(bucket: Bucket, sp: SearchReader): ExplorerSta
     city: city === "pokhara" || city === "kathmandu" ? city : null,
     filter: filter && bucketInfo(bucket).filters.some((item) => item.id === filter) ? filter : "all",
     id: sp.get("id"),
-    view: sp.get("view") === "list" ? "list" : "map",
+    view: sp.get("view") === "map" ? "map" : "list",
     scope: sp.get("scope") === "all" ? "all" : "nearby",
     lat: coord(sp.get("lat")),
     lng: coord(sp.get("lng")),
@@ -46,7 +46,7 @@ export function writeExplorerSearch(state: ExplorerState): string {
   if (state.city) sp.set("city", state.city);
   if (state.filter !== "all") sp.set("cat", state.filter);
   if (state.id) sp.set("id", state.id);
-  if (state.view === "list") sp.set("view", "list");
+  if (state.view === "map") sp.set("view", "map");
   if (state.scope === "all") sp.set("scope", "all");
   if (state.lat != null && state.lng != null) {
     sp.set("lat", state.lat.toFixed(5));

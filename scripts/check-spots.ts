@@ -53,8 +53,11 @@ assert.deepEqual(searchSpots("zzzz"), []);
 assert.deepEqual(searchSpots("near me"), []);
 
 // Links survive a round trip
-const link = "?city=pokhara&cat=sunset&id=n1&view=list&near=1";
+const link = "?city=pokhara&cat=sunset&id=n1&view=map&near=1";
 assert.equal(writeExplorerSearch(readExplorerState("hangout", new URLSearchParams(link))), link);
+assert.equal(readExplorerState("eat", new URLSearchParams()).view, "list", "a bucket opens on the list");
+assert.equal(readExplorerState("eat", new URLSearchParams("view=list")).view, "list");
+assert.equal(writeExplorerSearch(readExplorerState("eat", new URLSearchParams("view=list"))), "", "list is the default, so it stays out of the address");
 assert.equal(readExplorerState("eat", new URLSearchParams("cat=sunset")).filter, "all", "a filter from another bucket is ignored");
 const busyBee = SPOTS.find((spot) => spot.name === "Busy Bee");
 assert.ok(busyBee);
