@@ -8,6 +8,7 @@ import { InstallBridge } from "@/components/InstallPrompt";
 import { AvatarFace } from "@/components/ProfileAvatar";
 import { RegisterSW } from "@/components/RegisterSW";
 import { SearchDialog, openSearch } from "@/components/SearchDialog";
+import { ShareSheet } from "@/components/ShareSheet";
 import { toHref } from "@/components/SiteLink";
 import { IntroSplash } from "@/components/motion/IntroSplash";
 import { ToastHost } from "@/components/motion/ToastHost";
@@ -204,6 +205,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         ))}
       </nav>
       <SearchDialog />
+      <ShareSheet />
       <IntroSplash />
       <ToastHost />
       <ThemeSync />

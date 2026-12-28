@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,11 +26,21 @@ const shell = [
   "profile/index.html",
   "about/index.html",
   "manifest.webmanifest",
+  "manifest-light.webmanifest",
   "icon.svg",
+  "favicon.svg",
   "favicon.ico",
+  "favicon-16.png",
+  "favicon-32.png",
+  "favicon-48.png",
   "og.png",
   "og-dark.png",
   "apple-touch-icon.png",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/icon-maskable-192.png",
+  "icons/icon-maskable-512.png",
+  "icons/icon-512-maskable.png",
 ];
 
 // The Supabase library is used only when shared accounts are on. Without them,
@@ -47,7 +58,9 @@ for (const file of walk(join(outDir, "_next/static"))) {
   urls.add(`/nearby/${rel}`);
 }
 
-const body = `const CACHE = "nearby-shell-v7";
+const version = createHash("sha1").update([...urls].sort().join("\n")).digest("hex").slice(0, 10);
+
+const body = `const CACHE = "nearby-shell-${version}";
 const PRECACHE = ${JSON.stringify([...urls], null, 2)};
 
 self.addEventListener("install", (event) => {
@@ -62,6 +75,10 @@ self.addEventListener("activate", (event) => {
       Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))
     ).then(() => self.clients.claim())
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 function isFlight(request, url) {
@@ -79,6 +96,37 @@ function flightUrl(url) {
   return next;
 }
 
+function put(request, response) {
+  if (!response || !response.ok) return;
+  const copy = response.clone();
+  caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
+}
+
+async function networkFirst(request, fallbacks) {
+  try {
+    const response = await fetch(request);
+    put(request, response);
+    return response;
+  } catch (error) {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    for (const path of fallbacks) {
+      const hit = await caches.match(path);
+      if (hit) return hit;
+    }
+    throw error;
+  }
+}
+
+async function staleWhileRevalidate(request) {
+  const cached = await caches.match(request);
+  const fetching = fetch(request).then((response) => {
+    put(request, response);
+    return response;
+  }).catch(() => cached);
+  return cached || fetching;
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -88,27 +136,7 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     const indexPath = url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
-    event.respondWith((async () => {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 1600);
-      try {
-        const response = await fetch(request, { signal: controller.signal });
-        clearTimeout(timer);
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
-        }
-        return response;
-      } catch (error) {
-        clearTimeout(timer);
-        return (
-          (await caches.match(request)) ||
-          (await caches.match(indexPath)) ||
-          (await caches.match("/nearby/index.html")) ||
-          Promise.reject(error)
-        );
-      }
-    })());
+    event.respondWith(networkFirst(request, [indexPath, "/nearby/index.html"]));
     return;
   }
 
@@ -117,10 +145,7 @@ self.addEventListener("fetch", (event) => {
       caches.match(request).then((cached) => {
         if (cached) return cached;
         return fetch(request).then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put(request, copy));
-          }
+          put(request, response);
           return response;
         });
       })
@@ -133,8 +158,10 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(fetch(new Request(target, request)));
     return;
   }
+
+  event.respondWith(staleWhileRevalidate(request));
 });
 `;
 
 writeFileSync(join(outDir, "sw.js"), body);
-console.log(`service worker precaches ${urls.size} urls`);
+console.log(`service worker ${version} precaches ${urls.size} urls`);

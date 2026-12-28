@@ -13,11 +13,6 @@ const CHOICES: { id: ThemeChoice; label: string }[] = [
   { id: "dark", label: "Night" },
 ];
 
-function currentChoice(choice: ThemeChoice): "system" | "light" | "dark" {
-  if (choice === "light" || choice === "dark") return choice;
-  return "system";
-}
-
 export function ThemeSync() {
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: light)");
@@ -101,6 +96,8 @@ export function SettingsMenu() {
       </button>
       {open ? (
         <div className="theme-popover settings-popover" role="dialog" aria-label="Settings">
+          <p className="settings-pop-label">Lights</p>
+          <ThemeChoiceControl compact />
           <p className="settings-pop-label">Distance</p>
           <div className="settings-pop-row" role="group" aria-label="Distance units">
             <button type="button" aria-pressed={units === "km"} onClick={() => writeUnits("km")}>
@@ -124,11 +121,11 @@ export function SettingsMenu() {
   );
 }
 
-export function ThemeChoiceControl() {
+export function ThemeChoiceControl({ compact = false }: { compact?: boolean }) {
   const choice = useThemeChoice();
   const current = choice === "auto" ? "system" : choice;
   return (
-    <div className="seg" role="group" aria-label="Theme">
+    <div className={compact ? "seg seg-compact" : "seg seg-fill"} role="group" aria-label="Theme">
       {CHOICES.map((item) => (
         <button
           key={item.id}

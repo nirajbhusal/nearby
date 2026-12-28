@@ -50,8 +50,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: brandAsset("favicon.svg"), type: "image/svg+xml" },
       { url: brandAsset("icon.svg"), type: "image/svg+xml" },
-      { url: brandAsset("favicon.ico"), sizes: "32x32" },
+      { url: brandAsset("favicon.ico"), sizes: "48x48" },
+      { url: brandAsset("favicon-16.png"), sizes: "16x16", type: "image/png" },
+      { url: brandAsset("favicon-32.png"), sizes: "32x32", type: "image/png" },
+      { url: brandAsset("favicon-48.png"), sizes: "48x48", type: "image/png" },
       { url: brandAsset("icons/icon-192.png"), sizes: "192x192", type: "image/png" },
       { url: brandAsset("icons/icon-512.png"), sizes: "512x512", type: "image/png" },
     ],
@@ -64,13 +68,13 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/`,
     siteName: SITE_NAME,
     type: "website",
-    images: [{ url: `${SITE_URL}/og.png?v=marigold`, width: 1200, height: 630, alt: SITE_TITLE }],
+    images: [{ url: `${SITE_URL}/og.png?v=marigold-2`, width: 1200, height: 630, alt: SITE_TITLE, type: "image/png" }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [`${SITE_URL}/og.png?v=marigold`],
+    images: [`${SITE_URL}/og.png?v=marigold-2`],
   },
   other: {
     "apple-mobile-web-app-capable": "yes",
