@@ -2,27 +2,12 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import {
-  BookOpen,
-  Bookmark,
-  Briefcase,
-  Calendar,
-  Compass,
-  Ellipsis,
-  House,
-  MessageCircle,
-  PanelLeft,
-  Trophy,
-  User,
-  Utensils,
-  Zap,
-} from "lucide-react";
-import { BrandEyes } from "@/components/brand/Logo";
-import { OnNow } from "@/components/OnNow";
-import { AskDock } from "@/components/home/AskNearby";
+import { CalendarHeart, House, KeyRound, MessageCircle, Music, PanelLeft, Search, Ticket, Trophy, User, Utensils } from "lucide-react";
+import { BrandLockup, BrandMark } from "@/components/brand/Logo";
 import { InstallBridge } from "@/components/InstallPrompt";
 import { AvatarFace } from "@/components/ProfileAvatar";
 import { RegisterSW } from "@/components/RegisterSW";
+import { SearchDialog, openSearch } from "@/components/SearchDialog";
 import { toHref } from "@/components/SiteLink";
 import { IntroSplash } from "@/components/motion/IntroSplash";
 import { ToastHost } from "@/components/motion/ToastHost";
@@ -30,29 +15,19 @@ import { SettingsMenu, ThemeSync, ThemeToggle } from "@/components/ThemeToggle";
 import { community } from "@/lib/community/backend";
 import { profileInitial } from "@/lib/local-profile";
 import { useProfile } from "@/lib/profile-store";
-import { isChargeRoute, isFoodRoute, moreActive, normalizeRoute, pageTitle, tabActive } from "@/lib/route-chrome";
+import { normalizeRoute, pageTitle, routeBucket, tabActive } from "@/lib/route-chrome";
 import { sidebarRailNow, subscribeSidebar, writeSidebarRail } from "@/lib/sidebar";
+import { BUCKETS } from "@/lib/spots/buckets";
+import type { Bucket } from "@/lib/spots/types";
 
-const NAV = [
-  { href: "/", label: "Home", icon: House },
-  { href: "/feed", label: "Nearby now", icon: MessageCircle },
-  { href: "/food", label: "Cafés & food", icon: Utensils },
-  { href: "/best", label: "Best of nearby", icon: Trophy },
-  { href: "/charge", label: "Charging stations", icon: Zap },
-  { href: "/jobs", label: "Tech jobs", icon: Briefcase },
-  { href: "/events", label: "Tech events", icon: Calendar },
-  { href: "/learn", label: "Learn AI", icon: BookOpen },
-  { href: "/nomad", label: "Digital nomads", icon: Compass },
-] as const;
+const BUCKET_ICON: Record<Bucket, typeof House> = { eat: Utensils, hangout: Music, live: KeyRound, play: Ticket };
 
-/** Phone tabs lead with what is happening nearby. Jobs moved into More to make room. */
-const TABS = [
-  { href: "/", label: "Home", icon: House },
-  { href: "/feed", label: "Nearby", icon: MessageCircle },
-  { href: "/food", label: "Food", icon: Utensils },
-  { href: "/events", label: "Events", icon: Calendar },
-  { href: "/charge", label: "Charging", icon: Zap },
-] as const;
+const MAIN = [{ href: "/", label: "Home", icon: House, bucket: undefined }, ...BUCKETS.map((bucket) => ({ href: bucket.href, label: bucket.label, icon: BUCKET_ICON[bucket.id], bucket: bucket.id }))];
+
+const SOCIAL = [
+  { href: "/feed", label: "The buzz", icon: MessageCircle },
+  { href: "/best", label: "Top picks", icon: Trophy },
+];
 
 function subscribeLocation(onStoreChange: () => void) {
   window.addEventListener("popstate", onStoreChange);
@@ -72,16 +47,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     () => normalizeRoute(window.location.pathname),
     () => normalizeRoute(routerPath),
   );
-  const charge = isChargeRoute(path) || isFoodRoute(path);
-  const profile = useProfile();
-  const initial = profileInitial(profile.name);
-  const sidebarRail = useSyncExternalStore(subscribeSidebar, sidebarRailNow, () => false);
-  const [more, setMore] = useState(false);
+  const bucket = routeBucket(path);
+  const initial = profileInitial(useProfile().name);
+  const rail = useSyncExternalStore(subscribeSidebar, sidebarRailNow, () => false);
   const [offline, setOffline] = useState(false);
 
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "auto";
-    const sync = () => setOffline(typeof navigator !== "undefined" && navigator.onLine === false);
+    const sync = () => setOffline(navigator.onLine === false);
     sync();
     window.addEventListener("offline", sync);
     window.addEventListener("online", sync);
@@ -91,15 +64,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  useEffect(() => {
-    setMore(false);
-  }, [path]);
-
   // Shared posts and accounts load once the page is up. Nothing runs while they are kept on the device.
   useEffect(() => {
     const timer = window.setTimeout(() => community.start?.(), 0);
     return () => window.clearTimeout(timer);
   }, []);
+
+  const face = initial ? <AvatarFace className="tab-avatar" /> : <User size={20} strokeWidth={2.2} aria-hidden />;
 
   return (
     <>
@@ -109,42 +80,48 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="app-shell">
         <aside id="site-sidebar" className="side-nav" aria-label="Sections">
           <div className="side-brand">
-            <a className="brand-lockup" href={toHref("/")} aria-label="Nearby" data-label="Home">
-              <BrandEyes />
+            <a className="brand-lockup" href={toHref("/")} aria-label="Nearby home">
+              <BrandLockup />
             </a>
             <button
               type="button"
               className="icon-btn side-collapse"
-              data-label={sidebarRail ? "Expand sidebar" : "Collapse sidebar"}
-              aria-expanded={!sidebarRail}
+              aria-expanded={!rail}
               aria-controls="site-sidebar"
-              aria-label={sidebarRail ? "Expand sidebar" : "Collapse sidebar"}
-              onClick={() => writeSidebarRail(!sidebarRail)}
+              aria-label={rail ? "Expand sidebar" : "Collapse sidebar"}
+              onClick={() => writeSidebarRail(!rail)}
             >
-              <PanelLeft size={18} strokeWidth={1.5} aria-hidden />
+              <PanelLeft size={18} strokeWidth={2.2} aria-hidden />
             </button>
           </div>
-          <nav className="side-links">
-            {NAV.map((item) => {
-              const Icon = item.icon;
-              const on = tabActive(path, item.href);
-              return (
-                <a key={item.href} href={toHref(item.href)} data-label={item.label} aria-current={on ? "page" : undefined}>
-                  <Icon size={18} strokeWidth={1.5} aria-hidden />
-                  <span>{item.label}</span>
-                </a>
-              );
-            })}
+          <button type="button" className="side-search" data-label="Search" aria-keyshortcuts="Control+K Meta+K" onClick={openSearch}>
+            <Search size={20} strokeWidth={2.4} aria-hidden />
+            <span>What are you up for?</span>
+          </button>
+          <nav className="side-links" aria-label="Main">
+            {MAIN.map((item) => (
+              <a key={item.href} href={toHref(item.href)} data-label={item.label} data-bucket={item.bucket} aria-current={tabActive(path, item.href) ? "page" : undefined}>
+                <item.icon size={20} strokeWidth={2.2} aria-hidden />
+                <span>{item.label}</span>
+              </a>
+            ))}
+            <hr />
+            {SOCIAL.map((item) => (
+              <a key={item.href} href={toHref(item.href)} data-label={item.label} aria-current={tabActive(path, item.href) ? "page" : undefined}>
+                <item.icon size={20} strokeWidth={2.2} aria-hidden />
+                <span>{item.label}</span>
+              </a>
+            ))}
+            <a href={toHref("/profile#saved")} data-label="Your plans">
+              <CalendarHeart size={20} strokeWidth={2.2} aria-hidden />
+              <span>Your plans</span>
+            </a>
           </nav>
           <div className="side-foot">
-            <a href={toHref("/profile#saved")} data-label="Saved">
-              <Bookmark size={18} strokeWidth={1.5} aria-hidden />
-              <span>Saved</span>
-            </a>
             <div className="side-profile-row">
-              <a href={toHref("/profile")} data-label="Profile" aria-current={tabActive(path, "/profile") ? "page" : undefined}>
-                {initial ? <AvatarFace className="tab-avatar" /> : <User size={18} strokeWidth={1.5} aria-hidden />}
-                <span>Profile</span>
+              <a href={toHref("/profile")} data-label="You" aria-current={tabActive(path, "/profile") ? "page" : undefined}>
+                {face}
+                <span>You</span>
               </a>
               <ThemeToggle />
             </div>
@@ -152,83 +129,44 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </aside>
         <div className="shell-main">
-          <header className={path === "/" ? "mobile-top is-home" : "mobile-top"} data-route={path}>
-            <a className="brand-lockup" href={toHref("/")} aria-label="Nearby">
-              <BrandEyes />
+          <header className="mobile-top" data-bucket={bucket ?? undefined}>
+            <a className="brand-lockup" href={toHref("/")} aria-label="Nearby home">
+              {path === "/" ? <BrandLockup /> : <BrandMark />}
             </a>
-            {path === "/" ? <span className="mobile-title" /> : <p className="mobile-title">{pageTitle(path)}</p>}
+            <p className="mobile-title">{path === "/" ? "" : pageTitle(path)}</p>
             <div className="mobile-actions">
-              <ThemeToggle />
-              <a className="icon-btn" href={toHref("/profile")} aria-label="Profile">
-                {initial ? <AvatarFace className="tab-avatar" /> : <User size={20} strokeWidth={1.5} aria-hidden />}
+              <button type="button" className="icon-btn" aria-label="Search" onClick={openSearch}>
+                <Search size={20} strokeWidth={2.4} aria-hidden />
+              </button>
+              <a className="icon-btn" href={toHref("/feed")} aria-label="The buzz" aria-current={tabActive(path, "/feed") ? "page" : undefined}>
+                <MessageCircle size={20} strokeWidth={2.2} aria-hidden />
+              </a>
+              <a className="icon-btn" href={toHref("/profile")} aria-label="You and your plans" aria-current={tabActive(path, "/profile") ? "page" : undefined}>
+                {face}
               </a>
             </div>
           </header>
           {offline ? (
             <p className="offline-note" role="status">
-              You’re offline. Pages you’ve opened recently still load.
+              You&rsquo;re offline. Pages you&rsquo;ve opened lately still work.
             </p>
           ) : null}
-          <div id="content" className={charge ? "charge-frame" : "page-frame"}>
+          <div id="content" className={bucket ? "stage-frame" : "page-frame"}>
             {children}
           </div>
         </div>
       </div>
-      <nav className="tab-bar" aria-label="Sections">
-        {TABS.map((tab) => {
-          const Icon = tab.icon;
-          const on = tabActive(path, tab.href);
-          return (
-            <a key={tab.href} href={toHref(tab.href)} aria-current={on ? "page" : undefined}>
-              <Icon size={24} strokeWidth={1.5} aria-hidden />
-              <span>{tab.label}</span>
-            </a>
-          );
-        })}
-        <button type="button" aria-expanded={more} aria-current={moreActive(path) ? "page" : undefined} onClick={() => setMore((open) => !open)}>
-          <Ellipsis size={24} strokeWidth={1.5} aria-hidden />
-          <span>More</span>
-        </button>
+      <nav className="tab-bar" aria-label="Main tabs">
+        {MAIN.map((item) => (
+          <a key={item.href} href={toHref(item.href)} data-bucket={item.bucket} aria-current={tabActive(path, item.href) ? "page" : undefined}>
+            <span className="tab-icon">
+              <item.icon size={22} strokeWidth={2.2} aria-hidden />
+            </span>
+            <span className="tab-label">{item.label}</span>
+          </a>
+        ))}
       </nav>
-      <OnNow />
-      {more ? (
-        <div className="more-layer">
-          <button type="button" className="more-scrim" aria-label="Close menu" onClick={() => setMore(false)} />
-          <div className="more-panel" role="dialog" aria-label="More">
-            <div className="side-brand">
-              <a className="brand-lockup" href={toHref("/")} aria-label="Nearby">
-                <BrandEyes />
-              </a>
-            </div>
-            <a className="nav-row" href={toHref("/best")} onClick={() => setMore(false)}>
-              <Trophy size={18} strokeWidth={1.5} aria-hidden />
-              <span>Best of nearby</span>
-            </a>
-            <a className="nav-row" href={toHref("/jobs")} onClick={() => setMore(false)}>
-              <Briefcase size={18} strokeWidth={1.5} aria-hidden />
-              <span>Tech jobs</span>
-            </a>
-            <a className="nav-row" href={toHref("/learn")} onClick={() => setMore(false)}>
-              <BookOpen size={18} strokeWidth={1.5} aria-hidden />
-              <span>Learn AI</span>
-            </a>
-            <a className="nav-row" href={toHref("/nomad")} onClick={() => setMore(false)}>
-              <Compass size={18} strokeWidth={1.5} aria-hidden />
-              <span>Digital nomads</span>
-            </a>
-            <a className="nav-row" href={toHref("/profile#saved")} onClick={() => setMore(false)}>
-              <Bookmark size={18} strokeWidth={1.5} aria-hidden />
-              <span>Saved</span>
-            </a>
-            <a className="nav-row" href={toHref("/profile")} onClick={() => setMore(false)}>
-              {initial ? <AvatarFace className="tab-avatar" /> : <User size={18} strokeWidth={1.5} aria-hidden />}
-              <span>Profile</span>
-            </a>
-            <SettingsMenu />
-          </div>
-        </div>
-      ) : null}
-      <AskDock />
+      <SearchDialog />
       <IntroSplash />
       <ToastHost />
       <ThemeSync />

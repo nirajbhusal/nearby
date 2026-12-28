@@ -1,240 +1,186 @@
 #!/usr/bin/env python3
-"""Raster brand icons: white eyes on black, plus the light-tab favicon test."""
+"""Draws the Nearby marigold into every icon, splash screen and share image.
 
+The shapes match src/components/brand/Logo.tsx: change both together.
+Needs Pillow. The display font (Bagel Fat One, OFL) is fetched on first run.
+
+    python3 scripts/build-brand-icons.py
+"""
+
+import math
+import tempfile
+import urllib.request
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(__file__).resolve().parents[1]
-PUBLIC = ROOT / "public"
-ICONS = PUBLIC / "icons"
+PUBLIC = Path(__file__).resolve().parents[1] / "public"
+FONT_URL = "https://raw.githubusercontent.com/google/fonts/main/ofl/bagelfatone/BagelFatOne-Regular.ttf"
 
-EYE_W = 10
-EYE_H = 16
-GAP = 6
-PAIR_W = EYE_W * 2 + GAP
-GLINT = (6.7, 4.3, 1.45)
+INK = (23, 18, 15)
+MARIGOLD = (255, 184, 31)
+DEEP = (242, 138, 0)
+WHITE = (255, 255, 255)
+PAPER = (245, 239, 230)
+NIGHT = (21, 17, 15)
+TEXT_ON_NIGHT = (251, 244, 234)
+BUCKETS = [("eat", (255, 95, 56)), ("hang out", (255, 124, 192)), ("live", (131, 183, 255)), ("play", (191, 232, 71))]
 
-
-def rounded_mask(size, radius):
-    mask = Image.new("L", (size, size), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, size - 1, size - 1), radius=radius, fill=255)
-    return mask
-
-
-def draw_eyes(base, origin, scale, eye, glint, optical_down):
-    """Draw the Peek eye pair. origin is the top-left of the square tile."""
-    draw = ImageDraw.Draw(base)
-    side = scale
-    pair = side * 0.52
-    eye_w = pair * (EYE_W / PAIR_W)
-    eye_h = eye_w * (EYE_H / EYE_W)
-    gap = eye_w * (GAP / EYE_W)
-    cx = origin[0] + side / 2
-    cy = origin[1] + side / 2 + side * optical_down
-    left = cx - pair / 2
-    top = cy - eye_h / 2
-    for i in range(2):
-        x = left + i * (eye_w + gap)
-        draw.rounded_rectangle((x, top, x + eye_w, top + eye_h), radius=eye_w / 2, fill=eye)
-        gx = x + eye_w * (GLINT[0] / EYE_W)
-        gy = top + eye_h * (GLINT[1] / EYE_H)
-        gr = eye_w * (GLINT[2] / EYE_W)
-        draw.ellipse((gx - gr, gy - gr, gx + gr, gy + gr), fill=glint)
+BOX = 48  # The mark's own units, centred on (13, 10).
+SPLASHES = [(1125, 2436), (1170, 2532), (1179, 2556), (1290, 2796)]
 
 
-def tile(size, *, rounded, eye, glint, bg, optical_down=0.055, safe=1.0):
-    image = Image.new("RGBA", (size, size), (0, 0, 0, 0) if rounded else bg + (255,))
-    draw = ImageDraw.Draw(image)
-    if rounded:
-        radius = int(size * 0.22)
-        draw.rounded_rectangle((0, 0, size - 1, size - 1), radius=radius, fill=bg + (255,))
-    else:
-        draw.rectangle((0, 0, size, size), fill=bg + (255,))
-    inset = (1 - safe) / 2
-    draw_eyes(image, (size * inset, size * inset), size * safe, eye + (255,), glint + (255,), optical_down)
-    return image
+def font(size):
+    cached = Path(tempfile.gettempdir()) / "BagelFatOne-Regular.ttf"
+    if not cached.exists():
+        urllib.request.urlretrieve(FONT_URL, cached)
+    return ImageFont.truetype(str(cached), size)
 
 
-def eye_layout(side, optical_down=0.055, pair_ratio=0.52):
-    pair = side * pair_ratio
-    eye_w = pair * (EYE_W / PAIR_W)
-    eye_h = eye_w * (EYE_H / EYE_W)
-    gap = eye_w * (GAP / EYE_W)
-    cy = side / 2 + side * optical_down
-    top = cy - eye_h / 2
-    left = side / 2 - pair / 2
-    return left, top, eye_w, eye_h, gap
-
-
-def eyes_svg(bg, eye, glint, rx=7):
-    left, top, eye_w, eye_h, gap = eye_layout(32)
-    rx_eye = eye_w / 2
-    def eye_rect(x):
-        return f'<rect x="{x:.2f}" y="{top:.2f}" width="{eye_w:.2f}" height="{eye_h:.2f}" rx="{rx_eye:.2f}"/>'
-    def glint_at(x):
-        gx = x + eye_w * (GLINT[0] / EYE_W)
-        gy = top + eye_h * (GLINT[1] / EYE_H)
-        gr = eye_w * (GLINT[2] / EYE_W)
-        return f'<circle cx="{gx:.2f}" cy="{gy:.2f}" r="{gr:.2f}"/>'
-    x2 = left + eye_w + gap
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="{rx}" fill="{bg}"/>
-  <g fill="{eye}">
-    {eye_rect(left)}
-    {eye_rect(x2)}
-  </g>
-  <g fill="{glint}">
-    {glint_at(left)}
-    {glint_at(x2)}
-  </g>
-</svg>
-'''
-
-
-def adaptive_svg():
-    left, top, eye_w, eye_h, gap = eye_layout(32)
-    rx_eye = eye_w / 2
-    x2 = left + eye_w + gap
-    def rect(x):
-        return f'<rect class="eye" x="{x:.2f}" y="{top:.2f}" width="{eye_w:.2f}" height="{eye_h:.2f}" rx="{rx_eye:.2f}"/>'
-    def dot(x):
-        gx = x + eye_w * (GLINT[0] / EYE_W)
-        gy = top + eye_h * (GLINT[1] / EYE_H)
-        gr = eye_w * (GLINT[2] / EYE_W)
-        return f'<circle class="glint" cx="{gx:.2f}" cy="{gy:.2f}" r="{gr:.2f}"/>'
-    # Light tabs were tested with black eyes on white. The white tile
-    # disappears into light chrome, so the favicon stays white eyes on black.
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    .bg {{ fill: #0a0a0a; }}
-    .eye {{ fill: #ededed; }}
-    .glint {{ fill: #0a0a0a; }}
-  </style>
-  <rect class="bg" width="32" height="32" rx="7"/>
-  {rect(left)}
-  {rect(x2)}
-  {dot(left)}
-  {dot(x2)}
-</svg>
-'''
-
-
-def pinned_svg():
-    return '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-  <rect x="2.4" y="4.15" width="4.15" height="6.65" rx="2.08"/>
-  <rect x="9.45" y="4.15" width="4.15" height="6.65" rx="2.08"/>
-</svg>
-'''
-
-
-def og(path, dark=False):
-    w, h = 1200, 630
-    bg = (10, 10, 10) if dark else (255, 255, 255)
-    eye = (237, 237, 237) if dark else (10, 10, 10)
-    glint = bg
-    ink = (237, 237, 237) if dark else (10, 10, 10)
-    muted = (161, 161, 161) if dark else (82, 82, 82)
-    image = Image.new("RGB", (w, h), bg)
-    pair = 280
-    scale = pair / PAIR_W
-    eye_w = EYE_W * scale
-    eye_h = EYE_H * scale
-    gap = GAP * scale
-    left = (w - pair) / 2
-    top = 148
-    draw = ImageDraw.Draw(image)
-    for i in range(2):
-        x = left + i * (eye_w + gap)
-        draw.rounded_rectangle((x, top, x + eye_w, top + eye_h), radius=eye_w / 2, fill=eye)
-        gx = x + eye_w * (GLINT[0] / EYE_W)
-        gy = top + eye_h * (GLINT[1] / EYE_H)
-        gr = eye_w * (GLINT[2] / EYE_W)
-        draw.ellipse((gx - gr, gy - gr, gx + gr, gy + gr), fill=glint)
-    title = ImageFont.truetype("/usr/share/fonts/truetype/macos/Inter-SemiBold.ttf", 84)
-    tag = ImageFont.truetype("/usr/share/fonts/truetype/macos/Inter-Medium.ttf", 36)
-    name = "Nearby"
-    line = "All within reach."
-    nw = draw.textlength(name, font=title)
-    tw = draw.textlength(line, font=tag)
-    draw.text(((w - nw) / 2, top + eye_h + 36), name, font=title, fill=ink)
-    draw.text(((w - tw) / 2, top + eye_h + 36 + 100), line, font=tag, fill=muted)
-    image.save(path, "PNG")
-
-
-def compare():
-    """16 and 32 px tiles, both colour schemes, on light and dark tab chrome."""
-    variants = [
-        ("white on black", (10, 10, 10), (237, 237, 237), (10, 10, 10)),
-        ("black on white", (255, 255, 255), (10, 10, 10), (255, 255, 255)),
+def petals(draw, centre, unit, radius, count, turn, fill):
+    """The same scalloped ring the SVG arcs make: a disc with a round lobe between each pair of points."""
+    cx, cy = centre
+    points = [
+        (cx + unit * radius * math.cos(turn + i * 2 * math.pi / count), cy + unit * radius * math.sin(turn + i * 2 * math.pi / count))
+        for i in range(count)
     ]
-    chromes = [("light tab", (222, 225, 230)), ("dark tab", (32, 33, 36))]
-    scale = 8
-    pad = 28 * scale
-    cell_w = 220 * scale
-    cell_h = 120 * scale
-    canvas = Image.new("RGB", (cell_w * 2, cell_h * 4 + 20), (245, 245, 245))
-    font = ImageFont.truetype("/usr/share/fonts/truetype/macos/Inter-Medium.ttf", 18 * scale)
-    small = ImageFont.truetype("/usr/share/fonts/truetype/macos/Inter-Regular.ttf", 14 * scale)
-    y = 0
-    for label, bg, eye, glint in variants:
-        for size in (16, 32):
-            row = Image.new("RGB", (cell_w * 2, cell_h), (245, 245, 245))
-            icon = tile(size * 8, rounded=True, eye=eye, glint=glint, bg=bg, optical_down=0.055)
-            icon = icon.resize((size * scale, size * scale), Image.Resampling.BOX)
-            for i, (cname, chrome) in enumerate(chromes):
-                panel = Image.new("RGB", (cell_w - 16 * scale, cell_h - 16 * scale), chrome)
-                d = ImageDraw.Draw(panel)
-                d.text((16 * scale, 12 * scale), f"{label} · {size}px · {cname}", font=small, fill=(20, 20, 20) if i == 0 else (230, 230, 230))
-                ix = 24 * scale
-                iy = 48 * scale
-                panel.paste(icon, (ix, iy), icon)
-                row.paste(panel, (8 * scale + i * cell_w, 8 * scale))
-            canvas.paste(row, (0, y))
-            y += cell_h
-    canvas.save("/tmp/favicon-compare.png")
+    draw.polygon(points, fill=fill)
+    half = radius * math.sin(math.pi / count)
+    lobe = half * 1.06
+    out = radius * math.cos(math.pi / count) + math.sqrt(lobe**2 - half**2) * -1
+    for i in range(count):
+        angle = turn + (i + 0.5) * 2 * math.pi / count
+        x, y = cx + unit * out * math.cos(angle), cy + unit * out * math.sin(angle)
+        r = unit * lobe
+        draw.ellipse((x - r, y - r, x + r, y + r), fill=fill)
+
+
+def mark(size):
+    """The marigold on a clear square, drawn large and scaled down for clean edges."""
+    side = size * 4
+    unit = side / BOX
+    image = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    centre = (side / 2, side / 2)
+
+    def at(x, y):
+        return (x + 11) * unit, (y + 14) * unit
+
+    petals(draw, centre, unit, 19.4, 12, 0, DEEP)
+    petals(draw, centre, unit, 15.4, 12, math.pi / 12, MARIGOLD)
+    for left in (3.5, 15.5):
+        draw.rounded_rectangle((*at(left, 1), *at(left + 7, 13.5)), radius=3.5 * unit, fill=INK)
+        x, y = at(left + 4.7, 4.6)
+        r = 1.3 * unit
+        draw.ellipse((x - r, y - r, x + r, y + r), fill=WHITE)
+
+    def curve(p0, p1, p2, p3, steps=40):
+        for i in range(steps + 1):
+            t = i / steps
+            yield tuple(
+                (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t**2 * c + t**3 * d for a, b, c, d in zip(p0, p1, p2, p3)
+            )
+
+    grin = [
+        *curve((5.5, 18.5), (10, 20.1), (16, 20.1), (20.5, 18.5)),
+        *curve((20.5, 18.5), (19.9, 23.7), (16.9, 26.5), (13, 26.5)),
+        *curve((13, 26.5), (9.1, 26.5), (6.1, 23.7), (5.5, 18.5)),
+    ]
+    draw.polygon([at(x, y) for x, y in grin], fill=INK)
+    return image.resize((size, size), Image.Resampling.LANCZOS)
+
+
+def tile(size, scale, background=BUCKETS[1][1], rounded=False):
+    big = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    if rounded:
+        mask = Image.new("L", (size * 4, size * 4), 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, size * 4 - 1, size * 4 - 1), radius=size * 4 * 0.23, fill=255)
+        big.paste(background + (255,), (0, 0, size, size), mask.resize((size, size), Image.Resampling.LANCZOS))
+    else:
+        big.paste(background + (255,), (0, 0, size, size))
+    flower = mark(round(size * scale))
+    offset = (size - flower.width) // 2
+    big.alpha_composite(flower, (offset, offset))
+    return big
+
+
+def svg_petals(radius, count, turn):
+    def point(i):
+        angle = turn + i * 2 * math.pi / count
+        return f"{13 + radius * math.cos(angle):.2f} {10 + radius * math.sin(angle):.2f}"
+
+    bulge = f"{radius * math.sin(math.pi / count) * 1.06:.2f}"
+    return f"M{point(0)}" + "".join(f"A{bulge} {bulge} 0 0 1 {point(i)}" for i in range(1, count + 1)) + "Z"
+
+
+def svg_mark():
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="-11 -14 48 48">
+  <path fill="#f28a00" d="{svg_petals(19.4, 12, 0)}"/>
+  <path fill="#ffb81f" d="{svg_petals(15.4, 12, math.pi / 12)}"/>
+  <g fill="#17120f">
+    <rect x="3.5" y="1" width="7" height="12.5" rx="3.5"/>
+    <rect x="15.5" y="1" width="7" height="12.5" rx="3.5"/>
+    <path d="M5.5 18.5c4.5 1.6 10.500 1.6 15 0-.6 5.200-3.600 8-7.500 8s-6.900-2.800-7.500-8z"/>
+  </g>
+  <g fill="#fff"><circle cx="8.2" cy="4.600" r="1.3"/><circle cx="20.2" cy="4.600" r="1.3"/></g>
+</svg>
+"""
+
+
+def svg_pinned():
+    """One colour only: the face is cut out of the flower."""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="-11 -14 48 48">
+  <path fill-rule="evenodd" d="{svg_petals(19.4, 12, 0)}M7 1a3.500 3.500 0 0 1 3.500 3.500V10a3.500 3.500 0 0 1-7 0V4.500A3.500 3.500 0 0 1 7 1ZM19 1a3.500 3.500 0 0 1 3.500 3.500V10a3.500 3.500 0 0 1-7 0V4.500A3.500 3.500 0 0 1 19 1ZM5.500 18.500c4.500 1.600 10.500 1.600 15 0-.6 5.200-3.600 8-7.500 8s-6.900-2.800-7.500-8z"/>
+</svg>
+"""
+
+
+def share(path, dark):
+    w, h = 1200, 630
+    ink = TEXT_ON_NIGHT if dark else INK
+    image = Image.new("RGBA", (w, h), (NIGHT if dark else PAPER) + (255,))
+    draw = ImageDraw.Draw(image)
+    image.alpha_composite(mark(430), (w - 480, 46))
+    draw.text((64, 52), "nearby", font=font(58), fill=ink)
+    headline = font(112)
+    for index, line in enumerate(["Go where", "it's", "happening."]):
+        draw.text((60, 132 + index * 106), line, font=headline, fill=ink)
+    label = font(38)
+    x = 64
+    for name, colour in BUCKETS:
+        width = draw.textlength(name, font=label)
+        draw.rounded_rectangle((x, 512, x + width + 56, 580), radius=34, fill=colour)
+        draw.text((x + 28, 545), name, font=label, fill=INK, anchor="lm")
+        x += width + 70
+    image.convert("RGB").save(path, optimize=True)
+
+
+def splash(size, dark):
+    w, h = size
+    image = Image.new("RGBA", size, (NIGHT if dark else PAPER) + (255,))
+    flower = mark(round(w * 0.42))
+    image.alpha_composite(flower, ((w - flower.width) // 2, round(h * 0.4) - flower.height // 2))
+    ImageDraw.Draw(image).text(
+        (w / 2, h * 0.4 + flower.height * 0.72), "nearby", font=font(round(w * 0.15)), fill=TEXT_ON_NIGHT if dark else INK, anchor="mm"
+    )
+    image.convert("RGB").save(PUBLIC / "splash" / f"{'dark' if dark else 'light'}-{w}x{h}.png", optimize=True)
 
 
 def main():
-    compare()
-    black = (10, 10, 10)
-    white = (237, 237, 237)
-    ICONS.mkdir(parents=True, exist_ok=True)
-    any_192 = tile(192, rounded=True, eye=white, glint=black, bg=black)
-    any_512 = tile(512, rounded=True, eye=white, glint=black, bg=black)
-    mask_192 = tile(192, rounded=False, eye=white, glint=black, bg=black, safe=0.72, optical_down=0.04)
-    mask_512 = tile(512, rounded=False, eye=white, glint=black, bg=black, safe=0.72, optical_down=0.04)
-    apple = tile(180, rounded=False, eye=white, glint=black, bg=black)
-    any_192.save(ICONS / "icon-192.png")
-    any_512.save(ICONS / "icon-512.png")
-    mask_192.save(ICONS / "icon-maskable-192.png")
-    mask_512.save(ICONS / "icon-maskable-512.png")
-    apple.save(PUBLIC / "apple-touch-icon.png")
-    ico_32 = tile(32, rounded=True, eye=white, glint=black, bg=black)
-    ico_16 = tile(16, rounded=True, eye=white, glint=black, bg=black)
-    ico_32.save(PUBLIC / "favicon.ico", sizes=[(16, 16), (32, 32)], append_images=[ico_16])
-    (PUBLIC / "icon.svg").write_text(adaptive_svg())
-    (PUBLIC / "safari-pinned-tab.svg").write_text(pinned_svg())
-    og(PUBLIC / "og.png", dark=False)
-    og(PUBLIC / "og-dark.png", dark=True)
-    # Sheet of the icon set for review.
-    sheet = Image.new("RGB", (1400, 860), (244, 244, 244))
-    draw = ImageDraw.Draw(sheet)
-    font = ImageFont.truetype("/usr/share/fonts/truetype/macos/Inter-Medium.ttf", 22)
-    items = [
-        (ico_16.resize((64, 64), Image.Resampling.NEAREST), "16"),
-        (ico_32.resize((64, 64), Image.Resampling.NEAREST), "32"),
-        (apple.resize((180, 180), Image.Resampling.LANCZOS), "180"),
-        (any_192, "192"),
-        (mask_512.resize((256, 256), Image.Resampling.LANCZOS), "maskable 512"),
-    ]
-    x = 40
-    for image, label in items:
-        sheet.paste(image, (x, 80), image if image.mode == "RGBA" else None)
-        draw.text((x, 40), label, font=font, fill=(10, 10, 10))
-        x += image.width + 36
-    sheet.save("/tmp/icon-sheet.png")
-    print("wrote icons")
+    for size in (192, 512):
+        tile(size, 0.9, rounded=True).save(PUBLIC / "icons" / f"icon-{size}.png", optimize=True)
+        # Launchers may crop to a circle, so the flower stays inside the safe zone.
+        tile(size, 0.68).save(PUBLIC / "icons" / f"icon-maskable-{size}.png", optimize=True)
+    tile(180, 0.84).convert("RGB").save(PUBLIC / "apple-touch-icon.png", optimize=True)
+    mark(32).save(PUBLIC / "favicon.ico", sizes=[(16, 16), (32, 32)], append_images=[mark(16)])
+    (PUBLIC / "icon.svg").write_text(svg_mark())
+    (PUBLIC / "safari-pinned-tab.svg").write_text(svg_pinned())
+    share(PUBLIC / "og.png", dark=False)
+    share(PUBLIC / "og-dark.png", dark=True)
+    for size in SPLASHES:
+        splash(size, dark=False)
+        splash(size, dark=True)
+    print("drew the marigold everywhere")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,9 @@
 import { groupForPoint, type GroupCity, type NearbyGroup } from "@/lib/community/groups";
 import type { PlaceScore } from "@/lib/community/logic";
-import { cityForPlace, foodPlaces, type FoodPlace } from "@/lib/nepal/food";
+import { SPOTS } from "@/lib/spots/data";
+import type { Spot } from "@/lib/spots/types";
 
-export type BestListId = "momo" | "coffee" | "thakali" | "newari" | "hangout";
+export type BestListId = "momo" | "coffee" | "thakali" | "newari" | "hangout" | "live" | "play";
 
 export type BestList = {
   id: BestListId;
@@ -10,49 +11,65 @@ export type BestList = {
   /** Short label for the chip. */
   short: string;
   blurb: string;
-  /** Places that can appear in this list at all. Hangouts come only from review tags. */
-  candidate: (place: FoodPlace) => boolean;
+  /** Places that can appear in this list at all. */
+  candidate: (place: Spot) => boolean;
 };
 
-function text(place: FoodPlace): string {
-  return `${place.name} ${place.known_for ?? ""} ${place.description ?? ""}`.toLowerCase();
+function text(place: Spot): string {
+  return `${place.name} ${place.knownFor ?? ""} ${place.line ?? ""}`.toLowerCase();
 }
+
+const eats = (place: Spot) => place.bucket === "eat";
 
 export const BEST_LISTS: BestList[] = [
   {
     id: "momo",
     title: "Best momo",
     short: "Momo",
-    blurb: "Steamed, fried, jhol or kothey. Ranked by people who ate there.",
-    candidate: (place) => /mo:?\s?mo/.test(text(place)),
+    blurb: "Steamed, fried, jhol or kothey. Friendships have ended over this list.",
+    candidate: (place) => eats(place) && place.kinds.includes("momo"),
   },
   {
     id: "coffee",
     title: "Best coffee",
     short: "Coffee",
-    blurb: "Cafés and roasters, ranked by reviews.",
-    candidate: (place) => place.category.includes("coffee"),
+    blurb: "Where the good cups are.",
+    candidate: (place) => eats(place) && place.kinds.includes("coffee"),
   },
   {
     id: "thakali",
     title: "Best Thakali",
     short: "Thakali",
-    blurb: "Dal bhat sets worth crossing town for.",
-    candidate: (place) => place.category.includes("thakali") || /thakali/.test(text(place)),
+    blurb: "Dal bhat worth crossing town for.",
+    candidate: (place) => eats(place) && (place.kinds.includes("thakali") || /thakali/.test(text(place))),
   },
   {
     id: "newari",
     title: "Best Newari",
     short: "Newari",
-    blurb: "Bara, chatamari, chhoila, samay baji and juju dhau.",
-    candidate: (place) => /newa|newari|chhoila|chatamari|\bbara\b|samay baji|juju dhau|yomari/.test(text(place)),
+    blurb: "Bara, chatamari, chhoila and something strong on the side.",
+    candidate: (place) => eats(place) && /newa|newari|chhoila|chatamari|\bbara\b|samay baji|juju dhau|yomari/.test(text(place)),
   },
   {
     id: "hangout",
-    title: "Best places to hang out",
+    title: "Best hangouts",
     short: "Hangouts",
-    blurb: "Places people marked as good to hang out in their reviews.",
+    blurb: "Bars, rooftops, parks and sunsets, plus anywhere people tagged a great hangout.",
     candidate: () => true,
+  },
+  {
+    id: "live",
+    title: "Best places to live",
+    short: "Living",
+    blurb: "Neighbourhoods and homes with the best company.",
+    candidate: (place) => place.bucket === "live",
+  },
+  {
+    id: "play",
+    title: "Best fun",
+    short: "Fun",
+    blurb: "The ones you'll still be talking about next week.",
+    candidate: (place) => place.bucket === "play",
   },
 ];
 
@@ -61,14 +78,21 @@ export function bestList(id: string | null | undefined): BestList {
 }
 
 export type RankedPlace = {
-  place: FoodPlace;
+  place: Spot;
   group: NearbyGroup;
   score: PlaceScore | null;
   rank: number | null;
 };
 
-export function placeGroup(place: FoodPlace): NearbyGroup {
-  return groupForPoint(place.lat, place.lng, cityForPlace(place));
+export function placeGroup(place: Spot): NearbyGroup {
+  return groupForPoint(place.lat, place.lng, place.city);
+}
+
+/** Outside the hang-out bucket, a place makes the hangout list only through review tags. */
+function isRated(list: BestList, place: Spot, score: PlaceScore | null): boolean {
+  if (!score) return false;
+  if (list.id === "hangout" && place.bucket !== "hangout") return score.hangout > 0;
+  return score.count > 0;
 }
 
 /**
@@ -80,10 +104,10 @@ export function rankList(
   city: GroupCity,
   scores: Map<string, PlaceScore>,
 ): { ranked: RankedPlace[]; unrated: RankedPlace[] } {
-  const pool = foodPlaces.filter((place) => cityForPlace(place) === city && list.candidate(place));
+  const pool = SPOTS.filter((place) => place.city === city && list.candidate(place));
   const rows = pool.map((place) => ({ place, group: placeGroup(place), score: scores.get(place.id) ?? null }));
   const rated = rows
-    .filter((row) => (list.id === "hangout" ? (row.score?.hangout ?? 0) > 0 : (row.score?.count ?? 0) > 0))
+    .filter((row) => isRated(list, row.place, row.score))
     .sort((a, b) => {
       if (list.id === "hangout") {
         const tags = (b.score?.hangout ?? 0) - (a.score?.hangout ?? 0);
@@ -97,31 +121,9 @@ export function rankList(
     })
     .map((row, index) => ({ ...row, rank: index + 1 }));
   const ratedIds = new Set(rated.map((row) => row.place.id));
-  const unrated =
-    list.id === "hangout"
-      ? []
-      : rows
-          .filter((row) => !ratedIds.has(row.place.id))
-          .sort((a, b) => a.place.name.localeCompare(b.place.name))
-          .map((row) => ({ ...row, rank: null }));
+  const unrated = rows
+    .filter((row) => !ratedIds.has(row.place.id) && (list.id !== "hangout" || row.place.bucket === "hangout"))
+    .sort((a, b) => a.place.name.localeCompare(b.place.name))
+    .map((row) => ({ ...row, rank: null }));
   return { ranked: rated, unrated };
-}
-
-export function placeById(id: string | null | undefined): FoodPlace | null {
-  if (!id) return null;
-  return foodPlaces.find((place) => place.id === id) ?? null;
-}
-
-/** Simple name search for linking a post to a place. */
-export function searchPlaces(query: string, limit = 6): FoodPlace[] {
-  const needle = query.trim().toLowerCase();
-  if (needle.length < 2) return [];
-  const starts: FoodPlace[] = [];
-  const contains: FoodPlace[] = [];
-  for (const place of foodPlaces) {
-    const name = place.name.toLowerCase();
-    if (name.startsWith(needle)) starts.push(place);
-    else if (name.includes(needle) || (place.area ?? "").toLowerCase().includes(needle)) contains.push(place);
-  }
-  return [...starts, ...contains].slice(0, limit);
 }

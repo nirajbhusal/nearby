@@ -27,17 +27,17 @@ export const POST_LIMIT = 5;
 export const POST_WINDOW_MS = 10 * 60 * 1000;
 
 export const POST_KINDS: { id: PostKind; label: string; hint: string }[] = [
-  { id: "update", label: "Update", hint: "What is happening around you right now?" },
-  { id: "food", label: "Food find", hint: "What did you eat, and where?" },
-  { id: "event", label: "Event", hint: "What is on, where and when?" },
-  { id: "question", label: "Question", hint: "Ask people nearby." },
+  { id: "update", label: "Right now", hint: "What's happening around you?" },
+  { id: "food", label: "Food find", hint: "What did you eat, and where do we get it?" },
+  { id: "event", label: "Party", hint: "What's on, where and when?" },
+  { id: "question", label: "Ask", hint: "Ask the neighbourhood." },
 ];
 
 export const REVIEW_TAGS: { id: ReviewTag; label: string }[] = [
-  { id: "hangout", label: "Good to hang out" },
-  { id: "work", label: "Good for work" },
-  { id: "family", label: "Family friendly" },
-  { id: "budget", label: "Easy on the wallet" },
+  { id: "hangout", label: "Great hangout" },
+  { id: "work", label: "Laptop friendly" },
+  { id: "family", label: "Bring the family" },
+  { id: "budget", label: "Kind to your wallet" },
   { id: "date", label: "Date spot" },
 ];
 
@@ -166,7 +166,7 @@ export function addPost(state: CommunityState, input: PostInput, id: string, now
   if (!groupById(input.groupId)) return fail("Choose an area for this post.");
   const since = now.getTime() - POST_WINDOW_MS;
   const recent = state.posts.filter((post) => post.authorId === member.id && new Date(post.createdAt).getTime() > since);
-  if (recent.length >= POST_LIMIT) return fail("That is a lot of posts in a few minutes. Try again shortly.");
+  if (recent.length >= POST_LIMIT) return fail("You're on a roll! Give it a few minutes, then post again.");
   if (recent.some((post) => post.text === text)) return fail("You already posted that.");
   const post: Post = {
     id,
@@ -208,7 +208,7 @@ export function saveReview(
   if (!member) return fail("Sign up to review.");
   if (!input.placeId) return fail("Choose a place to review.");
   const stars = Math.round(input.stars);
-  if (!(stars >= 1 && stars <= 5)) return fail("Tap a star rating from 1 to 5.");
+  if (!(stars >= 1 && stars <= 5)) return fail("Tap a star first, 1 to 5.");
   const text = cleanText(input.text ?? "");
   if (text.length > REVIEW_MAX) return fail(`Keep the review to ${REVIEW_MAX} characters.`);
   const dish = cleanLine(input.dish ?? "").slice(0, DISH_MAX);

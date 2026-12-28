@@ -146,8 +146,10 @@ export function useProfile(): Profile {
   return useSyncExternalStore(subscribe(PROFILE_EVENT), readProfile, () => EMPTY_PROFILE);
 }
 
+const NO_PLANS: SavedRecord[] = [];
+
 export function useSaved(): SavedRecord[] {
-  return useSyncExternalStore(subscribe(SAVED_EVENT), readSaved, () => []);
+  return useSyncExternalStore(subscribe(SAVED_EVENT), readSaved, () => NO_PLANS);
 }
 
 export function useUnits(): DistanceUnit {

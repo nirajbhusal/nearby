@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { MARIGOLD_BOX, MarigoldGrin, MarigoldHead } from "@/components/brand/Logo";
 
 export type PeekState = "idle" | "greet" | "looking" | "found" | "empty" | "thinking";
 
@@ -54,11 +55,14 @@ export function usePeekState(initial: PeekState = "idle") {
   return [state, setState] as const;
 }
 
-const VB_W = 26;
-const EYE_GAP = 16;
+const VB_W = 48;
+const EYE_LEFT = 3.5;
+const EYE_RIGHT = 15.5;
+const EYE_TOP = 1;
+const EYE_H = 12.5;
 
 function placeEye(origin: number, x: number, y: number, scaleY: number) {
-  const drop = 8 * (1 - scaleY) + y;
+  const drop = EYE_TOP + (EYE_H / 2) * (1 - scaleY) + y;
   return `translate(${(origin + x).toFixed(2)} ${drop.toFixed(2)}) scale(1 ${scaleY.toFixed(3)})`;
 }
 
@@ -68,8 +72,11 @@ export function Peek({ size = 56, state = "idle" }: { size?: number; state?: Pee
   const rightRef = useRef<SVGGElement>(null);
   const stateRef = useRef(state);
   const sizeRef = useRef(size);
-  stateRef.current = state;
-  sizeRef.current = size;
+
+  useEffect(() => {
+    stateRef.current = state;
+    sizeRef.current = size;
+  });
 
   useEffect(() => {
     const release = watchPointer();
@@ -87,7 +94,7 @@ export function Peek({ size = 56, state = "idle" }: { size?: number; state?: Pee
     let nextGlance = performance.now() + span(2800, 5200);
     let glance = { x: 0, y: 0, until: 0 };
     let dart = { x: 0, y: 0, until: 0 };
-    let pos = { x: 0, y: 0 };
+    const pos = { x: 0, y: 0 };
     let mode = stateRef.current;
     let modeAt = performance.now();
     let pausedAt = 0;
@@ -187,8 +194,8 @@ export function Peek({ size = 56, state = "idle" }: { size?: number; state?: Pee
       pos.x += (goalX - pos.x) * ease;
       pos.y += (goalY - pos.y) * ease;
       const scaleY = mode === "found" ? 1 : base * blink;
-      leftRef.current?.setAttribute("transform", placeEye(0, pos.x, pos.y, scaleY));
-      rightRef.current?.setAttribute("transform", placeEye(EYE_GAP, pos.x, pos.y, scaleY));
+      leftRef.current?.setAttribute("transform", placeEye(EYE_LEFT, pos.x, pos.y, scaleY));
+      rightRef.current?.setAttribute("transform", placeEye(EYE_RIGHT, pos.x, pos.y, scaleY));
     };
     frame = requestAnimationFrame(tick);
     return () => {
@@ -200,57 +207,31 @@ export function Peek({ size = 56, state = "idle" }: { size?: number; state?: Pee
   }, []);
 
   return (
-    <svg
-      ref={svgRef}
-      className="peek"
-      data-state={state}
-      width={size}
-      height={(size * 16) / 26}
-      viewBox="0 0 26 16"
-      aria-hidden="true"
-    >
+    <svg ref={svgRef} className="peek" data-state={state} width={size} height={size} viewBox={MARIGOLD_BOX} aria-hidden="true">
+      <g className="peek-petals">
+        <MarigoldHead />
+      </g>
       <g className="peek-body">
-        <g ref={leftRef} className="peek-eye">
+        <g ref={leftRef} className="mari-eye" transform="translate(3.5 1)">
           <g className="peek-open">
-            <rect width="10" height="16" rx="5" />
-            <circle className="peek-glint" cx="6.7" cy="4.3" r="1.45" />
+            <rect width="7" height="12.5" rx="3.5" />
+            <circle className="mari-glint" cx="4.7" cy="3.6" r="1.3" />
           </g>
-          <path className="peek-arc" d="M1.15 9.5 Q5 2.2 8.85 9.5" />
+          <path className="peek-arc" d="M0.6 8.4 Q3.5 2 6.4 8.4" />
         </g>
-        <g ref={rightRef} className="peek-eye" transform="translate(16 0)">
+        <g ref={rightRef} className="mari-eye" transform="translate(15.5 1)">
           <g className="peek-open">
-            <rect width="10" height="16" rx="5" />
-            <circle className="peek-glint" cx="6.7" cy="4.3" r="1.45" />
+            <rect width="7" height="12.5" rx="3.5" />
+            <circle className="mari-glint" cx="4.7" cy="3.6" r="1.3" />
           </g>
-          <path className="peek-arc" d="M1.15 9.5 Q5 2.2 8.85 9.5" />
+          <path className="peek-arc" d="M0.6 8.4 Q3.5 2 6.4 8.4" />
         </g>
+        <g className="peek-grin">
+          <MarigoldGrin />
+        </g>
+        <path className="peek-pout" d="M9 22.500c2.400-2 5.600-2 8 0" />
       </g>
     </svg>
-  );
-}
-
-export function HomePeek() {
-  const [state, setState] = usePeekState("idle");
-  useLayoutEffect(() => {
-    let started = false;
-    const start = () => {
-      if (started || document.documentElement.dataset.intro === "play") return;
-      started = true;
-      setState("greet");
-    };
-    start();
-    const observer = new MutationObserver(start);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-intro"] });
-    const backup = window.setTimeout(start, 1100);
-    return () => {
-      observer.disconnect();
-      window.clearTimeout(backup);
-    };
-  }, [setState]);
-  return (
-    <div className="home-peek">
-      <Peek size={88} state={state} />
-    </div>
   );
 }
 

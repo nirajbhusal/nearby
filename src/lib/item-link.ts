@@ -39,37 +39,8 @@ export async function shareOrCopy(payload: { title: string; text?: string; url: 
   }
   try {
     await navigator.clipboard.writeText(url);
-    showToast("Link copied");
+    showToast("Link copied. Go drop it in the group chat.");
   } catch {
     showToast("Copy this link from the address bar");
   }
-}
-
-export function chargeHref(id: string): string {
-  return `/charge/?id=${encodeURIComponent(id)}`;
-}
-
-export function foodHref(id: string, city: "kathmandu" | "pokhara" = "kathmandu"): string {
-  const cityParam = city === "pokhara" ? "&city=pokhara" : "";
-  return `/food/?id=${encodeURIComponent(id)}${cityParam}`;
-}
-
-export function jobHref(id: string): string {
-  return `/jobs/?id=${encodeURIComponent(id)}`;
-}
-
-export function eventHref(id: string): string {
-  return `/events/?id=${encodeURIComponent(id)}`;
-}
-
-export function learnHref(id: string): string {
-  return `/learn/?id=${encodeURIComponent(id)}`;
-}
-
-export function stayHref(city: string, id: string): string {
-  return `/nomad/?city=${encodeURIComponent(city)}&stay=${encodeURIComponent(id)}`;
-}
-
-export function workHref(city: string, id: string): string {
-  return `/nomad/?city=${encodeURIComponent(city)}&work=${encodeURIComponent(id)}`;
 }
