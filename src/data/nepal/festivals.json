@@ -1,0 +1,81 @@
+[
+ {
+  "id": "pokhara-street-festival-2027",
+  "name": "Pokhara Street Festival",
+  "start": "2026-12-28",
+  "end": "2027-01-01",
+  "city": "pokhara",
+  "where": "Lakeside, Fishtail Gate to Jarebar",
+  "line": "Eat on the street, dance on the street. Nearly four kilometres of Lakeside turns into one long party.",
+  "certain": true,
+  "lat": 28.2096,
+  "lng": 83.956,
+  "source": "https://thehimalayantimes.com/nepal/pokhara-street-festival-kicks-off-with-five-days-of-food-music-and-culture"
+ },
+ {
+  "id": "sonam-losar-2027",
+  "name": "Sonam Losar",
+  "start": "2027-02-07",
+  "end": "2027-02-07",
+  "city": "kathmandu",
+  "where": "Boudha and around the valley",
+  "line": "Tamang New Year. Music, dance and everyone in their best.",
+  "certain": true,
+  "source": "https://theglocalvillage.com/journal/nepal-festivals-2027"
+ },
+ {
+  "id": "gyalpo-losar-2027",
+  "name": "Gyalpo Losar",
+  "start": "2027-03-09",
+  "end": "2027-03-09",
+  "city": "kathmandu",
+  "where": "Boudhanath Stupa",
+  "line": "Sherpa and Tibetan New Year. New prayer flags and tsampa flying through the air.",
+  "certain": true,
+  "source": "https://theglocalvillage.com/journal/nepal-festivals-2027"
+ },
+ {
+  "id": "holi-2027",
+  "name": "Holi",
+  "start": "2027-03-21",
+  "end": "2027-03-21",
+  "city": "both",
+  "where": "Kathmandu, Pokhara and every street between",
+  "line": "Colour everywhere, water from every roof. Wear something you never want back.",
+  "certain": true,
+  "source": "https://theglocalvillage.com/journal/nepal-festivals-2027"
+ },
+ {
+  "id": "bisket-jatra-2027",
+  "name": "Bisket Jatra",
+  "start": "2027-04-10",
+  "end": "2027-04-18",
+  "city": "kathmandu",
+  "where": "Bhaktapur",
+  "line": "Giant chariots, a tug of war and a whole city yelling. Bhaktapur at full volume.",
+  "certain": false,
+  "source": "https://kathmanduvalleytours.com/festivals/calendar/"
+ },
+ {
+  "id": "nepali-new-year-2084",
+  "name": "Nepali New Year 2084",
+  "start": "2027-04-14",
+  "end": "2027-04-14",
+  "city": "both",
+  "where": "Everywhere",
+  "line": "New year, take two. Baishakh 1 is made for a picnic or a party.",
+  "certain": true,
+  "source": "https://kathmanduvalleytours.com/festivals/calendar/"
+ },
+ {
+  "id": "indra-jatra-2027",
+  "name": "Indra Jatra",
+  "start": "2027-09-14",
+  "end": "2027-09-14",
+  "city": "kathmandu",
+  "where": "Kathmandu Durbar Square",
+  "line": "Masked dancers, the Kumari's chariot and old Kathmandu packed to the rooftops. This is the main day of about eight.",
+  "certain": false,
+  "source": "https://kathmanduvalleytours.com/festivals/calendar/"
+ }
+]
