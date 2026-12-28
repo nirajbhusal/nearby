@@ -138,20 +138,23 @@ def svg_pinned():
 def share(path, dark):
     w, h = 1200, 630
     ink = TEXT_ON_NIGHT if dark else INK
+    mute = (201, 188, 174) if dark else (101, 90, 80)
     image = Image.new("RGBA", (w, h), (NIGHT if dark else PAPER) + (255,))
     draw = ImageDraw.Draw(image)
-    image.alpha_composite(mark(430), (w - 480, 46))
-    draw.text((64, 52), "nearby", font=font(58), fill=ink)
-    headline = font(112)
-    for index, line in enumerate(["Go where", "it's", "happening."]):
-        draw.text((60, 132 + index * 106), line, font=headline, fill=ink)
-    label = font(38)
-    x = 64
+    draw.rounded_rectangle((28, 28, w - 28, h - 28), radius=36, outline=MARIGOLD, width=6)
+    image.alpha_composite(mark(392), (748, 78))
+    draw.text((72, 64), "nearby", font=font(54), fill=ink)
+    headline = font(92)
+    draw.text((68, 148), "Go where it's", font=headline, fill=ink)
+    draw.text((68, 248), "happening.", font=headline, fill=ink)
+    draw.text((72, 368), "Eat, hang out, live and play.", font=font(32), fill=mute)
+    label = font(34)
+    x = 72
     for name, colour in BUCKETS:
         width = draw.textlength(name, font=label)
-        draw.rounded_rectangle((x, 512, x + width + 56, 580), radius=34, fill=colour)
-        draw.text((x + 28, 545), name, font=label, fill=INK, anchor="lm")
-        x += width + 70
+        draw.rounded_rectangle((x, 500, x + width + 48, 560), radius=30, fill=colour)
+        draw.text((x + 24, 530), name, font=label, fill=INK, anchor="lm")
+        x += width + 62
     image.convert("RGB").save(path, optimize=True)
 
 
@@ -166,14 +169,30 @@ def splash(size, dark):
     image.convert("RGB").save(PUBLIC / "splash" / f"{'dark' if dark else 'light'}-{w}x{h}.png", optimize=True)
 
 
+def favicon_tile(size):
+    """Small tab icons keep the pink tile so the marigold stays readable at 16px."""
+    scale = 0.94 if size <= 16 else 0.88
+    return tile(size, scale, rounded=True)
+
+
 def main():
+    (PUBLIC / "icons").mkdir(exist_ok=True)
     for size in (192, 512):
         tile(size, 0.9, rounded=True).save(PUBLIC / "icons" / f"icon-{size}.png", optimize=True)
         # Launchers may crop to a circle, so the flower stays inside the safe zone.
         tile(size, 0.68).save(PUBLIC / "icons" / f"icon-maskable-{size}.png", optimize=True)
+    tile(512, 0.68).save(PUBLIC / "icons" / "icon-512-maskable.png", optimize=True)
     tile(180, 0.84).convert("RGB").save(PUBLIC / "apple-touch-icon.png", optimize=True)
-    mark(32).save(PUBLIC / "favicon.ico", sizes=[(16, 16), (32, 32)], append_images=[mark(16)])
-    (PUBLIC / "icon.svg").write_text(svg_mark())
+    for size in (16, 32, 48):
+        favicon_tile(size).save(PUBLIC / f"favicon-{size}.png", optimize=True)
+    favicon_tile(48).save(
+        PUBLIC / "favicon.ico",
+        sizes=[(16, 16), (32, 32), (48, 48)],
+        append_images=[favicon_tile(16), favicon_tile(32)],
+    )
+    svg = svg_mark()
+    (PUBLIC / "icon.svg").write_text(svg)
+    (PUBLIC / "favicon.svg").write_text(svg)
     (PUBLIC / "safari-pinned-tab.svg").write_text(svg_pinned())
     share(PUBLIC / "og.png", dark=False)
     share(PUBLIC / "og-dark.png", dark=True)

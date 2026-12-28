@@ -1,5 +1,5 @@
 import { BASE_PATH } from "@/lib/base-path";
-import { showToast } from "@/lib/toast";
+import { openShareSheet } from "@/lib/share-sheet";
 
 export function appPath(path: string): string {
   const hashAt = path.indexOf("#");
@@ -27,20 +27,6 @@ export function hapticTick() {
 }
 
 export async function shareOrCopy(payload: { title: string; text?: string; url: string }) {
-  const url = absoluteItemUrl(payload.url);
-  const data = { title: payload.title, text: payload.text || payload.title, url };
-  if (typeof navigator.share === "function") {
-    try {
-      await navigator.share(data);
-      return;
-    } catch (error) {
-      if (error instanceof DOMException && error.name === "AbortError") return;
-    }
-  }
-  try {
-    await navigator.clipboard.writeText(url);
-    showToast("Link copied. Go drop it in the group chat.");
-  } catch {
-    showToast("Copy this link from the address bar");
-  }
+  if (typeof window === "undefined") return;
+  openShareSheet(payload);
 }
