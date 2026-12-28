@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nearby</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app" id="app" data-bucket="eat">
+      <header class="top">
+        <div class="brand">
+          <img class="mark" src="icon.svg" width="36" height="36" alt="" />
+          <div>
+            <p class="word">nearby</p>
+            <p class="tagline">Go where it's happening</p>
+          </div>
+        </div>
+        <button type="button" class="dice" id="random-btn">Can't decide?</button>
+      </header>
+
+      <nav class="tabs" id="tabs" aria-label="What are you up for?"></nav>
+
+      <div class="tools">
+        <label class="search">
+          <span class="sr-only">Search places</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2" />
+            <path d="M16 16.5 20.5 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <input id="search" type="search" placeholder="Search places" autocomplete="off" />
+        </label>
+        <div class="seg" id="cities" role="group" aria-label="City"></div>
+      </div>
+
+      <div class="chip-row" id="chips" role="group" aria-label="Categories"></div>
+
+      <p class="count" id="count"></p>
+
+      <section class="pick" id="pick" hidden></section>
+
+      <main class="list" id="list" tabindex="-1"></main>
+
+      <footer class="foot">
+        <a id="open-app" href="https://nirajbhusal.github.io/nearby/" target="_blank" rel="noopener noreferrer">
+          Open the full Nearby guide
+        </a>
+      </footer>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
