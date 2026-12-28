@@ -68,13 +68,13 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/`,
     siteName: SITE_NAME,
     type: "website",
-    images: [{ url: `${SITE_URL}/og.png?v=marigold-2`, width: 1200, height: 630, alt: SITE_TITLE, type: "image/png" }],
+    images: [{ url: `${SITE_URL}/og.png?v=marigold-3`, width: 1200, height: 630, alt: SITE_TITLE, type: "image/png" }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [`${SITE_URL}/og.png?v=marigold-2`],
+    images: [`${SITE_URL}/og.png?v=marigold-3`],
   },
   other: {
     "apple-mobile-web-app-capable": "yes",

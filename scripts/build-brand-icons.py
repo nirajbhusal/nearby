@@ -185,10 +185,17 @@ def main():
     tile(180, 0.84).convert("RGB").save(PUBLIC / "apple-touch-icon.png", optimize=True)
     for size in (16, 32, 48):
         favicon_tile(size).save(PUBLIC / f"favicon-{size}.png", optimize=True)
+    ico_images = [favicon_tile(16), favicon_tile(32)]
     favicon_tile(48).save(
         PUBLIC / "favicon.ico",
         sizes=[(16, 16), (32, 32), (48, 48)],
-        append_images=[favicon_tile(16), favicon_tile(32)],
+        append_images=ico_images,
+    )
+    # Next.js serves src/app/favicon.ico ahead of public/favicon.ico.
+    favicon_tile(48).save(
+        Path(__file__).resolve().parents[1] / "src" / "app" / "favicon.ico",
+        sizes=[(16, 16), (32, 32), (48, 48)],
+        append_images=ico_images,
     )
     svg = svg_mark()
     (PUBLIC / "icon.svg").write_text(svg)
