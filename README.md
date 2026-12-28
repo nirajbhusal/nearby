@@ -1,6 +1,6 @@
 # Nearby
 
-Go where it's happening. A going-out guide to Kathmandu and Pokhara, sorted into
+Go where it's happening. A going-out guide to Kathmandu, Pokhara and towns across the country, sorted into
 four buckets:
 
 | Bucket | Page | What's in it |
@@ -60,9 +60,9 @@ goes to `/live`.
 
 | File | What it is |
 | --- | --- |
-| `cafes-food.json` | 108 places to eat, from OpenStreetMap |
-| `places-hangout.json`, `places-play.json` | 65 places each, hand-picked from OpenStreetMap by `scripts/build-social-places.mjs`. Rerun it to refresh names, points and hours |
-| `places-live.json` | 11 neighbourhoods and 28 stays. The sources for each one are in `nomad-stays.json` |
+| `cafes-food.json` | 166 places to eat, from OpenStreetMap |
+| `places-hangout.json`, `places-play.json` | 93 places each, hand-picked from OpenStreetMap. The original Kathmandu and Pokhara rows came from `scripts/build-social-places.mjs` |
+| `places-live.json` | 19 neighbourhoods and 55 stays. Sources for the original Kathmandu and Pokhara stays are in `nomad-stays.json` |
 | `festivals.json` | Upcoming festivals. Each has a source link, and `certain: false` when the date could still move |
 | `province-boundaries.json`, `nepal-outline.geojson` | Country outline and provinces for the map, from the Survey Department of Nepal official map of 18 May 2020, including Lipulekh, Kalapani and Limpiyadhura |
 

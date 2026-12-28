@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta(
   "Top picks · Nearby",
-  "Best momo, best hangouts, best homes and best fun in Kathmandu and Pokhara, ranked by people who went.",
+  "Best momo, best hangouts, best homes and best fun nearby, ranked by people who went.",
   "/best",
 );
 

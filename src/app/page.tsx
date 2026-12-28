@@ -26,7 +26,7 @@ export default function HomePage() {
       <header className="hero">
         <VibeLine />
         <h1 className="shout">Go where it&rsquo;s happening.</h1>
-        <p>Eat, hang out, live and play around Kathmandu and Pokhara. Text the group. We&rsquo;ll handle the where.</p>
+        <p>Eat, hang out, live and play around Kathmandu, Pokhara and towns across the country. Text the group. We&rsquo;ll handle the where.</p>
         <NepalClock />
       </header>
 

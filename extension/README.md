@@ -1,6 +1,6 @@
 # Nearby Chrome extension
 
-A Manifest V3 popup for the Nearby going-out guide. It uses the same verified place files as the web app: Eat, Hang out, Live, and Play in Kathmandu and Pokhara.
+A Manifest V3 popup for the Nearby going-out guide. It uses the same verified place files as the web app: Eat, Hang out, Live, and Play in Kathmandu, Pokhara and towns across the country.
 
 The unpacked folder is `extension/`. After a data refresh, run the build so `data/places.json` and the zip stay in sync with `src/data/nepal/`.
 

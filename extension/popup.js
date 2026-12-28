@@ -415,7 +415,7 @@ async function boot() {
   const stored = await storage.get();
   state.saved = Array.isArray(stored.saved) ? stored.saved.filter((row) => row && typeof row.id === "string") : [];
   const prefs = stored.prefs && typeof stored.prefs === "object" ? stored.prefs : {};
-  if (prefs.city === "pokhara" || prefs.city === "kathmandu") state.city = prefs.city;
+  if (state.catalog.cities.some((city) => city.id === prefs.city)) state.city = prefs.city;
   if (state.catalog.buckets.some((bucket) => bucket.id === prefs.bucket)) state.bucket = prefs.bucket;
   applyTheme(prefs.theme === "dark" ? "dark" : document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 

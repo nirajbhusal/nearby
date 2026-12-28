@@ -10,6 +10,7 @@ import { PlaceReviews } from "@/components/community/PlaceReviews";
 import { HappeningList } from "@/components/home/Happenings";
 import { DirectionsLink, googleMapsSearch } from "@/components/nepal/NavigateLinks";
 import { Peek, PeekEmpty, PeekLoading } from "@/components/peek/Peek";
+import { DestinationPicker } from "@/components/spots/DestinationPicker";
 import { SpotFlyer } from "@/components/spots/Flyer";
 import { SpotList, savedRecord, spotDistance } from "@/components/spots/SpotList";
 import type { MapFrame } from "@/components/spots/SpotMap";
@@ -19,10 +20,10 @@ import { homeCityId, type DistanceUnit } from "@/lib/local-profile";
 import { effectiveMapScope, readMapScope, subscribeMapScope, writeMapScope } from "@/lib/map-scope";
 import { formatUpdated, phoneHref, readableHours } from "@/lib/nepal/format";
 import { useProfile, useUnits } from "@/lib/profile-store";
-import { CITIES, bucketInfo, cityInfo, countNoun } from "@/lib/spots/buckets";
+import { bucketInfo, cityInfo, countNoun } from "@/lib/spots/buckets";
 import { kindLabels, kmToNearestCity, nearestCity, spotById, spotsNear } from "@/lib/spots/data";
 import { readExplorerState, spotHref, writeExplorerSearch, type ExplorerState, type SheetSnap } from "@/lib/spots/query";
-import type { Bucket, CityId, NearSpot } from "@/lib/spots/types";
+import type { Bucket, ExplorerCity, NearSpot } from "@/lib/spots/types";
 import { showToast } from "@/lib/toast";
 
 const SpotMap = dynamic(() => import("@/components/spots/SpotMap"), {
@@ -56,7 +57,7 @@ function frameFor(spots: NearSpot[], scope: "nearby" | "all", city: { lat: numbe
 }
 
 /** The bucket's places in one city, all of them and the filtered ones, closest first. */
-function useSpotsNear(bucket: Bucket, city: CityId, lat: number, lng: number, filter: string) {
+function useSpotsNear(bucket: Bucket, city: ExplorerCity, lat: number, lng: number, filter: string) {
   const origin = useMemo(() => ({ lat, lng }), [lat, lng]);
   const everything = useMemo(() => spotsNear(bucket, city, origin), [bucket, city, origin]);
   const spots = useMemo(() => spotsNear(bucket, city, origin, filter), [bucket, city, origin, filter]);
@@ -108,21 +109,21 @@ export function SpotExplorer({ bucket }: { bucket: Bucket }) {
 
   function locate() {
     if (!navigator.geolocation) {
-      showToast("This browser can't share a location. Pick a city instead.");
+      showToast("This browser can't share a location. Pick a destination instead.");
       return;
     }
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
         const { latitude: lat, longitude: lng } = coords;
         if (kmToNearestCity(lat, lng) > 60) {
-          showToast("You're a road trip away. Pick Kathmandu or Pokhara for now.");
+          showToast("You're a road trip away. Pick a destination for now.");
           replace({ near: false });
           return;
         }
         replace({ lat, lng, near: true, city: nearestCity(lat, lng), scope: "nearby", id: null, sheet: "half" });
       },
       () => {
-        showToast("Couldn't find you. Pick a city and we'll start there.");
+        showToast("Couldn't find you. Pick a destination and we'll start there.");
         replace({ near: false });
       },
       { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 },
@@ -194,22 +195,15 @@ export function SpotExplorer({ bucket }: { bucket: Bucket }) {
       <div className="spot-shout">
         <h1 className="shout">{info.shout}</h1>
         <p>
-          {countNoun(info, spots.length)} {state.near && state.lat != null ? "around you" : `in ${city.label}`}, closest first
+          {countNoun(info, spots.length)} {state.near && state.lat != null ? "around you" : cityId === "all" ? "across every destination" : `in ${city.label}`}, closest first
         </p>
       </div>
       <div className="spot-controls">
-        <div className="seg" role="group" aria-label="City">
-          {CITIES.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={cityId === item.id}
-              onClick={() => replace({ city: item.id as CityId, id: null, lat: null, lng: null, near: false })}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+        <DestinationPicker
+          includeAll
+          value={cityId}
+          onChange={(city) => replace({ city, id: null, lat: null, lng: null, near: false })}
+        />
         {viewSwitch}
       </div>
     </div>
