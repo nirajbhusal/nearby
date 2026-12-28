@@ -1,23 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>Nearby</title>
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <div class="app" id="app" data-bucket="eat">
       <header class="top">
-        <div class="brand">
-          <img class="mark" src="icon.svg" width="36" height="36" alt="" />
-          <div>
-            <p class="word">nearby</p>
-            <p class="tagline">Go where it's happening</p>
-          </div>
+        <div class="brand-lockup">
+          <svg class="brand-mark" viewBox="-11 -14 48 48" aria-hidden="true">
+            <path class="mari-outer" d="M32.40 10.00A5.32 5.32 0 0 1 29.80 19.70A5.32 5.32 0 0 1 22.70 26.80A5.32 5.32 0 0 1 13.00 29.40A5.32 5.32 0 0 1 3.30 26.80A5.32 5.32 0 0 1 -3.80 19.70A5.32 5.32 0 0 1 -6.40 10.00A5.32 5.32 0 0 1 -3.80 0.30A5.32 5.32 0 0 1 3.30 -6.80A5.32 5.32 0 0 1 13.00 -9.40A5.32 5.32 0 0 1 22.70 -6.80A5.32 5.32 0 0 1 29.80 0.30A5.32 5.32 0 0 1 32.40 10.00Z" />
+            <path class="mari-inner" d="M27.88 13.99A4.22 4.22 0 0 1 23.89 20.89A4.22 4.22 0 0 1 16.99 24.88A4.22 4.22 0 0 1 9.01 24.88A4.22 4.22 0 0 1 2.11 20.89A4.22 4.22 0 0 1 -1.88 13.99A4.22 4.22 0 0 1 -1.88 6.01A4.22 4.22 0 0 1 2.11 -0.89A4.22 4.22 0 0 1 9.01 -4.88A4.22 4.22 0 0 1 16.99 -4.88A4.22 4.22 0 0 1 23.89 -0.89A4.22 4.22 0 0 1 27.88 6.01A4.22 4.22 0 0 1 27.88 13.99Z" />
+            <g class="mari-eye">
+              <rect x="3.5" y="1" width="7" height="12.5" rx="3.5" />
+              <circle class="mari-glint" cx="8.2" cy="4.6" r="1.3" />
+            </g>
+            <g class="mari-eye">
+              <rect x="15.5" y="1" width="7" height="12.5" rx="3.5" />
+              <circle class="mari-glint" cx="20.2" cy="4.6" r="1.3" />
+            </g>
+            <path class="mari-grin" d="M5.5 18.5c4.5 1.6 10.5 1.6 15 0-.6 5.2-3.6 8-7.5 8s-6.9-2.8-7.5-8z" />
+          </svg>
+          <span class="brand-word">nearby</span>
         </div>
-        <button type="button" class="dice" id="random-btn">Can't decide?</button>
+        <div class="top-actions">
+          <button type="button" class="theme-toggle" id="theme-btn" aria-label="Switch to dark"></button>
+          <button type="button" class="btn-primary dice" id="random-btn">Can't decide?</button>
+        </div>
       </header>
+
+      <div class="spot-head">
+        <h1 class="shout" id="shout">Let's eat</h1>
+        <p id="count"></p>
+      </div>
 
       <nav class="tabs" id="tabs" aria-label="What are you up for?"></nav>
 
@@ -28,25 +47,24 @@
             <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2" />
             <path d="M16 16.5 20.5 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
           </svg>
-          <input id="search" type="search" placeholder="Search places" autocomplete="off" />
+          <input id="search" type="search" placeholder="What are you up for?" autocomplete="off" />
         </label>
         <div class="seg" id="cities" role="group" aria-label="City"></div>
       </div>
 
       <div class="chip-row" id="chips" role="group" aria-label="Categories"></div>
 
-      <p class="count" id="count"></p>
-
       <section class="pick" id="pick" hidden></section>
 
       <main class="list" id="list" tabindex="-1"></main>
 
       <footer class="foot">
-        <a id="open-app" href="https://nirajbhusal.github.io/nearby/" target="_blank" rel="noopener noreferrer">
+        <a id="open-app" class="btn-secondary" href="https://nirajbhusal.github.io/nearby/" target="_blank" rel="noopener noreferrer">
           Open the full Nearby guide
         </a>
       </footer>
     </div>
+    <script src="flyers.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

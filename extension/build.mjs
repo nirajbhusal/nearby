@@ -169,6 +169,8 @@ function zipUnpacked() {
     "popup.html",
     "popup.css",
     "popup.js",
+    "theme.js",
+    "flyers.js",
     "icon.svg",
     "icons/icon-16.png",
     "icons/icon-32.png",
