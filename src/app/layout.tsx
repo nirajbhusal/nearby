@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bagel_Fat_One, Figtree } from "next/font/google";
 import Script from "next/script";
 import { AppShell } from "@/components/AppShell";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, brandAsset } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, brandAsset, shareAsset } from "@/lib/site";
 import { flightFetchBoot } from "@/lib/flight-fetch";
 import { introBoot } from "@/lib/intro";
 import { mapScopeBoot } from "@/lib/map-scope";
@@ -51,13 +51,8 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: brandAsset("favicon.svg"), type: "image/svg+xml" },
-      { url: brandAsset("icon.svg"), type: "image/svg+xml" },
       { url: brandAsset("favicon.ico"), sizes: "48x48" },
-      { url: brandAsset("favicon-16.png"), sizes: "16x16", type: "image/png" },
       { url: brandAsset("favicon-32.png"), sizes: "32x32", type: "image/png" },
-      { url: brandAsset("favicon-48.png"), sizes: "48x48", type: "image/png" },
-      { url: brandAsset("icons/icon-192.png"), sizes: "192x192", type: "image/png" },
-      { url: brandAsset("icons/icon-512.png"), sizes: "512x512", type: "image/png" },
     ],
     apple: [{ url: brandAsset("apple-touch-icon.png"), sizes: "180x180" }],
     other: [{ rel: "mask-icon", url: brandAsset("safari-pinned-tab.svg"), color: "#e07a00" }],
@@ -68,13 +63,13 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/`,
     siteName: SITE_NAME,
     type: "website",
-    images: [{ url: `${SITE_URL}/og.png?v=marigold-4`, width: 1200, height: 630, alt: SITE_TITLE, type: "image/png" }],
+    images: [{ url: shareAsset("share.png"), width: 1200, height: 630, alt: SITE_TITLE, type: "image/png" }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [`${SITE_URL}/og.png?v=marigold-4`],
+    images: [shareAsset("share.png")],
   },
   other: {
     "apple-mobile-web-app-capable": "yes",

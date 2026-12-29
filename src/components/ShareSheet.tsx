@@ -86,7 +86,9 @@ export function ShareSheet() {
             <p>{blurb}</p>
             <small>{host}</small>
           </div>
-          <BrandMark className="share-card-mark" />
+          <span className="share-card-tile" aria-hidden>
+            <BrandMark className="share-card-mark" />
+          </span>
         </article>
         <div className="share-sheet-actions">
           <button type="button" className="btn-primary" onClick={() => void share()}>

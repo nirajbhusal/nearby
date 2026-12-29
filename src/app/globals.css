@@ -959,7 +959,15 @@ a.settings-row:hover, button.settings-row:hover { background: var(--card-2); }
   -webkit-line-clamp: 3;
 }
 .share-card small { color: #655a50; font-size: 12px; font-weight: 700; }
-.share-card-mark { width: 92px; height: 92px; }
+.share-card-tile {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  background: #ff7cc0;
+}
+.share-card-mark { width: 58px; height: 58px; }
 .share-sheet-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .share-sheet-actions .btn-primary, .share-sheet-actions .btn-secondary { flex: 1; }
 @media (min-width: 768px) {

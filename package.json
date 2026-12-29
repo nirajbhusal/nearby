@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/check-backend-env.mjs && node scripts/tune-map-style.mjs && node scripts/copy-map-worker.mjs && next build && node scripts/write-sw.mjs",
+    "build": "node scripts/check-backend-env.mjs && node scripts/tune-map-style.mjs && node scripts/copy-map-worker.mjs && python3 scripts/build-brand-icons.py && next build && node scripts/write-sw.mjs",
     "start": "next start",
     "lint": "eslint",
     "build:extension": "node extension/build.mjs",

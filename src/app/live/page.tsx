@@ -5,7 +5,7 @@ import { bucketInfo } from "@/lib/spots/buckets";
 
 const info = bucketInfo("live");
 
-export const metadata = pageMeta(`${info.title} · Nearby`, info.description, info.href);
+export const metadata = pageMeta(`${info.title} · Nearby`, info.description, info.href, "share-live.png");
 
 export default function LivePage() {
   return (

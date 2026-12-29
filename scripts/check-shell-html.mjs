@@ -29,9 +29,9 @@ for (const [file, title, tab] of cases) {
   const head = html.slice(0, html.indexOf("</head>"));
   assert.ok(head.includes("nearby-theme-choice"), `${file} theme boot is not in head`);
   assert.ok(head.includes('name="theme-color"'), `${file} missing theme-color`);
-  assert.ok(head.includes("og.png?v=marigold-4"), `${file} missing the share image`);
   assert.ok(head.includes('name="twitter:card" content="summary_large_image"'), `${file} missing twitter card`);
   assert.ok(head.includes("/nearby/favicon.svg"), `${file} missing favicon.svg`);
+  assert.equal(head.includes("icons/icon-192.png"), false, `${file} still declares the app icon as a favicon`);
   assert.ok(head.includes("apple-mobile-web-app-capable"), `${file} missing iOS PWA capable tag`);
   const found = html.match(/class="mobile-title"[^>]*>([^<]*)</);
   assert.equal(found?.[1], title, `${file} title`);
@@ -58,5 +58,33 @@ assert.ok(read("happening/pokhara-street-festival-2027/index.html").includes("th
 for (const gone of ["charge", "jobs", "learn", "events", "ev"]) {
   assert.equal(fs.existsSync(path.join("out", gone)), false, `/${gone} is still built`);
 }
+
+const shareFor = {
+  "index.html": "share.png",
+  "eat/index.html": "share-eat.png",
+  "hangout/index.html": "share-hangout.png",
+  "live/index.html": "share-live.png",
+  "play/index.html": "share-play.png",
+  "happening/pokhara-street-festival-2027/index.html": "share/pokhara-street-festival-2027.png",
+};
+
+for (const file of fs.readdirSync("out", { recursive: true })) {
+  if (!String(file).endsWith(".html")) continue;
+  const html = read(String(file));
+  const head = html.slice(0, html.indexOf("</head>"));
+  const image = head.match(/property="og:image" content="(https:\/\/nirajbhusal\.github\.io\/nearby\/[^"]+)"/);
+  const twitter = head.match(/name="twitter:image" content="(https:\/\/nirajbhusal\.github\.io\/nearby\/[^"]+)"/);
+  assert.ok(image, `${file} missing absolute og:image`);
+  assert.ok(twitter, `${file} missing absolute twitter:image`);
+  const expected = shareFor[String(file)];
+  if (expected) {
+    assert.ok(image[1].includes(`/${expected}?v=marigold-5`), `${file} share image`);
+    assert.equal(twitter[1], image[1], `${file} twitter image`);
+    assert.ok(fs.existsSync(path.join("out", expected)), `${file} share file missing`);
+  }
+}
+
+assert.ok(fs.existsSync("out/og.png"), "old share URL still serves an image");
+assert.ok(read("index.html").includes("share.png?v=marigold-5"), "home uses the new share image");
 
 console.log("static shell route checks passed");
