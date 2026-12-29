@@ -14,8 +14,12 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-PUBLIC = Path(__file__).resolve().parents[1] / "public"
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / "public"
 FONT_URL = "https://raw.githubusercontent.com/google/fonts/main/ofl/bagelfatone/BagelFatOne-Regular.ttf"
+FIGTREE = ROOT / "extension" / "fonts" / "Figtree-Variable.ttf"
+FESTIVALS = ROOT / "src" / "data" / "nepal" / "festivals.json"
+PINK = (255, 124, 192)
 
 INK = (23, 18, 15)
 MARIGOLD = (255, 184, 31)
@@ -35,6 +39,10 @@ def font(size):
     if not cached.exists():
         urllib.request.urlretrieve(FONT_URL, cached)
     return ImageFont.truetype(str(cached), size)
+
+
+def body_font(size):
+    return ImageFont.truetype(str(FIGTREE), size)
 
 
 def petals(draw, centre, unit, radius, count, turn, fill):
@@ -114,15 +122,19 @@ def svg_petals(radius, count, turn):
 
 
 def svg_mark():
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="-11 -14 48 48">
-  <path fill="#f28a00" d="{svg_petals(19.4, 12, 0)}"/>
-  <path fill="#ffb81f" d="{svg_petals(15.4, 12, math.pi / 12)}"/>
-  <g fill="#17120f">
-    <rect x="3.5" y="1" width="7" height="12.5" rx="3.5"/>
-    <rect x="15.5" y="1" width="7" height="12.5" rx="3.5"/>
-    <path d="M5.5 18.5c4.5 1.6 10.500 1.6 15 0-.6 5.200-3.600 8-7.500 8s-6.900-2.800-7.500-8z"/>
+    """Tab icon: the same pink tile as the PNG and ICO favicons, with the flower inset."""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#ff7cc0"/>
+  <g transform="translate(20.08 22.83) scale(0.9167)">
+    <path fill="#f28a00" d="{svg_petals(19.4, 12, 0)}"/>
+    <path fill="#ffb81f" d="{svg_petals(15.4, 12, math.pi / 12)}"/>
+    <g fill="#17120f">
+      <rect x="3.5" y="1" width="7" height="12.5" rx="3.5"/>
+      <rect x="15.5" y="1" width="7" height="12.5" rx="3.5"/>
+      <path d="M5.5 18.5c4.5 1.6 10.500 1.6 15 0-.6 5.200-3.600 8-7.500 8s-6.900-2.800-7.500-8z"/>
+    </g>
+    <g fill="#fff"><circle cx="8.2" cy="4.600" r="1.3"/><circle cx="20.2" cy="4.600" r="1.3"/></g>
   </g>
-  <g fill="#fff"><circle cx="8.2" cy="4.600" r="1.3"/><circle cx="20.2" cy="4.600" r="1.3"/></g>
 </svg>
 """
 
@@ -135,27 +147,88 @@ def svg_pinned():
 """
 
 
-def share(path, dark):
+def wrap(draw, text, face, width):
+    words = text.split()
+    lines = []
+    current = ""
+    for word in words:
+        trial = word if not current else f"{current} {word}"
+        if draw.textlength(trial, font=face) <= width:
+            current = trial
+        else:
+            if current:
+                lines.append(current)
+            current = word
+    if current:
+        lines.append(current)
+    return lines or [text]
+
+
+def share_card(path, title, line, dark=False, accent=MARIGOLD):
+    """Centered card. WhatsApp crops toward a square, so the mark and title stay in the middle."""
     w, h = 1200, 630
     ink = TEXT_ON_NIGHT if dark else INK
     mute = (201, 188, 174) if dark else (101, 90, 80)
     image = Image.new("RGBA", (w, h), (NIGHT if dark else PAPER) + (255,))
     draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((28, 28, w - 28, h - 28), radius=36, outline=MARIGOLD, width=6)
-    image.alpha_composite(mark(392), (748, 78))
-    draw.text((72, 64), "nearby", font=font(54), fill=ink)
-    headline = font(92)
-    draw.text((68, 148), "Go where it's", font=headline, fill=ink)
-    draw.text((68, 248), "happening.", font=headline, fill=ink)
-    draw.text((72, 368), "Eat, hang out, live and play.", font=font(32), fill=mute)
-    label = font(34)
-    x = 72
-    for name, colour in BUCKETS:
-        width = draw.textlength(name, font=label)
-        draw.rounded_rectangle((x, 500, x + width + 48, 560), radius=30, fill=colour)
-        draw.text((x + 24, 530), name, font=label, fill=INK, anchor="lm")
-        x += width + 62
+    tile_size = 148
+    badge = tile(tile_size, 0.72, rounded=True)
+    image.alpha_composite(badge, ((w - tile_size) // 2, 78))
+    draw.rounded_rectangle((560, 246, 640, 254), radius=4, fill=accent)
+    draw.text((w / 2, 286), "nearby", font=font(34), fill=ink, anchor="mm")
+    title_face = font(58)
+    lines = wrap(draw, title, title_face, 620)
+    if len(lines) > 2:
+        title_face = font(46)
+        lines = wrap(draw, title, title_face, 620)[:3]
+    y = 348
+    for row in lines:
+        draw.text((w / 2, y), row, font=title_face, fill=ink, anchor="mm")
+        y += 62 if title_face.size > 50 else 52
+    line_face = body_font(28)
+    rows = []
+    for part in line.split("\n"):
+        rows.extend(wrap(draw, part, line_face, 600))
+    for row in rows[:2]:
+        draw.text((w / 2, y + 8), row, font=line_face, fill=mute, anchor="mm")
+        y += 36
+    path.parent.mkdir(parents=True, exist_ok=True)
     image.convert("RGB").save(path, optimize=True)
+
+
+def happening_dates(start, end):
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+    def parts(day):
+        year, month, date = day.split("-")
+        return int(year), months[int(month) - 1], int(date)
+
+    y1, m1, d1 = parts(start)
+    y2, m2, d2 = parts(end)
+    if start == end:
+        return f"{d1} {m1} {y1}"
+    if m1 == m2 and y1 == y2:
+        return f"{d1} to {d2} {m1} {y1}"
+    return f"{d1} {m1} to {d2} {m2} {y2}"
+
+
+def share_set():
+    import json
+
+    share_card(PUBLIC / "share.png", "Go where it's happening.", "Eat, hang out, live and play.")
+    share_card(PUBLIC / "og.png", "Go where it's happening.", "Eat, hang out, live and play.")
+    share_card(PUBLIC / "og-dark.png", "Go where it's happening.", "Eat, hang out, live and play.", dark=True)
+    sections = [
+        ("eat", "Places to eat", "Momo o'clock is any time.", BUCKETS[0][1]),
+        ("hangout", "Places to hang out", "Rooftops, gigs, sunsets, repeat.", BUCKETS[1][1]),
+        ("live", "Places to live", "Pick a neighbourhood with a pulse.", BUCKETS[2][1]),
+        ("play", "Fun activities", "Climb it, paddle it, jump off it.", BUCKETS[3][1]),
+    ]
+    for slug, title, line, colour in sections:
+        share_card(PUBLIC / f"share-{slug}.png", title, line, accent=colour)
+    for item in json.loads(FESTIVALS.read_text()):
+        detail = f"{happening_dates(item['start'], item['end'])}\n{item['where']}"
+        share_card(PUBLIC / "share" / f"{item['id']}.png", item["name"], detail)
 
 
 def splash(size, dark):
@@ -170,9 +243,9 @@ def splash(size, dark):
 
 
 def favicon_tile(size):
-    """Small tab icons keep the pink tile so the marigold stays readable at 16px."""
-    scale = 0.94 if size <= 16 else 0.88
-    return tile(size, scale, rounded=True)
+    """Pink tile with the flower inset, readable on light and dark tabs."""
+    scale = 0.78 if size <= 16 else 0.72
+    return tile(size, scale, background=PINK, rounded=True)
 
 
 def main():
@@ -203,8 +276,7 @@ def main():
     (PUBLIC / "icon.svg").write_text(svg)
     (PUBLIC / "favicon.svg").write_text(svg)
     (PUBLIC / "safari-pinned-tab.svg").write_text(svg_pinned())
-    share(PUBLIC / "og.png", dark=False)
-    share(PUBLIC / "og-dark.png", dark=True)
+    share_set()
     for size in SPLASHES:
         splash(size, dark=False)
         splash(size, dark=True)

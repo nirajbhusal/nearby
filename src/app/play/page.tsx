@@ -5,7 +5,7 @@ import { bucketInfo } from "@/lib/spots/buckets";
 
 const info = bucketInfo("play");
 
-export const metadata = pageMeta(`${info.title} · Nearby`, info.description, info.href);
+export const metadata = pageMeta(`${info.title} · Nearby`, info.description, info.href, "share-play.png");
 
 export default function PlayPage() {
   return (

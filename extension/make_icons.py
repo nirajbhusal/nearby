@@ -12,7 +12,7 @@ INK = (23, 18, 15)
 MARIGOLD = (255, 184, 31)
 DEEP = (242, 138, 0)
 WHITE = (255, 255, 255)
-NIGHT = (21, 17, 15)
+PINK = (255, 124, 192)
 BOX = 48
 SIZES = (16, 32, 48, 128)
 
@@ -70,8 +70,8 @@ def icon(size):
     canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     mask = Image.new("L", (size * 4, size * 4), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, size * 4 - 1, size * 4 - 1), radius=size * 4 * 0.23, fill=255)
-    canvas.paste(NIGHT + (255,), (0, 0, size, size), mask.resize((size, size), Image.Resampling.LANCZOS))
-    flower = mark(round(size * 0.86))
+    canvas.paste(PINK + (255,), (0, 0, size, size), mask.resize((size, size), Image.Resampling.LANCZOS))
+    flower = mark(round(size * (0.78 if size <= 16 else 0.72)))
     offset = (size - flower.width) // 2
     canvas.alpha_composite(flower, (offset, offset))
     return canvas

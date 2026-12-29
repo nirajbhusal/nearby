@@ -9,15 +9,19 @@ export const SITE_DESCRIPTION =
   "Places to eat, hang out, live and have fun near you, from Kathmandu and Pokhara to towns across the country. Close the laptop, text the group, get out there.";
 
 /** Bump when the brand images change, so browsers fetch them again. */
-const ART = "marigold-4";
-const OG_IMAGE = `${SITE_URL}/og.png?v=${ART}`;
+export const ART = "marigold-5";
 
 export function brandAsset(path: string): string {
   return `/nearby/${path}?v=${ART}`;
 }
 
-export function pageMeta(title: string, description: string, path = "/"): Metadata {
+export function shareAsset(path: string): string {
+  return `${SITE_URL}/${path}?v=${ART}`;
+}
+
+export function pageMeta(title: string, description: string, path = "/", image = "share.png"): Metadata {
   const url = `${SITE_URL}${path.endsWith("/") ? path : `${path}/`}`;
+  const picture = shareAsset(image);
   return {
     title,
     description,
@@ -28,13 +32,13 @@ export function pageMeta(title: string, description: string, path = "/"): Metada
       url,
       siteName: SITE_NAME,
       type: "website",
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: SITE_TITLE }],
+      images: [{ url: picture, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [OG_IMAGE],
+      images: [picture],
     },
   };
 }

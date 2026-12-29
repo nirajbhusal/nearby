@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const item = happeningById(id);
   if (!item) return { title: "Event · Nearby" };
-  return pageMeta(`${item.name} · Nearby`, item.line, `/happening/${item.id}/`);
+  return pageMeta(`${item.name} · Nearby`, item.line, `/happening/${item.id}/`, `share/${item.id}.png`);
 }
 
 export default async function HappeningPage({ params }: { params: Promise<{ id: string }> }) {

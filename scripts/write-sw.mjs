@@ -35,6 +35,7 @@ const shell = [
   "favicon-48.png",
   "og.png",
   "og-dark.png",
+  "share.png",
   "apple-touch-icon.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
