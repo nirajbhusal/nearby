@@ -834,6 +834,7 @@ body:has(.spot-stage) { height: 100dvh; overflow: hidden; }
 .page-art { width: 108px; padding: 13px; border-radius: 30px; background: var(--hangout); transform: rotate(5deg); }
 .prose { display: grid; gap: 14px; margin-top: 22px; font-size: 18px; line-height: 1.55; }
 .prose p { margin: 0; max-width: 62ch; }
+.prose ul { margin: 0; padding-left: 1.2em; max-width: 62ch; }
 .prose h2 { margin-top: 12px; font-size: 30px; }
 .lost { display: grid; justify-items: center; gap: 14px; padding-top: 48px; text-align: center; }
 .lost .shout { font-size: 54px; }

@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Nearby",
-  "version": "1.0.0",
-  "description": "Go where it's happening — Eat, Hang out, Live & Play",
+  "version": "1.1.0",
+  "description": "Find places to eat, hang out, live and play. Search, save spots, and open them on Nearby.",
+  "homepage_url": "https://nirajbhusal.github.io/nearby/",
   "action": {
     "default_title": "Nearby",
     "default_popup": "popup.html",

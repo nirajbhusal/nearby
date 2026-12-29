@@ -35,12 +35,12 @@ const FILLER = new Set(["in", "at", "the", "a", "an", "for", "to", "near", "me",
 const storage = {
   async get() {
     if (globalThis.chrome?.storage?.local) {
-      return chrome.storage.local.get({ saved: [], prefs: { city: "kathmandu", bucket: "eat", theme: "light" } });
+      return chrome.storage.local.get({ saved: [], prefs: { city: "kathmandu", bucket: "eat", theme: "light", sound: true } });
     }
     try {
       return {
         saved: JSON.parse(localStorage.getItem("nearby.saved") || "[]"),
-        prefs: JSON.parse(localStorage.getItem("nearby.prefs") || '{"city":"kathmandu","bucket":"eat","theme":"light"}'),
+        prefs: JSON.parse(localStorage.getItem("nearby.prefs") || '{"city":"kathmandu","bucket":"eat","theme":"light","sound":true}'),
       };
     } catch {
       return { saved: [], prefs: { city: "kathmandu", bucket: "eat" } };
@@ -73,7 +73,11 @@ const state = {
   saved: [],
   pickId: null,
   theme: "light",
+  sound: true,
 };
+
+const SPEAKER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const SPEAKER_OFF = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 10l5 5M21 10l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 
 const SHOUTS = {
   eat: "Let's eat",
@@ -181,8 +185,21 @@ function persistPrefs() {
       city: state.city,
       bucket: state.bucket === "saved" ? "eat" : state.bucket,
       theme: state.theme,
+      sound: state.sound,
     },
   });
+}
+
+function playSound(name) {
+  globalThis.NearbySound?.play(name, state.sound);
+}
+
+function applySound(on) {
+  state.sound = on !== false;
+  const button = document.getElementById("sound-btn");
+  button.innerHTML = state.sound ? SPEAKER : SPEAKER_OFF;
+  button.setAttribute("aria-pressed", state.sound ? "true" : "false");
+  button.setAttribute("aria-label", state.sound ? "Turn sounds off" : "Turn sounds on");
 }
 
 function applyTheme(theme) {
@@ -198,6 +215,7 @@ function applyTheme(theme) {
 async function toggleSave(id) {
   const on = savedIds().has(id);
   state.saved = on ? state.saved.filter((row) => row.id !== id) : [...state.saved, { id, savedAt: Date.now() }];
+  playSound(on ? "unsave" : "save");
   await storage.set({ saved: state.saved });
   render();
 }
@@ -211,6 +229,7 @@ function pickRandom() {
   }
   const next = spots[Math.floor(Math.random() * spots.length)];
   state.pickId = next.id;
+  playSound("deal");
   render();
   const list = document.getElementById("list");
   const card = document.querySelector(`[data-id="${CSS.escape(next.id)}"]`);
@@ -245,15 +264,33 @@ function renderTabs() {
       "aria-selected": state.bucket === item.id ? "true" : "false",
       text: item.label,
     });
+    button.tabIndex = state.bucket === item.id ? 0 : -1;
     button.addEventListener("click", () => {
       state.bucket = item.id;
       state.filter = "all";
       state.pickId = null;
+      playSound("tab");
       persistPrefs();
       render();
     });
     tabs.append(button);
   }
+  tabs.onkeydown = (event) => {
+    const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
+    if (!keys.includes(event.key)) return;
+    const buttons = [...tabs.querySelectorAll('[role="tab"]')];
+    const focused = buttons.indexOf(document.activeElement);
+    const selected = buttons.findIndex((button) => button.getAttribute("aria-selected") === "true");
+    const index = focused >= 0 ? focused : selected;
+    let next = index;
+    if (event.key === "ArrowRight") next = (index + 1) % buttons.length;
+    if (event.key === "ArrowLeft") next = (index - 1 + buttons.length) % buttons.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = buttons.length - 1;
+    event.preventDefault();
+    buttons[next]?.click();
+    tabs.querySelector('[aria-selected="true"]')?.focus();
+  };
 }
 
 function renderCities() {
@@ -261,6 +298,7 @@ function renderCities() {
   wrap.replaceChildren();
   for (const city of state.catalog.cities) {
     const button = el("button", {
+      className: "chip",
       type: "button",
       "aria-pressed": state.city === city.id ? "true" : "false",
       text: city.label,
@@ -268,11 +306,13 @@ function renderCities() {
     button.addEventListener("click", () => {
       state.city = city.id;
       state.pickId = null;
+      playSound("tab");
       persistPrefs();
       render();
     });
     wrap.append(button);
   }
+  wrap.querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: "center", block: "nearest" });
 }
 
 function renderChips() {
@@ -418,10 +458,24 @@ async function boot() {
   if (state.catalog.cities.some((city) => city.id === prefs.city)) state.city = prefs.city;
   if (state.catalog.buckets.some((bucket) => bucket.id === prefs.bucket)) state.bucket = prefs.bucket;
   applyTheme(prefs.theme === "dark" ? "dark" : document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  applySound(prefs.sound !== false);
 
   document.getElementById("theme-btn").addEventListener("click", () => {
     applyTheme(state.theme === "light" ? "dark" : "light");
     persistPrefs();
+  });
+  document.getElementById("sound-btn").addEventListener("click", () => {
+    applySound(!state.sound);
+    if (state.sound) playSound("on");
+    persistPrefs();
+  });
+  document.getElementById("search").addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && event.target.value) {
+      event.target.value = "";
+      state.query = "";
+      state.pickId = null;
+      render();
+    }
   });
   document.getElementById("search").addEventListener("input", (event) => {
     state.query = event.target.value;

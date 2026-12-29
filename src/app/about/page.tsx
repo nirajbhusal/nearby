@@ -40,6 +40,9 @@ export default function AboutPage() {
           Maps are © OpenStreetMap contributors, served by OpenFreeMap. The country outline and province lines follow the Survey Department
           of Nepal map issued on 18 May 2020, including Lipulekh, Kalapani and Limpiyadhura.
         </p>
+        <p>
+          The Chrome extension keeps saved places on your device. Read the <Link href="/privacy">privacy note</Link>.
+        </p>
       </div>
       <p className="lost-links">
         {BUCKETS.map((bucket) => (

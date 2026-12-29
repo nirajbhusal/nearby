@@ -478,10 +478,20 @@ a { color: inherit; }
 }
 
 .foot {
+  display: grid;
+  gap: 6px;
   padding: 8px 12px 12px;
 }
 
-.foot a {
+.foot a.btn-secondary {
   width: 100%;
   min-height: 44px;
+}
+
+.privacy-link {
+  justify-self: center;
+  color: var(--soft);
+  font-size: 12px;
+  font-weight: 700;
+  text-underline-offset: 3px;
 }

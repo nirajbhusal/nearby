@@ -28,6 +28,7 @@ const TITLES: [href: string, title: string][] = [
   ["/join", "Join in"],
   ["/profile", "You"],
   ["/about", "About"],
+  ["/privacy", "Privacy"],
   ["/happening", "Event"],
 ];
 

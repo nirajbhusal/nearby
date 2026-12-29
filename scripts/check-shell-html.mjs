@@ -18,6 +18,7 @@ const cases = [
   ["join/index.html", "Join in", null],
   ["profile/index.html", "You", null],
   ["about/index.html", "About", null],
+  ["privacy/index.html", "Privacy", null],
   ["happening/pokhara-street-festival-2027/index.html", "Event", null],
 ];
 

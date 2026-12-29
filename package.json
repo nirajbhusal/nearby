@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "build:extension": "node extension/build.mjs",
+    "build:store": "python3 extension/store/build_store.py",
     "seed": "tsx prisma/seed.ts",
     "db:migrate": "prisma migrate dev",
     "db:push": "prisma db push",

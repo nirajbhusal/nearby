@@ -20,7 +20,9 @@ The unpacked folder is `extension/`. After a data refresh, run the build so `dat
 5. Choose the `extension` folder in this repo (the folder that contains `manifest.json`).
 6. Pin Nearby from the puzzle-piece menu, then click the marigold icon.
 
-The popup can search, switch buckets and cities, save hearts, pick a random spot, and open Google Maps or the full guide at [https://nirajbhusal.github.io/nearby/](https://nirajbhusal.github.io/nearby/).
+The popup can search, switch buckets and destinations, save hearts, pick a random spot, and open Google Maps or the full guide at [https://nirajbhusal.github.io/nearby/](https://nirajbhusal.github.io/nearby/). Privacy details are at [https://nirajbhusal.github.io/nearby/privacy/](https://nirajbhusal.github.io/nearby/privacy/).
+
+Store listing copy, graphics, and the submission checklist live in [`store/`](store/).
 
 Saved spots and the last city stay in `chrome.storage.local` on this browser.
 
