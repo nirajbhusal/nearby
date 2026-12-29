@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 import { Glyph } from "@/components/spots/Flyer";
-import { countdown, dateTile, happeningDates, happeningsAt, type Happening } from "@/lib/happenings";
+import { toHref } from "@/components/SiteLink";
+import { countdown, dateTile, happeningDates, happeningHref, happeningsAt, type Happening } from "@/lib/happenings";
 import type { ExplorerCity } from "@/lib/spots/types";
 
 /** The time on this phone, once the page runs there. The prebuilt page has no "now". */
@@ -28,7 +28,7 @@ export function HappeningNow() {
   const item = on[0] ?? next[0];
   if (!item) return null;
   return (
-    <a className="ticket" href={item.source} target="_blank" rel="noopener noreferrer">
+    <a className="ticket" href={toHref(happeningHref(item.id))}>
       <span className="ticket-stub">
         <Glyph id="party" />
         <strong>{on[0] ? "On now" : countdown(item, now)}</strong>
@@ -38,7 +38,6 @@ export function HappeningNow() {
         <span>{item.line}</span>
         <small>
           {happeningDates(item)} · {item.where}
-          <ArrowUpRight size={16} strokeWidth={2.4} aria-hidden />
         </small>
       </span>
     </a>
@@ -60,7 +59,7 @@ export function HappeningList({ city, limit = 3, skipFirst = false }: { city?: E
           const tile = dateTile(item.start);
           return (
             <li key={item.id}>
-              <a href={item.source} target="_blank" rel="noopener noreferrer">
+              <a href={toHref(happeningHref(item.id))}>
                 <span className="date-tile">
                   <span>{tile.month}</span>
                   <strong>{tile.date}</strong>

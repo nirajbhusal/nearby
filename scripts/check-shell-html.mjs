@@ -18,6 +18,7 @@ const cases = [
   ["join/index.html", "Join in", null],
   ["profile/index.html", "You", null],
   ["about/index.html", "About", null],
+  ["happening/pokhara-street-festival-2027/index.html", "Event", null],
 ];
 
 const read = (file) => fs.readFileSync(path.join("out", file), "utf8");
@@ -52,6 +53,8 @@ for (const file of ["food/index.html", "nomad/index.html", "nomad/kathmandu/inde
   assert.ok(read(file).includes("The party moved"), `${file} hop`);
 }
 assert.ok(read("404.html").includes("Wrong party"), "friendly 404");
+assert.ok(read("happening/pokhara-street-festival-2027/index.html").includes("Pokhara Street Festival"), "the festival page is built");
+assert.ok(read("happening/pokhara-street-festival-2027/index.html").includes("the original note"), "the festival page credits its source");
 for (const gone of ["charge", "jobs", "learn", "events", "ev"]) {
   assert.equal(fs.existsSync(path.join("out", gone)), false, `/${gone} is still built`);
 }

@@ -10,6 +10,12 @@
   "certain": true,
   "lat": 28.2096,
   "lng": 83.956,
+  "facts": [
+   "The 28th edition, organised by REBAN Pokhara.",
+   "Food, live music, folk performances and cultural displays.",
+   "An opening procession is due to start from Khahare Chowk.",
+   "First held in 1998."
+  ],
   "source": "https://thehimalayantimes.com/nepal/pokhara-street-festival-kicks-off-with-five-days-of-food-music-and-culture"
  },
  {
@@ -32,6 +38,9 @@
   "where": "Boudhanath Stupa",
   "line": "Sherpa and Tibetan New Year. New prayer flags and tsampa flying through the air.",
   "certain": true,
+  "facts": [
+   "Boudhanath fills with families for the day."
+  ],
   "source": "https://theglocalvillage.com/journal/nepal-festivals-2027"
  },
  {
@@ -54,6 +63,10 @@
   "where": "Bhaktapur",
   "line": "Giant chariots, a tug of war and a whole city yelling. Bhaktapur at full volume.",
   "certain": false,
+  "facts": [
+   "A nine-day Newar festival around the new year.",
+   "Related events also run in Madhyapur Thimi and Bode."
+  ],
   "source": "https://kathmanduvalleytours.com/festivals/calendar/"
  },
  {
@@ -76,6 +89,9 @@
   "where": "Kathmandu Durbar Square",
   "line": "Masked dancers, the Kumari's chariot and old Kathmandu packed to the rooftops. This is the main day of about eight.",
   "certain": false,
+  "facts": [
+   "The street festival runs for about eight days, centred on Kathmandu Durbar Square."
+  ],
   "source": "https://kathmanduvalleytours.com/festivals/calendar/"
  }
 ]

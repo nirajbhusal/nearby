@@ -104,6 +104,32 @@ function Plans() {
           </PeekEmpty>
         </div>
       ) : null}
+      {saved.some((item) => item.kind === "event") ? (
+        <div className="plan-group">
+          <h3>
+            Events <span className="chip-count">{saved.filter((item) => item.kind === "event").length}</span>
+          </h3>
+          <div className="settings-list">
+            {saved
+              .filter((item) => item.kind === "event")
+              .map((item) => (
+                <div key={item.id} className="settings-row plan-row">
+                  <Link href={item.href} className="spot-open">
+                    <span className="flyer is-thumb" data-bucket="play" />
+                    <span className="settings-copy">
+                      <strong>{item.title}</strong>
+                      {item.subtitle ? <small>{item.subtitle}</small> : null}
+                    </span>
+                    <ChevronRight size={18} strokeWidth={2.2} aria-hidden />
+                  </Link>
+                  <button type="button" className="plan-out" aria-label={`I'm out of ${item.title}`} onClick={() => toggleSaved(item)}>
+                    I&rsquo;m out
+                  </button>
+                </div>
+              ))}
+          </div>
+        </div>
+      ) : null}
       {BUCKETS.map((bucket) => {
         const rows = saved.filter((item) => item.kind === bucket.id);
         if (rows.length === 0) return null;

@@ -714,6 +714,12 @@ body:has(.spot-stage) { height: 100dvh; overflow: hidden; }
 .swipe-action.is-share { justify-content: flex-end; background: var(--live); }
 .swipe-hint { margin: 0 4px 8px; color: var(--soft); font-size: 13px; font-weight: 600; }
 
+.event-page .spot-detail { padding-top: 4px; }
+.event-kicker { margin: 0 0 6px; color: var(--soft); font-size: 14px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.event-facts { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.event-facts li { padding: 12px 16px; border-radius: 18px; background: var(--card); font-size: 16px; font-weight: 600; line-height: 1.35; }
+.event-nearby { display: grid; gap: 10px; }
+.event-nearby .shout { font-size: 28px; }
 .spot-detail { display: grid; gap: 16px; }
 .spot-detail > * { min-width: 0; }
 .spot-detail-top { display: flex; justify-content: space-between; gap: 8px; }

@@ -13,9 +13,53 @@ export type Happening = {
   /** False while the date comes from a pattern or an unconfirmed calendar. */
   certain: boolean;
   source: string;
+  lat?: number;
+  lng?: number;
+  /** Short facts taken from the cited source, in our own words. */
+  facts?: string[];
 };
 
 export const HAPPENINGS = festivals as Happening[];
+
+export function happeningById(id: string | null | undefined): Happening | null {
+  return id ? (HAPPENINGS.find((item) => item.id === id) ?? null) : null;
+}
+
+export function happeningHref(id: string): string {
+  return `/happening/${id}/`;
+}
+
+function icsDay(day: string): string {
+  return day.replaceAll("-", "");
+}
+
+function nextDay(day: string): string {
+  const date = new Date(`${day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + 1);
+  return date.toISOString().slice(0, 10);
+}
+
+/** An all-day calendar file. No clock times, because the listings do not give any. */
+export function happeningCalendar(item: Happening): string {
+  const stamp = `${icsDay(item.start)}T000000Z`;
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Nearby//Event//EN",
+    "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT",
+    `UID:${item.id}@nearby`,
+    `DTSTAMP:${stamp}`,
+    `DTSTART;VALUE=DATE:${icsDay(item.start)}`,
+    `DTEND;VALUE=DATE:${icsDay(nextDay(item.end))}`,
+    `SUMMARY:${item.name}`,
+    `LOCATION:${item.where}`,
+    `DESCRIPTION:${item.line}`,
+    "END:VEVENT",
+    "END:VCALENDAR",
+    "",
+  ].join("\r\n");
+}
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
