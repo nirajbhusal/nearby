@@ -45,8 +45,8 @@ export default function PrivacyPage() {
         </p>
         <h2 className="shout">Contact</h2>
         <p>
-          No public support email is published in the Nearby repository yet. Use the project page at{" "}
-          <a href="https://github.com/nirajbhusal/nearby">github.com/nirajbhusal/nearby</a> until a contact address is added here.
+          Questions about this policy or the Chrome extension can go to the project issues page:{" "}
+          <a href="https://github.com/nirajbhusal/nearby/issues">github.com/nirajbhusal/nearby/issues</a>.
         </p>
         <p>
           <Link href="/about">About Nearby</Link>

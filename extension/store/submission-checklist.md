@@ -6,7 +6,7 @@ Complete these in the [Developer Dashboard](https://chrome.google.com/webstore/d
 
 - [ ] Pay the one-time developer registration fee if the account is new
 - [ ] Confirm `https://nirajbhusal.github.io/nearby/privacy/` is live
-- [ ] Add a real support email to the privacy page and this checklist if you want one published. The repo currently has no contact email
+- [ ] Internal note: no support email is published yet. The live privacy page points to GitHub issues. Add a real email later if you want one on the listing
 - [ ] Build the package: `npm run build:extension`
 - [ ] Upload `extension/dist/nearby-chrome-extension.zip` or the copy in the store kit
 
