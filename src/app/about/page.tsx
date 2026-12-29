@@ -33,7 +33,7 @@ export default function AboutPage() {
           so check before a big trip. The flyers are drawings, not photos of the venue.
         </p>
         <p>
-          Festival dates come from published calendars, and each one links to its source. Some follow the moon and get confirmed late, so
+          Festival dates come from published calendars. Each event opens inside Nearby, with a small link back to the original note. Some follow the moon and get confirmed late, so
           we say when a date could still move.
         </p>
         <p>

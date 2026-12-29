@@ -3,6 +3,8 @@ import { CITIES, isBucket, isCityId } from "@/lib/spots/buckets";
 import { spotHref } from "@/lib/spots/query";
 import type { Bucket, CityId } from "@/lib/spots/types";
 
+export type SavedKind = Bucket | "event";
+
 export const PROFILE_KEY = "nearby-profile";
 export const SAVED_KEY = "nearby-saved";
 export const UNITS_KEY = "nearby-units";
@@ -34,7 +36,7 @@ export type Profile = {
 
 export type SavedRecord = {
   id: string;
-  kind: Bucket;
+  kind: SavedKind;
   title: string;
   subtitle: string;
   href: string;
@@ -92,7 +94,7 @@ export function parseSaved(raw: string | null): SavedRecord[] {
       const { id, title, href } = row;
       const old = typeof row.kind === "string" ? OLD_KINDS[row.kind] : undefined;
       const kind = old ?? row.kind;
-      if (typeof id !== "string" || typeof title !== "string" || typeof href !== "string" || !isBucket(kind)) return [];
+      if (typeof id !== "string" || typeof title !== "string" || typeof href !== "string" || !(isBucket(kind) || kind === "event")) return [];
       const cityMatch = href.match(/[?&]city=([^&]+)/);
       const city = cityMatch && isCityId(cityMatch[1]) ? cityMatch[1] : href.includes("pokhara") ? "pokhara" : "kathmandu";
       return [
@@ -101,7 +103,7 @@ export function parseSaved(raw: string | null): SavedRecord[] {
           kind,
           title,
           subtitle: typeof row.subtitle === "string" ? row.subtitle : "",
-          href: old ? spotHref({ id, bucket: kind, city }) : href,
+          href: old ? spotHref({ id, bucket: old, city }) : href,
         },
       ];
     });

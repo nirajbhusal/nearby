@@ -1,7 +1,7 @@
 /** The four buckets: place data, search, links, dealt plans, festivals and older saved places. */
 import assert from "node:assert/strict";
 import { GLYPHS, glyphFor } from "../src/components/spots/glyphs";
-import { countdown, HAPPENINGS, happeningsAt } from "../src/lib/happenings";
+import { countdown, happeningById, happeningCalendar, happeningHref, HAPPENINGS, happeningsAt } from "../src/lib/happenings";
 import { parseProfile, parseSaved } from "../src/lib/local-profile";
 import { readableHours } from "../src/lib/nepal/format";
 import { BUCKETS, CITIES } from "../src/lib/spots/buckets";
@@ -98,7 +98,12 @@ assert.equal(countdown(streetFestival, new Date("2026-12-28T11:00:00Z")), "On no
 assert.equal(countdown(streetFestival, new Date("2026-12-27T06:00:00Z")), "Tomorrow");
 for (const item of HAPPENINGS) {
   assert.ok(item.start <= item.end && item.source.startsWith("https://"), `${item.id} has dates and a source`);
+  assert.equal(happeningHref(item.id), `/happening/${item.id}/`);
+  assert.equal(happeningById(item.id)?.name, item.name);
+  assert.match(happeningCalendar(item), /DTSTART;VALUE=DATE:/);
+  assert.equal(/\bNepal\b/.test((item.facts ?? []).join(" ")), false, `${item.id} facts stay free of the country name`);
 }
+assert.equal(happeningById("missing"), null);
 
 // Places saved before the redesign
 const old = parseSaved(
