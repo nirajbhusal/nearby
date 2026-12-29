@@ -43,63 +43,85 @@ def store_icon() -> None:
 def promo(size: tuple[int, int], path: Path, mark: int) -> None:
     image = Image.new("RGB", size, PINK)
     draw = ImageDraw.Draw(image)
+    # Soft paper plate so the lockup sits as a finished badge, not floating type.
+    plate_w = int(size[0] * 0.78)
+    plate_h = int(size[1] * 0.62)
+    plate = (
+        (size[0] - plate_w) // 2,
+        (size[1] - plate_h) // 2 - 8,
+        (size[0] + plate_w) // 2,
+        (size[1] + plate_h) // 2 - 8,
+    )
+    draw.rounded_rectangle(plate, radius=36 if size[0] < 800 else 48, fill=PAPER)
     flower = Image.open(ICON_SRC).convert("RGBA").resize((mark, mark), Image.Resampling.LANCZOS)
-    title_size = 52 if size[0] < 800 else 96
-    title = font(FONT_DISPLAY, title_size)
+    title = font(FONT_DISPLAY, 52 if size[0] < 800 else 96)
     title_w = draw.textlength("nearby", font=title)
-    gap = 22 if size[0] < 800 else 36
+    gap = 20 if size[0] < 800 else 34
     block_w = mark + gap + title_w
     x = (size[0] - block_w) / 2
-    y = (size[1] - mark) / 2 - (18 if size[0] > 800 else 10)
+    y = (size[1] - mark) / 2 - (28 if size[0] > 800 else 18)
     image.paste(flower, (round(x), round(y)), flower)
     text_x = x + mark + gap
     draw.text((text_x, y + mark * 0.16), "nearby", font=title, fill=INK)
     if size[0] > 800:
-        sub = font(FONT_BODY, 32)
-        draw.text((text_x + 4, y + mark * 0.62), "Go where it's happening", font=sub, fill=INK)
-    chips = [EAT, HANGOUT, LIVE, PLAY]
-    chip_w, chip_h, chip_gap = (36, 14, 10) if size[0] < 800 else (52, 18, 14)
+        sub = font(FONT_BODY, 30)
+        draw.text((text_x + 4, y + mark * 0.62), "Go where it's happening", font=sub, fill=SOFT)
+    # Hang-out pink matches the tile, so that dash uses marigold instead.
+    chips = [EAT, MARIGOLD, LIVE, PLAY]
+    chip_w, chip_h, chip_gap = (34, 12, 10) if size[0] < 800 else (56, 16, 14)
     chips_w = len(chips) * chip_w + (len(chips) - 1) * chip_gap
     chip_x = (size[0] - chips_w) / 2
-    chip_y = size[1] - (36 if size[0] < 800 else 56)
+    chip_y = plate[3] + (14 if size[0] < 800 else 22)
     for color in chips:
         draw.rounded_rectangle((chip_x, chip_y, chip_x + chip_w, chip_y + chip_h), radius=chip_h / 2, fill=color)
         chip_x += chip_w + chip_gap
     image.save(path, "PNG")
 
 
-def compose_screenshot(capture: Path, caption: str, dest: Path) -> None:
-    canvas = Image.new("RGB", (1280, 800), PAPER)
-    draw = ImageDraw.Draw(canvas)
-    popup = Image.open(capture).convert("RGB")
-    scale = 680 / popup.height
-    popup = popup.resize((round(popup.width * scale), 680), Image.Resampling.LANCZOS)
-    px = 1280 - popup.width - 72
-    py = (800 - popup.height) // 2
-    shadow = Image.new("RGB", (popup.width + 16, popup.height + 16), (232, 220, 206))
-    canvas.paste(shadow, (px - 4, py + 8))
-    canvas.paste(popup, (px, py))
-    mark = Image.open(ICON_SRC).convert("RGBA").resize((88, 88), Image.Resampling.LANCZOS)
-    canvas.paste(mark, (72, 88), mark)
-    draw.text((72, 196), "nearby", font=font(FONT_DISPLAY, 64), fill=INK)
-    # Wrap caption
-    words = caption.split()
+def wrap_text(draw: ImageDraw.ImageDraw, text: str, face: ImageFont.FreeTypeFont, width: int) -> list[str]:
+    words = text.split()
     lines: list[str] = []
     current = ""
-    body = font(FONT_BODY, 32)
     for word in words:
         trial = f"{current} {word}".strip()
-        if draw.textlength(trial, font=body) < 520:
+        if draw.textlength(trial, font=face) <= width:
             current = trial
         else:
-            lines.append(current)
+            if current:
+                lines.append(current)
             current = word
     if current:
         lines.append(current)
-    y = 290
-    for line in lines:
-        draw.text((72, y), line, font=body, fill=SOFT)
-        y += 44
+    return lines
+
+
+def compose_screenshot(capture: Path, headline: str, dest: Path, accent: tuple[int, int, int]) -> None:
+    canvas = Image.new("RGB", (1280, 800), PAPER)
+    draw = ImageDraw.Draw(canvas)
+    draw.rounded_rectangle((36, 36, 1244, 764), radius=42, fill=accent)
+    draw.rounded_rectangle((52, 52, 1228, 748), radius=34, fill=PAPER)
+
+    popup = Image.open(capture).convert("RGBA")
+    target_h = 640
+    scale = target_h / popup.height
+    popup = popup.resize((round(popup.width * scale), target_h), Image.Resampling.LANCZOS)
+    px = 1280 - popup.width - 88
+    py = (800 - popup.height) // 2
+
+    shadow = Image.new("RGBA", (popup.width + 48, popup.height + 48), (0, 0, 0, 0))
+    shade = ImageDraw.Draw(shadow)
+    shade.rounded_rectangle((16, 20, popup.width + 28, popup.height + 36), radius=28, fill=(23, 18, 15, 38))
+    canvas.paste(shadow, (px - 16, py - 12), shadow)
+    canvas.paste(popup, (px, py))
+
+    mark = Image.open(ICON_SRC).convert("RGBA").resize((78, 78), Image.Resampling.LANCZOS)
+    canvas.paste(mark, (92, 168), mark)
+    draw.text((92, 266), "nearby", font=font(FONT_DISPLAY, 42), fill=INK)
+    headline_font = font(FONT_DISPLAY, 58)
+    y = 340
+    for line in wrap_text(draw, headline, headline_font, 520):
+        draw.text((92, y), line, font=headline_font, fill=INK)
+        y += 68
     canvas.save(dest, "PNG")
 
 
@@ -135,16 +157,16 @@ def main() -> None:
     promo((440, 280), GRAPHICS / "promo-small-440x280.png", 132)
     promo((1400, 560), GRAPHICS / "promo-marquee-1400x560.png", 280)
     captions = {
-        "eat.png": ("screenshot-1-eat.png", "Find somewhere to eat, then open it on Nearby."),
-        "destinations.png": ("screenshot-2-destinations.png", "Scroll destinations and keep the list in that place."),
-        "hangout.png": ("screenshot-3-hangout.png", "Hangouts, filtered by the kind of evening you want."),
-        "saved.png": ("screenshot-4-saved.png", "Save a place on this browser and find it in Saved."),
-        "pick.png": ("screenshot-5-pick.png", "Can't decide? Nearby picks one place from the list."),
+        "eat.png": ("screenshot-1-eat.png", "Let's eat", EAT),
+        "destinations.png": ("screenshot-2-destinations.png", "Pick a destination", MARIGOLD),
+        "hangout.png": ("screenshot-3-hangout.png", "Who's around?", HANGOUT),
+        "saved.png": ("screenshot-4-saved.png", "Your plans", MARIGOLD),
+        "pick.png": ("screenshot-5-pick.png", "Can't decide?", PLAY),
     }
-    for source, (dest, caption) in captions.items():
+    for source, (dest, headline, accent) in captions.items():
         capture = SHOTS / source
         if capture.exists():
-            compose_screenshot(capture, caption, GRAPHICS / dest)
+            compose_screenshot(capture, headline, GRAPHICS / dest, accent)
     kit_zip()
     print("wrote store graphics and kit")
 

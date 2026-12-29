@@ -49,4 +49,4 @@ Certify all three:
 
 ## Contact
 
-No support email is published in this repository. Dashboard contact email: `[ADD PUBLISHED SUPPORT EMAIL]`. Do not invent an address.
+Internal note: no support email is published yet. Public contact is `https://github.com/nirajbhusal/nearby/issues`. Dashboard contact email: `[ADD PUBLISHED SUPPORT EMAIL]`. Do not invent an address.
