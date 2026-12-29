@@ -18,8 +18,8 @@ export function ensureMapWorker(): void {
  * Tiles, sprites, and glyphs stay on OpenFreeMap. No API key.
  */
 export function readMapTheme(): MapTheme {
-  if (typeof document === "undefined") return "dark";
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  if (typeof document === "undefined") return "light";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 export function mapStyleUrl(theme: MapTheme): string {

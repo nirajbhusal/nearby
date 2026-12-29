@@ -31,22 +31,22 @@
       if (audio.state === "suspended") void audio.resume();
       const now = audio.currentTime + 0.01;
       if (name === "save" || name === "on") {
-        tone(audio, 523.25, now, 0.09, 0.045);
-        tone(audio, 659.25, now + 0.07, 0.12, 0.04);
+        tone(audio, 523.25, now, 0.1, 0.16);
+        tone(audio, 659.25, now + 0.07, 0.14, 0.14);
         return;
       }
       if (name === "unsave") {
-        tone(audio, 392.0, now, 0.1, 0.035);
-        tone(audio, 329.63, now + 0.06, 0.11, 0.03);
+        tone(audio, 392.0, now, 0.11, 0.13);
+        tone(audio, 329.63, now + 0.07, 0.12, 0.11);
         return;
       }
       if (name === "deal") {
-        tone(audio, 587.33, now, 0.07, 0.035, "triangle");
-        tone(audio, 739.99, now + 0.06, 0.07, 0.032, "triangle");
-        tone(audio, 880.0, now + 0.12, 0.1, 0.03, "triangle");
+        tone(audio, 587.33, now, 0.08, 0.13, "triangle");
+        tone(audio, 739.99, now + 0.06, 0.08, 0.12, "triangle");
+        tone(audio, 880.0, now + 0.12, 0.12, 0.11, "triangle");
         return;
       }
-      tone(audio, 740.0, now, 0.045, 0.022, "triangle");
+      tone(audio, 880.0, now, 0.038, 0.12, "triangle");
     } catch {
       /* audio unavailable */
     }

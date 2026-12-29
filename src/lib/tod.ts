@@ -74,38 +74,51 @@ function computePaint(choice: ThemeChoice, _ignoreQuery: boolean): Paint {
   const theme =
     choice === "light" || choice === "dark"
       ? choice
-      : typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: light)").matches
-        ? "light"
-        : "dark";
+      : choice === "system" || choice === "auto"
+        ? typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark"
+        : "light";
   return { period, theme, atmosphere: "plain", greeting };
 }
 
 const THEME_COLOR = { light: "#f5efe6", dark: "#15110f" } as const;
 
-/** Browser chrome follows an explicit choice, and the system when that choice is cleared. */
+/** Browser chrome follows the painted theme. System is the only choice that tracks the device. */
 export function syncBrowserChrome(theme: "light" | "dark", choice: ThemeChoice) {
   if (typeof document === "undefined") return;
-  const explicit = choice === "light" || choice === "dark";
+  const followSystem = choice === "system" || choice === "auto";
   const root = document.documentElement;
-  root.style.colorScheme = theme;
+  root.style.colorScheme = followSystem ? "light dark" : theme;
   let scheme = document.querySelector('meta[name="color-scheme"]');
   if (!scheme) {
     scheme = document.createElement("meta");
     scheme.setAttribute("name", "color-scheme");
     document.head.appendChild(scheme);
   }
-  scheme.setAttribute("content", explicit ? theme : "light dark");
-  const override = document.querySelector('meta[name="theme-color"][data-theme-override]');
-  if (explicit) {
-    const meta = override ?? document.createElement("meta");
+  scheme.setAttribute("content", followSystem ? "light dark" : theme);
+  const metas = document.querySelectorAll('meta[name="theme-color"]');
+  metas.forEach((meta) => {
+    meta.setAttribute("content", THEME_COLOR[theme]);
+    meta.removeAttribute("media");
+    meta.setAttribute("data-theme-override", "1");
+  });
+  if (metas.length === 0) {
+    const meta = document.createElement("meta");
     meta.setAttribute("name", "theme-color");
     meta.setAttribute("data-theme-override", "1");
     meta.setAttribute("content", THEME_COLOR[theme]);
-    meta.removeAttribute("media");
-    if (!meta.parentNode) document.head.appendChild(meta);
-  } else if (override) {
-    override.remove();
+    document.head.appendChild(meta);
   }
+  const manifest = document.querySelector('link[rel="manifest"]');
+  if (manifest) {
+    manifest.setAttribute("href", theme === "light" ? "/nearby/manifest-light.webmanifest" : "/nearby/manifest.webmanifest");
+    manifest.removeAttribute("media");
+  }
+  document.querySelectorAll('link[rel="apple-touch-startup-image"]').forEach((link) => {
+    const href = link.getAttribute("href") || "";
+    link.setAttribute("href", href.replace(/\/splash\/(?:light|dark)-/, `/splash/${theme}-`));
+  });
 }
 
 /** Apply the theme and time-of-day atmosphere. Returns true when the look changed. */
@@ -168,9 +181,10 @@ export const themeBoot = `(function(){
 function hour(){try{var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kathmandu",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date());for(var i=0;i<parts.length;i++){if(parts[i].type==="hour")return parseInt(parts[i].value,10)}}catch(e){}return new Date().getHours()}
 function period(h){if(h>=5&&h<11)return"morning";if(h>=11&&h<16)return"afternoon";if(h>=16&&h<19)return"evening";return"night"}
 function greet(p){return p==="morning"?"Rise and brunch":p==="afternoon"?"Momo o'clock":p==="evening"?"Golden hour":"The night is young"}
-function choice(){try{var stored=localStorage.getItem("nearby-theme-choice");if(stored==="light"||stored==="dark")return stored;if(stored==="auto"||stored==="system")return"system"}catch(e){}return"system"}
+function choice(){try{var stored=localStorage.getItem("nearby-theme-choice");if(stored==="light"||stored==="dark")return stored;if(stored==="auto"||stored==="system")return"system"}catch(e){}return"light"}
 function apply(nextChoice){
-  var theme=nextChoice==="light"||nextChoice==="dark"?nextChoice:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+  var follow=nextChoice==="system"||nextChoice==="auto";
+  var theme=nextChoice==="light"||nextChoice==="dark"?nextChoice:(follow?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):"light");
   var root=document.documentElement;
   var p=period(hour());
   root.dataset.theme=theme;
@@ -179,21 +193,24 @@ function apply(nextChoice){
   root.dataset.atmosphere="plain";
   root.dataset.greeting=greet(p);
   root.dataset.todLock="";
-  root.style.colorScheme=theme;
-  var explicit=nextChoice==="light"||nextChoice==="dark";
+  root.style.colorScheme=follow?"light dark":theme;
   var scheme=document.querySelector('meta[name="color-scheme"]');
   if(!scheme){scheme=document.createElement("meta");scheme.setAttribute("name","color-scheme");document.head.appendChild(scheme)}
-  scheme.setAttribute("content",explicit?theme:"light dark");
-  var override=document.querySelector('meta[name="theme-color"][data-theme-override]');
-  if(explicit){
-    if(!override){override=document.createElement("meta");override.setAttribute("name","theme-color");override.setAttribute("data-theme-override","1");document.head.appendChild(override)}
-    override.setAttribute("content",theme==="light"?"#f5efe6":"#15110f");
-    override.removeAttribute("media");
-  }else if(override){override.remove()}
+  scheme.setAttribute("content",follow?"light dark":theme);
+  var metas=document.querySelectorAll('meta[name="theme-color"]');
+  for(var i=0;i<metas.length;i++){
+    metas[i].setAttribute("content",theme==="light"?"#f5efe6":"#15110f");
+    metas[i].removeAttribute("media");
+    metas[i].setAttribute("data-theme-override","1");
+  }
+  var manifest=document.querySelector('link[rel="manifest"]');
+  if(manifest){manifest.setAttribute("href",theme==="light"?"/nearby/manifest-light.webmanifest":"/nearby/manifest.webmanifest");manifest.removeAttribute("media")}
+  var splash=document.querySelectorAll('link[rel="apple-touch-startup-image"]');
+  for(var s=0;s<splash.length;s++){var href=splash[s].getAttribute("href")||"";splash[s].setAttribute("href",href.replace(/\\/splash\\/(?:light|dark)-/,"/splash/"+theme+"-"))}
 }
 try{
   apply(choice());
   var media=matchMedia("(prefers-color-scheme: light)");
-  if(media.addEventListener)media.addEventListener("change",function(){var current=document.documentElement.dataset.themeChoice||"system";if(current==="system"||current==="auto")apply("system")});
-}catch(e){document.documentElement.dataset.theme="dark";document.documentElement.dataset.atmosphere="plain"}
+  if(media.addEventListener)media.addEventListener("change",function(){var current=document.documentElement.dataset.themeChoice||"light";if(current==="system"||current==="auto")apply("system")});
+}catch(e){document.documentElement.dataset.theme="light";document.documentElement.dataset.atmosphere="plain"}
 })();`;

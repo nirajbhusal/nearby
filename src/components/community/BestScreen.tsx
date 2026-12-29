@@ -45,7 +45,7 @@ export function BestScreen() {
         </div>
       </header>
 
-      <DestinationPicker value={city} onChange={(next) => next !== "all" && go({ list: list.id, city: next })} />
+      <DestinationPicker layout="wrap" value={city} onChange={(next) => next !== "all" && go({ list: list.id, city: next })} />
 
       <div className="chip-row cm-groups" role="group" aria-label="Lists">
         {BEST_LISTS.map((item) => (

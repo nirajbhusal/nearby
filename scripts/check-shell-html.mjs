@@ -29,7 +29,10 @@ for (const [file, title, tab] of cases) {
   const html = read(file);
   const head = html.slice(0, html.indexOf("</head>"));
   assert.ok(head.includes("nearby-theme-choice"), `${file} theme boot is not in head`);
+  assert.ok(head.includes('return"light"'), `${file} theme boot does not default to light`);
+  assert.ok(html.includes('data-theme="light"'), `${file} does not start in light mode`);
   assert.ok(head.includes('name="theme-color"'), `${file} missing theme-color`);
+  assert.ok(head.includes('content="#f5efe6"'), `${file} theme colour is not the light chrome`);
   assert.ok(head.includes('name="twitter:card" content="summary_large_image"'), `${file} missing twitter card`);
   assert.ok(head.includes("/nearby/favicon.svg"), `${file} missing favicon.svg`);
   assert.equal(head.includes("icons/icon-192.png"), false, `${file} still declares the app icon as a favicon`);

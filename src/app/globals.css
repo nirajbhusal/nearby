@@ -19,18 +19,6 @@
 }
 
 :root,
-[data-theme="dark"] {
-  --bg: #15110f;
-  --card: #231d1a;
-  --card-2: #332a25;
-  --text: #fbf4ea;
-  --soft: #c9bcae;
-  --line: rgba(251, 244, 234, 0.14);
-  --shade: 0 14px 40px rgba(0, 0, 0, 0.5);
-  --danger: #ff9b85;
-  color-scheme: dark;
-}
-
 [data-theme="light"] {
   --bg: #f5efe6;
   --card: #ffffff;
@@ -41,6 +29,18 @@
   --shade: 0 14px 40px rgba(60, 40, 20, 0.16);
   --danger: #b3261e;
   color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #15110f;
+  --card: #231d1a;
+  --card-2: #332a25;
+  --text: #fbf4ea;
+  --soft: #c9bcae;
+  --line: rgba(251, 244, 234, 0.14);
+  --shade: 0 14px 40px rgba(0, 0, 0, 0.5);
+  --danger: #ff9b85;
+  color-scheme: dark;
 }
 
 [data-bucket="eat"] { --pop: var(--eat); }
@@ -208,10 +208,18 @@ html[data-intro="play"] .intro-splash {
   flex: none;
   gap: 8px;
   overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
 }
 .chip-row::-webkit-scrollbar { display: none; }
 .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.dest-wrap { width: 100%; }
+.dest-row { cursor: grab; }
+.dest-row.is-dragging { cursor: grabbing; user-select: none; }
+.dest-row.is-dragging .chip { pointer-events: none; }
 .chip {
   display: inline-flex;
   align-items: center;

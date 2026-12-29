@@ -24,6 +24,7 @@ import { bucketInfo, cityInfo, countNoun } from "@/lib/spots/buckets";
 import { kindLabels, kmToNearestCity, nearestCity, spotById, spotsNear } from "@/lib/spots/data";
 import { readExplorerState, spotHref, writeExplorerSearch, type ExplorerState, type SheetSnap } from "@/lib/spots/query";
 import type { Bucket, ExplorerCity, NearSpot } from "@/lib/spots/types";
+import { playSound } from "@/lib/sound";
 import { showToast } from "@/lib/toast";
 
 const SpotMap = dynamic(() => import("@/components/spots/SpotMap"), {
@@ -299,6 +300,7 @@ export function SpotExplorer({ bucket }: { bucket: Bucket }) {
                 movedRef.current = false;
                 return;
               }
+              playSound("sheet");
               settle(SNAPS[(SNAPS.indexOf(snap) + 1) % SNAPS.length]);
             }}
           >

@@ -8,6 +8,7 @@ import { SpotFlyer } from "@/components/spots/Flyer";
 import { BUCKETS, cityInfo } from "@/lib/spots/buckets";
 import { kindLabels, searchSpots } from "@/lib/spots/data";
 import { spotHref } from "@/lib/spots/query";
+import { playSound } from "@/lib/sound";
 
 const OPEN_EVENT = "nearby-search";
 
@@ -33,13 +34,19 @@ export function SearchDialog() {
     const show = () => {
       back.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setOpen(true);
+      playSound("sheet");
     };
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         show();
       }
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen((was) => {
+          if (was) playSound("sheet");
+          return false;
+        });
+      }
     };
     window.addEventListener(OPEN_EVENT, show);
     window.addEventListener("keydown", onKey);
@@ -56,7 +63,7 @@ export function SearchDialog() {
   if (!open) return null;
   return (
     <div className="search-layer">
-      <button type="button" className="scrim" aria-label="Close search" tabIndex={-1} onClick={() => setOpen(false)} />
+      <button type="button" className="scrim" aria-label="Close search" tabIndex={-1} data-sound="own" onClick={() => { playSound("sheet"); setOpen(false); }} />
       <div className="search-sheet" role="dialog" aria-modal="true" aria-label="Search">
         <SearchBox onClose={() => setOpen(false)} />
       </div>
@@ -94,7 +101,7 @@ function SearchBox({ onClose }: { onClose: () => void }) {
           enterKeyHint="search"
           onChange={(event) => setDraft(event.target.value)}
         />
-        <button type="button" className="icon-btn" aria-label="Close search" onClick={onClose}>
+        <button type="button" className="icon-btn" aria-label="Close search" data-sound="own" onClick={() => { playSound("sheet"); onClose(); }}>
           <X size={20} strokeWidth={2.4} aria-hidden />
         </button>
       </div>
