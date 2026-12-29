@@ -1,0 +1,27 @@
+Nearby is a going-out guide in your Chrome toolbar. Open the popup, pick a destination, and see places to eat, hang out, live, or play.
+
+The list uses the same guide as the Nearby website: Kathmandu, Pokhara, and other destinations in the catalog. Search by name or craving, tap a category, or use Can't decide? when the group chat stalls.
+
+FEATURES
+- Four buckets: Eat, Hang out, Live, and Play
+- Destination chips for every place in the current guide
+- Instant search and category filters
+- Save places on this browser and find them again in Saved
+- Can't decide? picks one place from the current list
+- Open a place on the Nearby website or in Google Maps
+- Light and dark appearance, plus optional interface sounds
+
+HOW TO USE
+1. Click the Nearby icon in the Chrome toolbar
+2. Choose Eat, Hang out, Live, or Play
+3. Pick a destination, search, or tap a category
+4. Save a place, or open it on Nearby or Google Maps
+
+PRIVACY
+Nearby does not ask for an account, location, or browsing history. Saved places and preferences stay on this browser. Read the privacy note: https://nirajbhusal.github.io/nearby/privacy/
+
+SUPPORT
+Project page: https://github.com/nirajbhusal/nearby
+Website: https://nirajbhusal.github.io/nearby/
+
+Places come from the Nearby guide and OpenStreetMap. Hours and details can change, so check before a big night out.

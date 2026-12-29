@@ -190,6 +190,7 @@ function zipUnpacked() {
     "popup.js",
     "theme.js",
     "flyers.js",
+    "sound.js",
     "icon.svg",
     "icons/icon-16.png",
     "icons/icon-32.png",

@@ -14,6 +14,7 @@ for (const [path, title, bucket] of [
   ["/join", "Join in", null],
   ["/profile", "You", null],
   ["/about", "About", null],
+  ["/privacy", "Privacy", null],
 ] as const) {
   assert.equal(pageTitle(path), title, `${path} title`);
   assert.equal(routeBucket(path), bucket, `${path} bucket`);

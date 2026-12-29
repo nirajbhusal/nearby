@@ -249,6 +249,16 @@ function SettingsGroup() {
           </span>
           <ChevronRight size={18} strokeWidth={2.2} aria-hidden />
         </Link>
+        <Link className="settings-row" href="/privacy">
+          <span className="settings-icon" aria-hidden>
+            <Info size={18} strokeWidth={2.2} />
+          </span>
+          <span className="settings-copy">
+            <strong>Privacy</strong>
+            <small>What stays on this device</small>
+          </span>
+          <ChevronRight size={18} strokeWidth={2.2} aria-hidden />
+        </Link>
         <button type="button" className="settings-row settings-danger" onClick={() => (clearArmed ? clearLocalData() : setClearArmed(true))}>
           <span className="settings-icon is-danger" aria-hidden>
             <Trash2 size={18} strokeWidth={2.2} />

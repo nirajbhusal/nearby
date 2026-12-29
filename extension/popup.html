@@ -28,6 +28,7 @@
           <span class="brand-word">nearby</span>
         </div>
         <div class="top-actions">
+          <button type="button" class="theme-toggle" id="sound-btn" aria-pressed="true" aria-label="Turn sounds off"></button>
           <button type="button" class="theme-toggle" id="theme-btn" aria-label="Switch to dark"></button>
           <button type="button" class="btn-primary dice" id="random-btn">Can't decide?</button>
         </div>
@@ -35,10 +36,10 @@
 
       <div class="spot-head">
         <h1 class="shout" id="shout">Let's eat</h1>
-        <p id="count"></p>
+        <p id="count" aria-live="polite"></p>
       </div>
 
-      <nav class="tabs" id="tabs" aria-label="What are you up for?"></nav>
+      <nav class="tabs" id="tabs" role="tablist" aria-label="What are you up for?"></nav>
 
       <div class="tools">
         <label class="search">
@@ -62,9 +63,13 @@
         <a id="open-app" class="btn-secondary" href="https://nirajbhusal.github.io/nearby/" target="_blank" rel="noopener noreferrer">
           Open the full Nearby guide
         </a>
+        <a id="privacy-link" class="privacy-link" href="https://nirajbhusal.github.io/nearby/privacy/" target="_blank" rel="noopener noreferrer">
+          Privacy
+        </a>
       </footer>
     </div>
     <script src="flyers.js"></script>
+    <script src="sound.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>
