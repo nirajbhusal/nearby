@@ -178,11 +178,13 @@ def favicon_tile(size):
 def main():
     (PUBLIC / "icons").mkdir(exist_ok=True)
     for size in (192, 512):
-        tile(size, 0.9, rounded=True).save(PUBLIC / "icons" / f"icon-{size}.png", optimize=True)
+        # Full-bleed squares: launchers apply their own mask. Keep the flower
+        # inside a circular crop so the large install/home-screen view is not clipped.
+        tile(size, 0.72).save(PUBLIC / "icons" / f"icon-{size}.png", optimize=True)
         # Launchers may crop to a circle, so the flower stays inside the safe zone.
-        tile(size, 0.68).save(PUBLIC / "icons" / f"icon-maskable-{size}.png", optimize=True)
-    tile(512, 0.68).save(PUBLIC / "icons" / "icon-512-maskable.png", optimize=True)
-    tile(180, 0.84).convert("RGB").save(PUBLIC / "apple-touch-icon.png", optimize=True)
+        tile(size, 0.62).save(PUBLIC / "icons" / f"icon-maskable-{size}.png", optimize=True)
+    tile(512, 0.62).save(PUBLIC / "icons" / "icon-512-maskable.png", optimize=True)
+    tile(180, 0.76).convert("RGB").save(PUBLIC / "apple-touch-icon.png", optimize=True)
     for size in (16, 32, 48):
         favicon_tile(size).save(PUBLIC / f"favicon-{size}.png", optimize=True)
     ico_images = [favicon_tile(16), favicon_tile(32)]

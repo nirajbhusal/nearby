@@ -17,6 +17,7 @@ import { community } from "@/lib/community/backend";
 import { profileInitial } from "@/lib/local-profile";
 import { useProfile } from "@/lib/profile-store";
 import { normalizeRoute, pageTitle, routeBucket, tabActive } from "@/lib/route-chrome";
+import { playSound, unlockSounds } from "@/lib/sound";
 import { sidebarRailNow, subscribeSidebar, writeSidebarRail } from "@/lib/sidebar";
 import { BUCKETS } from "@/lib/spots/buckets";
 import type { Bucket } from "@/lib/spots/types";
@@ -59,6 +60,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const initial = profileInitial(useProfile().name);
   const rail = useSyncExternalStore(subscribeSidebar, sidebarRailNow, () => false);
   const [offline, setOffline] = useState(false);
+
+  useEffect(() => {
+    const unlock = () => unlockSounds();
+    window.addEventListener("pointerdown", unlock, { once: true });
+    window.addEventListener("keydown", unlock, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, []);
 
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -131,7 +142,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 data-label={item.label}
                 data-bucket={item.bucket}
                 aria-current={tabActive(path, item.href) ? "page" : undefined}
-                onClick={item.href === "/" ? scrollHomeIfHere : undefined}
+                onClick={(event) => {
+                  playSound("tab");
+                  if (item.href === "/") scrollHomeIfHere(event);
+                }}
               >
                 <item.icon size={20} strokeWidth={2.2} aria-hidden />
                 <span>{item.label}</span>
@@ -139,7 +153,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ))}
             <hr />
             {SOCIAL.map((item) => (
-              <a key={item.href} href={toHref(item.href)} data-label={item.label} aria-current={tabActive(path, item.href) ? "page" : undefined}>
+              <a
+                key={item.href}
+                href={toHref(item.href)}
+                data-label={item.label}
+                aria-current={tabActive(path, item.href) ? "page" : undefined}
+                onClick={() => playSound("tab")}
+              >
                 <item.icon size={20} strokeWidth={2.2} aria-hidden />
                 <span>{item.label}</span>
               </a>
@@ -195,7 +215,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             href={toHref(item.href)}
             data-bucket={item.bucket}
             aria-current={tabActive(path, item.href) ? "page" : undefined}
-            onClick={item.href === "/" ? scrollHomeIfHere : undefined}
+            onClick={(event) => {
+              playSound("tab");
+              if (item.href === "/") scrollHomeIfHere(event);
+            }}
           >
             <span className="tab-icon">
               <item.icon size={22} strokeWidth={2.2} aria-hidden />

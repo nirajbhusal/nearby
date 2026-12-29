@@ -29,7 +29,7 @@ for (const [file, title, tab] of cases) {
   const head = html.slice(0, html.indexOf("</head>"));
   assert.ok(head.includes("nearby-theme-choice"), `${file} theme boot is not in head`);
   assert.ok(head.includes('name="theme-color"'), `${file} missing theme-color`);
-  assert.ok(head.includes("og.png?v=marigold-3"), `${file} missing the share image`);
+  assert.ok(head.includes("og.png?v=marigold-4"), `${file} missing the share image`);
   assert.ok(head.includes('name="twitter:card" content="summary_large_image"'), `${file} missing twitter card`);
   assert.ok(head.includes("/nearby/favicon.svg"), `${file} missing favicon.svg`);
   assert.ok(head.includes("apple-mobile-web-app-capable"), `${file} missing iOS PWA capable tag`);
