@@ -5,6 +5,7 @@ import { Dices, Share } from "lucide-react";
 import { toHref } from "@/components/SiteLink";
 import { SpotFlyer } from "@/components/spots/Flyer";
 import { shareOrCopy } from "@/lib/item-link";
+import { playSound } from "@/lib/sound";
 import { homeCityId } from "@/lib/local-profile";
 import { useProfile } from "@/lib/profile-store";
 import { DestinationPicker } from "@/components/spots/DestinationPicker";
@@ -55,7 +56,14 @@ export function PlanDealer() {
         ))}
       </ol>
       <div className="dealer-actions">
-        <button type="button" className="btn-primary" onClick={() => setDealt({ round: round + 1, plan: dealPlan(city, Math.random) })}>
+        <button
+          type="button"
+          className="btn-primary"
+          onClick={() => {
+            playSound("deal");
+            setDealt({ round: round + 1, plan: dealPlan(city, Math.random) });
+          }}
+        >
           <Dices size={20} strokeWidth={2.2} aria-hidden />
           Deal again
         </button>

@@ -23,6 +23,7 @@ export const LOCAL_DATA_KEYS = [
   "nearby-auth",
   "nearby-map-scope",
   "nearby-install-dismissed",
+  "nearby-sound",
 ] as const;
 
 export type ThemeChoice = "auto" | "system" | "light" | "dark";

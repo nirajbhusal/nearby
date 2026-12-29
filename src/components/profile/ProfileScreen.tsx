@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronRight, Download, Info, Moon, Ruler, Share, Trash2, User } from "lucide-react";
+import { useState, useSyncExternalStore } from "react";
+import { ChevronRight, Download, Info, Moon, Ruler, Share, Trash2, User, Volume2 } from "lucide-react";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { CommunityCard } from "@/components/community/CommunityCard";
 import { useInstallOffer } from "@/components/InstallPrompt";
@@ -12,6 +12,7 @@ import { community } from "@/lib/community/backend";
 import { AVATAR_COLORS, homeCityId, profileInitial } from "@/lib/local-profile";
 import { clearLocalData, toggleSaved, useProfile, useSaved, useUnits, writeProfile, writeUnits } from "@/lib/profile-store";
 import { DestinationPicker } from "@/components/spots/DestinationPicker";
+import { readSoundOn, subscribeSound, writeSoundOn } from "@/lib/sound";
 import { BUCKETS, cityInfo } from "@/lib/spots/buckets";
 import { spotById } from "@/lib/spots/data";
 
@@ -168,6 +169,7 @@ function Plans() {
 function SettingsGroup() {
   const units = useUnits();
   const install = useInstallOffer();
+  const soundOn = useSyncExternalStore(subscribeSound, readSoundOn, () => true);
   const [clearArmed, setClearArmed] = useState(false);
 
   return (
@@ -182,6 +184,22 @@ function SettingsGroup() {
             <strong>Lights</strong>
           </span>
           <ThemeChoiceControl />
+        </div>
+        <div className="settings-row settings-stack">
+          <span className="settings-label">
+            <span className="settings-icon" aria-hidden>
+              <Volume2 size={18} strokeWidth={2.2} />
+            </span>
+            <strong>Sound</strong>
+          </span>
+          <div className="seg seg-fill" role="group" aria-label="Sound">
+            <button type="button" aria-pressed={soundOn} onClick={() => writeSoundOn(true)}>
+              On
+            </button>
+            <button type="button" aria-pressed={!soundOn} onClick={() => writeSoundOn(false)}>
+              Off
+            </button>
+          </div>
         </div>
         <div className="settings-row settings-stack">
           <span className="settings-label">

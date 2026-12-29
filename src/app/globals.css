@@ -850,7 +850,12 @@ body:has(.spot-stage) { height: 100dvh; overflow: hidden; }
 .avatar-face { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 999px; color: #fff; font-weight: 800; }
 .avatar-face.tab-avatar { width: 28px; height: 28px; font-size: 14px; }
 .avatar-lg { width: 76px; height: 76px; font-size: 34px; }
-.profile-page { display: grid; gap: 4px; }
+.profile-page { display: grid; gap: 4px; min-width: 0; max-width: 100%; }
+.profile-page > *,
+.profile-page .settings-group,
+.profile-page .settings-list,
+.profile-page .settings-stack { min-width: 0; max-width: 100%; }
+.profile-page .settings-stack .dest-row { flex: 1 1 auto; min-width: 0; max-width: 100%; }
 .profile-card {
   display: flex;
   align-items: center;

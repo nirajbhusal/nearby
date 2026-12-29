@@ -9,7 +9,7 @@ export const SITE_DESCRIPTION =
   "Places to eat, hang out, live and have fun near you, from Kathmandu and Pokhara to towns across the country. Close the laptop, text the group, get out there.";
 
 /** Bump when the brand images change, so browsers fetch them again. */
-const ART = "marigold-3";
+const ART = "marigold-4";
 const OG_IMAGE = `${SITE_URL}/og.png?v=${ART}`;
 
 export function brandAsset(path: string): string {

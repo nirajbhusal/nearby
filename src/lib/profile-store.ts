@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { playSound } from "@/lib/sound";
 import { paintTheme } from "@/lib/tod";
 import {
   EMPTY_PROFILE,
@@ -80,6 +81,7 @@ export function toggleSaved(item: SavedRecord) {
   savedRaw = raw;
   savedCache = next;
   window.dispatchEvent(new Event(SAVED_EVENT));
+  playSound(exists ? "unsave" : "save");
 }
 
 export function readUnits(): DistanceUnit {
