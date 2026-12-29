@@ -6,6 +6,7 @@ import { BrandMark } from "@/components/brand/Logo";
 import { absoluteItemUrl } from "@/lib/item-link";
 import { SHARE_EVENT, type SharePayload } from "@/lib/share-sheet";
 import { SITE_TAGLINE, SITE_TITLE } from "@/lib/site";
+import { playSound } from "@/lib/sound";
 import { showToast } from "@/lib/toast";
 
 export function ShareSheet() {
@@ -14,10 +15,18 @@ export function ShareSheet() {
   useEffect(() => {
     const onShare = (event: Event) => {
       const detail = (event as CustomEvent<SharePayload>).detail;
-      if (detail?.url) setPayload(detail);
+      if (detail?.url) {
+        setPayload(detail);
+        playSound("sheet");
+      }
     };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setPayload(null);
+      if (event.key === "Escape") {
+        setPayload((current) => {
+          if (current) playSound("sheet");
+          return null;
+        });
+      }
     };
     window.addEventListener(SHARE_EVENT, onShare);
     window.addEventListener("keydown", onKey);
@@ -39,7 +48,10 @@ export function ShareSheet() {
   })();
   const blurb = payload.text?.trim() || SITE_TAGLINE;
 
-  const close = () => setPayload(null);
+  const close = () => {
+    playSound("sheet");
+    setPayload(null);
+  };
 
   const copy = async () => {
     try {
@@ -66,13 +78,13 @@ export function ShareSheet() {
 
   return (
     <div className="share-layer">
-      <button type="button" className="scrim" aria-label="Close share" onClick={close} />
+      <button type="button" className="scrim" aria-label="Close share" data-sound="own" onClick={close} />
       <div className="share-sheet" role="dialog" aria-modal="true" aria-labelledby="share-title">
         <div className="share-sheet-head">
           <h2 id="share-title" className="shout">
             Send this
           </h2>
-          <button type="button" className="icon-btn" aria-label="Close" onClick={close}>
+          <button type="button" className="icon-btn" aria-label="Close" data-sound="own" onClick={close}>
             <X size={18} strokeWidth={2.2} aria-hidden />
           </button>
         </div>

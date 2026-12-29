@@ -25,6 +25,7 @@ export function SaveButton({ item, full = false }: { item: SavedRecord; full?: b
   return (
     <button
       type="button"
+      data-sound="own"
       className={["save-btn", full && "is-full", on && "is-on", pop && "is-pop"].filter(Boolean).join(" ")}
       aria-pressed={on}
       aria-label={full ? undefined : `I'm in for ${item.title}`}

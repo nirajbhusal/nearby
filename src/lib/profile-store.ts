@@ -105,13 +105,8 @@ export function applyThemeChoice(choice: ThemeChoice) {
   document.documentElement.dataset.todLock = "";
   paintTheme(next, { ignoreQuery: true });
   try {
-    if (next === "system") {
-      localStorage.removeItem(THEME_CHOICE_KEY);
-      localStorage.removeItem(THEME_KEY);
-    } else {
-      localStorage.setItem(THEME_CHOICE_KEY, next);
-      localStorage.removeItem(THEME_KEY);
-    }
+    localStorage.setItem(THEME_CHOICE_KEY, next);
+    localStorage.removeItem(THEME_KEY);
   } catch {
     /* private mode */
   }
@@ -159,7 +154,7 @@ export function useUnits(): DistanceUnit {
 }
 
 export function useThemeChoice(): ThemeChoice {
-  return useSyncExternalStore(subscribe(THEME_EVENT), readThemeChoice, () => "system");
+  return useSyncExternalStore(subscribe(THEME_EVENT), readThemeChoice, () => "light");
 }
 
 export function isSaved(items: SavedRecord[], kind: SavedRecord["kind"], id: string): boolean {

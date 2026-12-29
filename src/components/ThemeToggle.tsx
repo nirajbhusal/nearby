@@ -19,7 +19,7 @@ export function ThemeSync() {
     const media = window.matchMedia("(prefers-color-scheme: light)");
     const onMedia = () => {
       const choice = document.documentElement.dataset.themeChoice;
-      if (choice === "system" || choice === "auto" || !choice) paintTheme("system");
+      if (choice === "system" || choice === "auto") paintTheme("system");
     };
     media.addEventListener("change", onMedia);
     return () => media.removeEventListener("change", onMedia);
@@ -28,7 +28,7 @@ export function ThemeSync() {
 }
 
 function paintedTheme(): "light" | "dark" {
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 function subscribePaintedTheme(onChange: () => void) {
@@ -43,7 +43,7 @@ function subscribePaintedTheme(onChange: () => void) {
 
 /** One sun/moon control. System stays the stored default until this is used. */
 export function ThemeToggle() {
-  const painted = useSyncExternalStore(subscribePaintedTheme, paintedTheme, () => "dark" as const);
+  const painted = useSyncExternalStore(subscribePaintedTheme, paintedTheme, () => "light" as const);
   const light = painted === "light";
   const Icon = light ? Sun : Moon;
   return (
@@ -90,6 +90,7 @@ export function SettingsMenu() {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label="Settings"
+        data-sound="sheet"
         onClick={() => setOpen((value) => !value)}
       >
         <Settings size={18} strokeWidth={2.2} aria-hidden />
@@ -110,6 +111,7 @@ export function SettingsMenu() {
           </div>
           <p className="settings-pop-label">Your city</p>
           <DestinationPicker
+            layout="wrap"
             label="Your city"
             value={homeCityId(profile)}
             onChange={(city) => city !== "all" && writeProfile({ ...profile, homeCity: cityInfo(city).label })}

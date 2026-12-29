@@ -27,11 +27,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#15110f" },
-    { media: "(prefers-color-scheme: light)", color: "#f5efe6" },
-  ],
+  colorScheme: "light",
+  themeColor: "#f5efe6",
 };
 
 export const metadata: Metadata = {
@@ -42,10 +39,10 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  manifest: "/nearby/manifest.webmanifest",
+  manifest: "/nearby/manifest-light.webmanifest",
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
     title: SITE_NAME,
   },
   icons: {
@@ -83,21 +80,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable} h-full antialiased`} data-theme="dark" suppressHydrationWarning>
+    <html lang="en" className={`${body.variable} ${display.variable} h-full antialiased`} data-theme="light" suppressHydrationWarning>
       <head>
         <script id="theme-boot" dangerouslySetInnerHTML={{ __html: themeBoot }} />
         <script id="sidebar-boot" dangerouslySetInnerHTML={{ __html: sidebarBoot }} />
         <script id="map-scope-boot" dangerouslySetInnerHTML={{ __html: mapScopeBoot }} />
         <script id="intro-boot" dangerouslySetInnerHTML={{ __html: introBoot }} />
-        <link rel="manifest" href="/nearby/manifest-light.webmanifest" media="(prefers-color-scheme: light)" />
-        <link rel="apple-touch-startup-image" href={brandAsset("splash/light-1170x2532.png")} media="(prefers-color-scheme: light) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href={brandAsset("splash/dark-1170x2532.png")} media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href={brandAsset("splash/light-1179x2556.png")} media="(prefers-color-scheme: light) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href={brandAsset("splash/dark-1179x2556.png")} media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href={brandAsset("splash/light-1290x2796.png")} media="(prefers-color-scheme: light) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href={brandAsset("splash/dark-1290x2796.png")} media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href={brandAsset("splash/light-1125x2436.png")} media="(prefers-color-scheme: light) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-        <link rel="apple-touch-startup-image" href={brandAsset("splash/dark-1125x2436.png")} media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+        <link rel="manifest" href="/nearby/manifest-light.webmanifest" />
+        <link rel="apple-touch-startup-image" href={brandAsset("splash/light-1170x2532.png")} media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+        <link rel="apple-touch-startup-image" href={brandAsset("splash/light-1179x2556.png")} media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+        <link rel="apple-touch-startup-image" href={brandAsset("splash/light-1290x2796.png")} media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+        <link rel="apple-touch-startup-image" href={brandAsset("splash/light-1125x2436.png")} media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
       </head>
       <body className="flex min-h-full flex-col">
         <Script id="flight-fetch" strategy="beforeInteractive">

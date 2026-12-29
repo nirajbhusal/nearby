@@ -124,7 +124,7 @@ export function formatDistance(km: number, unit: DistanceUnit): string {
 }
 
 export function readThemeChoice(): ThemeChoice {
-  if (typeof window === "undefined") return "system";
+  if (typeof window === "undefined") return "light";
   try {
     const choice = localStorage.getItem(THEME_CHOICE_KEY);
     if (choice === "light" || choice === "dark") return choice;
@@ -132,11 +132,14 @@ export function readThemeChoice(): ThemeChoice {
   } catch {
     /* private mode */
   }
-  return "system";
+  return "light";
 }
 
 export function resolveTheme(choice: ThemeChoice): "light" | "dark" {
   if (choice === "light" || choice === "dark") return choice;
-  if (typeof window === "undefined") return "dark";
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  if (choice === "system" || choice === "auto") {
+    if (typeof window === "undefined") return "light";
+    return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+  return "light";
 }

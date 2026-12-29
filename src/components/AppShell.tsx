@@ -17,7 +17,7 @@ import { community } from "@/lib/community/backend";
 import { profileInitial } from "@/lib/local-profile";
 import { useProfile } from "@/lib/profile-store";
 import { normalizeRoute, pageTitle, routeBucket, tabActive } from "@/lib/route-chrome";
-import { playSound, unlockSounds } from "@/lib/sound";
+import { installSounds } from "@/lib/sound";
 import { sidebarRailNow, subscribeSidebar, writeSidebarRail } from "@/lib/sidebar";
 import { BUCKETS } from "@/lib/spots/buckets";
 import type { Bucket } from "@/lib/spots/types";
@@ -61,15 +61,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const rail = useSyncExternalStore(subscribeSidebar, sidebarRailNow, () => false);
   const [offline, setOffline] = useState(false);
 
-  useEffect(() => {
-    const unlock = () => unlockSounds();
-    window.addEventListener("pointerdown", unlock, { once: true });
-    window.addEventListener("keydown", unlock, { once: true });
-    return () => {
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-    };
-  }, []);
+  useEffect(() => installSounds(), []);
 
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -130,7 +122,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <PanelLeft size={18} strokeWidth={2.2} aria-hidden />
             </button>
           </div>
-          <button type="button" className="side-search" data-label="Search" aria-keyshortcuts="Control+K Meta+K" onClick={openSearch}>
+          <button type="button" className="side-search" data-label="Search" data-sound="own" aria-keyshortcuts="Control+K Meta+K" onClick={openSearch}>
             <Search size={20} strokeWidth={2.4} aria-hidden />
             <span>What are you up for?</span>
           </button>
@@ -142,8 +134,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 data-label={item.label}
                 data-bucket={item.bucket}
                 aria-current={tabActive(path, item.href) ? "page" : undefined}
+                data-sound="tab"
                 onClick={(event) => {
-                  playSound("tab");
                   if (item.href === "/") scrollHomeIfHere(event);
                 }}
               >
@@ -158,7 +150,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href={toHref(item.href)}
                 data-label={item.label}
                 aria-current={tabActive(path, item.href) ? "page" : undefined}
-                onClick={() => playSound("tab")}
+                data-sound="tab"
               >
                 <item.icon size={20} strokeWidth={2.2} aria-hidden />
                 <span>{item.label}</span>
@@ -187,7 +179,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </a>
             <p className="mobile-title">{path === "/" ? "" : pageTitle(path)}</p>
             <div className="mobile-actions">
-              <button type="button" className="icon-btn" aria-label="Search" onClick={openSearch}>
+              <button type="button" className="icon-btn" aria-label="Search" data-sound="own" onClick={openSearch}>
                 <Search size={20} strokeWidth={2.4} aria-hidden />
               </button>
               <a className="icon-btn" href={toHref("/feed")} aria-label="The buzz" aria-current={tabActive(path, "/feed") ? "page" : undefined}>
@@ -215,8 +207,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             href={toHref(item.href)}
             data-bucket={item.bucket}
             aria-current={tabActive(path, item.href) ? "page" : undefined}
+            data-sound="tab"
             onClick={(event) => {
-              playSound("tab");
               if (item.href === "/") scrollHomeIfHere(event);
             }}
           >

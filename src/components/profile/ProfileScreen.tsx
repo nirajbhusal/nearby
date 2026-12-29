@@ -69,6 +69,7 @@ export function ProfileScreen() {
           <div className="settings-row settings-stack">
             <strong>Your city</strong>
             <DestinationPicker
+              layout="wrap"
               label="Your city"
               value={homeCityId(profile)}
               onChange={(city) => city !== "all" && writeProfile({ ...profile, homeCity: cityInfo(city).label })}
@@ -123,7 +124,7 @@ function Plans() {
                     </span>
                     <ChevronRight size={18} strokeWidth={2.2} aria-hidden />
                   </Link>
-                  <button type="button" className="plan-out" aria-label={`I'm out of ${item.title}`} onClick={() => toggleSaved(item)}>
+                  <button type="button" className="plan-out" data-sound="own" aria-label={`I'm out of ${item.title}`} onClick={() => toggleSaved(item)}>
                     I&rsquo;m out
                   </button>
                 </div>
@@ -152,7 +153,7 @@ function Plans() {
                       </span>
                       <ChevronRight size={18} strokeWidth={2.2} aria-hidden />
                     </Link>
-                    <button type="button" className="plan-out" aria-label={`I'm out of ${item.title}`} onClick={() => toggleSaved(item)}>
+                    <button type="button" className="plan-out" data-sound="own" aria-label={`I'm out of ${item.title}`} onClick={() => toggleSaved(item)}>
                       I&rsquo;m out
                     </button>
                   </div>
@@ -193,10 +194,10 @@ function SettingsGroup() {
             <strong>Sound</strong>
           </span>
           <div className="seg seg-fill" role="group" aria-label="Sound">
-            <button type="button" aria-pressed={soundOn} onClick={() => writeSoundOn(true)}>
+            <button type="button" data-sound="own" aria-pressed={soundOn} onClick={() => writeSoundOn(true)}>
               On
             </button>
-            <button type="button" aria-pressed={!soundOn} onClick={() => writeSoundOn(false)}>
+            <button type="button" data-sound="own" aria-pressed={!soundOn} onClick={() => writeSoundOn(false)}>
               Off
             </button>
           </div>

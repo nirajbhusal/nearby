@@ -41,7 +41,7 @@ export function PlanDealer() {
           </h2>
           <p>We&rsquo;ll deal you a plan. Three stops, all close together.</p>
         </div>
-        <DestinationPicker cities={PLAN_CITIES} label="Destination for the plan" value={city} onChange={(next) => next !== "all" && setPicked(next)} />
+        <DestinationPicker layout="wrap" cities={PLAN_CITIES} label="Destination for the plan" value={city} onChange={(next) => next !== "all" && setPicked(next)} />
       </div>
       <ol className="dealer-cards" key={`${city}-${round}`} aria-live="polite">
         {plan.map((spot, index) => (
@@ -59,6 +59,7 @@ export function PlanDealer() {
         <button
           type="button"
           className="btn-primary"
+          data-sound="own"
           onClick={() => {
             playSound("deal");
             setDealt({ round: round + 1, plan: dealPlan(city, Math.random) });
