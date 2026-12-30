@@ -13,7 +13,7 @@ const cases = [
   ["hangout/index.html", "Places to hang out", "Hang out"],
   ["live/index.html", "Places to live", "Live"],
   ["play/index.html", "Fun activities", "Play"],
-  ["feed/index.html", "The buzz", null],
+  ["feed/index.html", "The buzz", "Buzz"],
   ["best/index.html", "Top picks", null],
   ["join/index.html", "Join in", null],
   ["profile/index.html", "You", null],
@@ -41,8 +41,11 @@ for (const [file, title, tab] of cases) {
   assert.equal(found?.[1], title, `${file} title`);
   const start = html.indexOf('class="tab-bar"');
   const tabs = html.slice(start, html.indexOf("</nav>", start));
+  const labels = [...tabs.matchAll(/class="tab-label">([^<]+)</g)].map((match) => match[1]);
+  assert.deepEqual(labels, ["Home", "Eat", "Hang out", "Live", "Play", "Buzz"], `${file} tab labels`);
   const active = [...tabs.matchAll(/aria-current="page"[\s\S]*?class="tab-label">([^<]+)</g)].map((match) => match[1]);
   assert.deepEqual(active, tab ? [tab] : [], `${file} active tab`);
+  assert.equal(/class="icon-btn"[^>]*aria-label="The buzz"/.test(html), false, `${file} still has the header buzz icon`);
 
   const text = visible(html);
   assert.equal(/charging station|tech jobs?|learn ai|digital nomad|cowork/i.test(text), false, `${file} still mentions a removed section`);

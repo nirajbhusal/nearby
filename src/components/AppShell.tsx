@@ -31,12 +31,13 @@ function scrollHomeIfHere(event: { preventDefault: () => void }) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-const MAIN = [{ href: "/", label: "Home", icon: House, bucket: undefined }, ...BUCKETS.map((bucket) => ({ href: bucket.href, label: bucket.label, icon: BUCKET_ICON[bucket.id], bucket: bucket.id }))];
-
-const SOCIAL = [
-  { href: "/feed", label: "The buzz", icon: MessageCircle },
-  { href: "/best", label: "Top picks", icon: Trophy },
+const MAIN = [
+  { href: "/", label: "Home", short: "Home", icon: House, bucket: undefined },
+  ...BUCKETS.map((bucket) => ({ href: bucket.href, label: bucket.label, short: bucket.label, icon: BUCKET_ICON[bucket.id], bucket: bucket.id })),
+  { href: "/feed", label: "The buzz", short: "Buzz", icon: MessageCircle, bucket: undefined },
 ];
+
+const SOCIAL = [{ href: "/best", label: "Top picks", icon: Trophy }];
 
 function subscribeLocation(onStoreChange: () => void) {
   window.addEventListener("popstate", onStoreChange);
@@ -182,9 +183,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button type="button" className="icon-btn" aria-label="Search" data-sound="own" onClick={openSearch}>
                 <Search size={20} strokeWidth={2.4} aria-hidden />
               </button>
-              <a className="icon-btn" href={toHref("/feed")} aria-label="The buzz" aria-current={tabActive(path, "/feed") ? "page" : undefined}>
-                <MessageCircle size={20} strokeWidth={2.2} aria-hidden />
-              </a>
               <a className="icon-btn" href={toHref("/profile")} aria-label="You and your plans" aria-current={tabActive(path, "/profile") ? "page" : undefined}>
                 {face}
               </a>
@@ -206,6 +204,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             key={item.href}
             href={toHref(item.href)}
             data-bucket={item.bucket}
+            aria-label={item.label}
             aria-current={tabActive(path, item.href) ? "page" : undefined}
             data-sound="tab"
             onClick={(event) => {
@@ -215,7 +214,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span className="tab-icon">
               <item.icon size={22} strokeWidth={2.2} aria-hidden />
             </span>
-            <span className="tab-label">{item.label}</span>
+            <span className="tab-label">{item.short}</span>
           </a>
         ))}
       </nav>
