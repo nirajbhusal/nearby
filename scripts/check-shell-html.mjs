@@ -29,6 +29,7 @@ for (const [file, title, tab] of cases) {
   const html = read(file);
   const head = html.slice(0, html.indexOf("</head>"));
   assert.ok(head.includes("nearby-theme-choice"), `${file} theme boot is not in head`);
+  assert.ok(head.includes("2027-01-07"), `${file} New Year boot is not in head`);
   assert.ok(head.includes('return"light"'), `${file} theme boot does not default to light`);
   assert.ok(html.includes('data-theme="light"'), `${file} does not start in light mode`);
   assert.ok(head.includes('name="theme-color"'), `${file} missing theme-color`);
