@@ -91,18 +91,23 @@ for (const city of PLAN_CITIES) {
 const at = (iso: string) => happeningsAt(new Date(iso)).on.map((item) => item.id);
 assert.deepEqual(at("2026-12-27T18:14:00Z"), [], "still the 27th in Nepal");
 assert.deepEqual(at("2026-12-27T18:16:00Z"), ["pokhara-street-festival-2027"], "just past midnight on the 28th");
-assert.deepEqual(at("2027-01-01T18:00:00Z"), ["pokhara-street-festival-2027"], "the last day counts");
-assert.deepEqual(at("2027-01-01T18:16:00Z"), []);
-const [streetFestival] = HAPPENINGS;
+assert.deepEqual(at("2027-01-01T18:00:00Z"), ["pokhara-street-festival-2027", "bandipur-new-year-street-festival-2027"], "the last day counts");
+assert.deepEqual(at("2027-01-01T18:16:00Z"), ["thaiba-fest-2027"]);
+const streetFestival = happeningById("pokhara-street-festival-2027");
+assert.ok(streetFestival);
 assert.equal(countdown(streetFestival, new Date("2026-12-28T11:00:00Z")), "On now");
 assert.equal(countdown(streetFestival, new Date("2026-12-27T06:00:00Z")), "Tomorrow");
+assert.equal(new Set(HAPPENINGS.map((item) => item.id)).size, HAPPENINGS.length, "event ids are unique");
+assert.ok(HAPPENINGS.length >= 20, "the calendar covers more than the valley and Pokhara");
 for (const item of HAPPENINGS) {
   assert.ok(item.start <= item.end && item.source.startsWith("https://"), `${item.id} has dates and a source`);
   assert.equal(happeningHref(item.id), `/happening/${item.id}/`);
   assert.equal(happeningById(item.id)?.name, item.name);
   assert.match(happeningCalendar(item), /DTSTART;VALUE=DATE:/);
-  assert.equal(/\bNepal\b/.test((item.facts ?? []).join(" ")), false, `${item.id} facts stay free of the country name`);
+  const copy = [item.name, item.where, item.line, ...(item.facts ?? [])].join(" ");
+  assert.equal(/\bNepal\b/.test(copy), false, `${item.id} copy stays free of the country name`);
 }
+assert.equal(happeningsAt(new Date("2027-01-02T06:00:00Z")).on.some((item) => item.id === "pokhara-street-festival-2027"), false, "past events drop off");
 assert.equal(happeningById("missing"), null);
 
 // Places saved before the redesign

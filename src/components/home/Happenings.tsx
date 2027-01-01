@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Glyph } from "@/components/spots/Flyer";
 import { toHref } from "@/components/SiteLink";
-import { countdown, dateTile, happeningDates, happeningHref, happeningsAt, type Happening } from "@/lib/happenings";
+import { countdown, dateTile, happeningDates, happeningHref, happeningInCity, happeningsAt, type Happening } from "@/lib/happenings";
 import type { ExplorerCity } from "@/lib/spots/types";
 
 /** The time on this phone, once the page runs there. The prebuilt page has no "now". */
@@ -14,10 +14,6 @@ function useToday(): Date | null {
     return () => window.clearTimeout(timer);
   }, []);
   return now;
-}
-
-function inCity(item: Happening, city: ExplorerCity | undefined): boolean {
-  return !city || city === "all" || item.city === "both" || item.city === city;
 }
 
 /** The big ticket on Home: what is on today, or the next thing to look forward to. */
@@ -49,7 +45,7 @@ export function HappeningList({ city, limit = 3, skipFirst = false }: { city?: E
   const now = useToday();
   if (!now) return null;
   const { on, next } = happeningsAt(now);
-  const rows = [...on, ...next].slice(skipFirst ? 1 : 0).filter((item) => inCity(item, city)).slice(0, limit);
+  const rows = [...on, ...next].slice(skipFirst ? 1 : 0).filter((item) => happeningInCity(item, city)).slice(0, limit);
   if (rows.length === 0) return null;
   return (
     <section className="happenings" aria-label="Festivals coming up">
