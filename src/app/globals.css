@@ -98,12 +98,18 @@ summary::-webkit-details-marker { display: none; }
 
 /* ---------- Logo and mascot ---------- */
 
-.brand-mark { display: block; flex: none; width: 40px; height: 40px; }
+.brand-mark { display: block; flex: none; width: 40px; height: 40px; overflow: visible; }
 .brand-mark.is-hero { width: 112px; height: 112px; margin: 0 0 14px -8px; }
 .mari-outer { fill: var(--marigold-deep); }
 .mari-inner { fill: var(--marigold); }
 .mari-eye, .mari-grin { fill: var(--ink); }
 .mari-glint { fill: #fff; }
+.mari-party { display: none; }
+.mari-hat { fill: var(--hangout); }
+.mari-hat-band { fill: var(--marigold); }
+.mari-pom { fill: #fff; }
+.mari-spark { fill: var(--marigold); }
+html[data-nye="on"] .mari-party { display: block; }
 .brand-lockup { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; border-radius: 14px; color: var(--text); text-decoration: none; }
 .brand-lockup:hover .brand-mark { animation: wiggle 500ms ease; }
 .brand-word { font-family: var(--display); font-size: 27px; line-height: 1; letter-spacing: -0.02em; }
@@ -484,6 +490,31 @@ html[data-intro="play"] .intro-splash {
   padding: 8px 14px calc(var(--tab-h) + 32px);
 }
 .home > * { min-width: 0; }
+.nye-banner { display: none; }
+html[data-nye="on"] .nye-banner {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 18px 18px 16px;
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 92% 18%, color-mix(in srgb, var(--hangout) 55%, transparent), transparent 34%),
+    radial-gradient(circle at 8% 88%, color-mix(in srgb, var(--marigold) 42%, transparent), transparent 36%),
+    var(--card);
+  box-shadow: var(--shade);
+}
+.nye-mark { width: 72px; height: 72px; }
+.nye-banner .vibe { margin-bottom: 4px !important; }
+.nye-banner .shout { font-size: clamp(40px, 11vw, 72px); }
+.nye-banner p:last-child { max-width: 36ch; margin: 0; font-size: 17px; line-height: 1.4; }
+.nye-confetti {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  pointer-events: none;
+}
+html[data-nye="on"] .nye-confetti { display: block; }
 .hero { padding: 10px 4px 6px; }
 .hero h1 { font-size: clamp(54px, 15.5vw, 118px); line-height: 0.92; padding-bottom: 0.1em; }
 .hero > p { max-width: 38ch; margin: 20px 0 0; font-size: 18px; line-height: 1.4; }

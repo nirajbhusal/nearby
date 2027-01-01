@@ -10,6 +10,7 @@ import { RegisterSW } from "@/components/RegisterSW";
 import { SearchDialog, openSearch } from "@/components/SearchDialog";
 import { ShareSheet } from "@/components/ShareSheet";
 import { toHref } from "@/components/SiteLink";
+import { NewYearCheer } from "@/components/home/NewYear";
 import { IntroSplash } from "@/components/motion/IntroSplash";
 import { ToastHost } from "@/components/motion/ToastHost";
 import { SettingsMenu, ThemeSync, ThemeToggle } from "@/components/ThemeToggle";
@@ -220,6 +221,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </nav>
       <SearchDialog />
       <ShareSheet />
+      <NewYearCheer />
       <IntroSplash />
       <ToastHost />
       <ThemeSync />

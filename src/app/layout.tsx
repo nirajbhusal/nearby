@@ -7,6 +7,7 @@ import { flightFetchBoot } from "@/lib/flight-fetch";
 import { introBoot } from "@/lib/intro";
 import { mapScopeBoot } from "@/lib/map-scope";
 import { sidebarBoot } from "@/lib/sidebar";
+import { newYearBoot } from "@/lib/new-year";
 import { themeBoot } from "@/lib/tod";
 import "./globals.css";
 
@@ -86,6 +87,7 @@ export default function RootLayout({
         <script id="sidebar-boot" dangerouslySetInnerHTML={{ __html: sidebarBoot }} />
         <script id="map-scope-boot" dangerouslySetInnerHTML={{ __html: mapScopeBoot }} />
         <script id="intro-boot" dangerouslySetInnerHTML={{ __html: introBoot }} />
+        <script id="nye-boot" dangerouslySetInnerHTML={{ __html: newYearBoot }} />
         <link rel="manifest" href="/nearby/manifest-light.webmanifest" />
         <link rel="apple-touch-startup-image" href={brandAsset("splash/light-1170x2532.png")} media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
         <link rel="apple-touch-startup-image" href={brandAsset("splash/light-1179x2556.png")} media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />

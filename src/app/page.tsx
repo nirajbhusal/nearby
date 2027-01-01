@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { HappeningList, HappeningNow } from "@/components/home/Happenings";
 import { NepalClock } from "@/components/home/NepalClock";
+import { NewYearBanner } from "@/components/home/NewYear";
 import { PlanDealer } from "@/components/home/PlanDealer";
 import { VibeLine } from "@/components/home/VibeLine";
 import { toHref } from "@/components/SiteLink";
@@ -23,6 +24,7 @@ const ART: Record<Bucket, [GlyphId, GlyphId, GlyphId]> = {
 export default function HomePage() {
   return (
     <main className="home">
+      <NewYearBanner />
       <header className="hero">
         <VibeLine />
         <h1 className="shout">Go where it&rsquo;s happening.</h1>

@@ -48,6 +48,13 @@ export function BrandMark({ className, title }: { className?: string; title?: st
         <circle className="mari-glint" cx="20.200" cy="4.600" r="1.300" />
       </g>
       <MarigoldGrin />
+      <g className="mari-party" aria-hidden>
+        <path className="mari-hat" d="M13.2 -13.2 6.4 1.2h13.8z" />
+        <path className="mari-hat-band" d="M6.1 0.4h14.4v2.3H6.1z" />
+        <circle className="mari-pom" cx="13.2" cy="-13.4" r="1.7" />
+        <path className="mari-spark" d="M-6.2 -6.4  -5.4 -4.2 -3.2 -3.4 -5.4 -2.6 -6.2 -0.4 -7 -2.6 -9.2 -3.4 -7 -4.2z" />
+        <path className="mari-spark" d="M31.4 -4.8 32  -3.2 33.6 -2.6 32 -2 31.4 -0.4 30.8 -2 29.2 -2.6 30.8 -3.2z" />
+      </g>
     </svg>
   );
 }

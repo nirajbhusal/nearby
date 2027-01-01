@@ -3,7 +3,7 @@
 export const SOUND_KEY = "nearby-sound";
 const SOUND_EVENT = "nearby-sound";
 
-export type SoundName = "save" | "unsave" | "deal" | "tab" | "tap" | "sheet" | "tick" | "on";
+export type SoundName = "save" | "unsave" | "deal" | "tab" | "tap" | "sheet" | "tick" | "cheer" | "on";
 
 type AudioContextCtor = typeof AudioContext;
 type AudioSessionLike = { type: string };
@@ -168,6 +168,13 @@ export function playSound(name: SoundName, opts?: { force?: boolean }) {
       }
       if (name === "tick") {
         tone(audio, 1240.0, now, 0.028, 0.055, "triangle");
+        return;
+      }
+      if (name === "cheer") {
+        tone(audio, 523.25, now, 0.09, 0.12);
+        tone(audio, 659.25, now + 0.08, 0.09, 0.12);
+        tone(audio, 783.99, now + 0.16, 0.1, 0.11);
+        tone(audio, 1046.5, now + 0.26, 0.16, 0.1);
         return;
       }
       tone(audio, 880.0, now, 0.038, 0.12, "triangle");
