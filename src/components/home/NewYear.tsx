@@ -16,10 +16,20 @@ function reducedMotion() {
 export function NewYearBanner() {
   return (
     <section className="nye-banner" aria-label="Happy New Year 2027">
-      <BrandMark className="nye-mark" />
-      <p className="vibe">Happy New Year</p>
-      <h2 className="shout">2027, let&rsquo;s go.</h2>
-      <p>New year, same good plans. Eat, hang out, live and play. Text the group.</p>
+      <div className="nye-stage" aria-hidden="true">
+        <span className="nye-spark nye-spark-a" />
+        <span className="nye-spark nye-spark-b" />
+        <span className="nye-spark nye-spark-c" />
+        <span className="nye-spark nye-spark-d" />
+        <span className="nye-bit nye-bit-a" />
+        <span className="nye-bit nye-bit-b" />
+        <span className="nye-bit nye-bit-c" />
+        <span className="nye-bit nye-bit-d" />
+        <span className="nye-bit nye-bit-e" />
+        <BrandMark className="nye-mark" />
+      </div>
+      <p className="nye-kicker">Happy New Year</p>
+      <h2 className="shout nye-go">2027, let&apos;s go</h2>
     </section>
   );
 }

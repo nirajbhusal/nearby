@@ -493,20 +493,78 @@ html[data-intro="play"] .intro-splash {
 .nye-banner { display: none; }
 html[data-nye="on"] .nye-banner {
   display: grid;
-  justify-items: start;
-  gap: 8px;
-  padding: 18px 18px 16px;
+  justify-items: center;
+  gap: 6px;
+  padding: 22px 18px 20px;
+  overflow: hidden;
   border-radius: 30px;
+  text-align: center;
   background:
     radial-gradient(circle at 92% 18%, color-mix(in srgb, var(--hangout) 55%, transparent), transparent 34%),
     radial-gradient(circle at 8% 88%, color-mix(in srgb, var(--marigold) 42%, transparent), transparent 36%),
     var(--card);
   box-shadow: var(--shade);
 }
-.nye-mark { width: 72px; height: 72px; }
-.nye-banner .vibe { margin-bottom: 4px !important; }
-.nye-banner .shout { font-size: clamp(40px, 11vw, 72px); }
-.nye-banner p:last-child { max-width: 36ch; margin: 0; font-size: 17px; line-height: 1.4; }
+.nye-stage { position: relative; display: grid; place-items: center; width: min(100%, 280px); height: 132px; }
+.nye-mark { width: 92px; height: 92px; animation: nye-bob 2.4s ease-in-out infinite; }
+.nye-kicker {
+  margin: 0;
+  color: var(--hangout);
+  font-size: clamp(22px, 6vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  animation: nye-reveal 2.8s ease both;
+}
+.nye-go {
+  margin: 0;
+  font-size: clamp(40px, 11vw, 76px);
+  animation: nye-reveal 2.8s ease 0.18s both;
+}
+.nye-spark, .nye-bit { position: absolute; pointer-events: none; }
+.nye-spark {
+  width: 10px;
+  height: 10px;
+  background: var(--marigold);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: nye-twinkle 1.6s ease-in-out infinite;
+}
+.nye-spark-a { top: 18px; left: 28px; }
+.nye-spark-b { top: 28px; right: 24px; background: var(--hangout); animation-delay: 0.3s; }
+.nye-spark-c { bottom: 22px; left: 46px; background: var(--play); animation-delay: 0.6s; }
+.nye-spark-d { right: 48px; bottom: 16px; background: var(--live); animation-delay: 0.9s; }
+.nye-bit { width: 8px; height: 12px; border-radius: 2px; animation: nye-fall 2.8s linear infinite; }
+.nye-bit-a { left: 18%; background: var(--marigold); }
+.nye-bit-b { left: 34%; background: var(--eat); animation-delay: 0.4s; }
+.nye-bit-c { left: 52%; background: var(--hangout); animation-delay: 0.8s; }
+.nye-bit-d { left: 68%; background: var(--play); animation-delay: 1.2s; }
+.nye-bit-e { left: 82%; background: var(--live); animation-delay: 1.6s; }
+@keyframes nye-reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nye-bob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-8px) rotate(4deg); }
+}
+@keyframes nye-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(18deg); }
+}
+@keyframes nye-fall {
+  from { opacity: 0; transform: translateY(-18px) rotate(0deg); }
+  15% { opacity: 1; }
+  to { opacity: 0; transform: translateY(120px) rotate(160deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nye-mark, .nye-kicker, .nye-go, .nye-spark, .nye-bit { animation: none; }
+  .nye-kicker, .nye-go { opacity: 1; transform: none; }
+  .nye-bit { display: none; }
+}
+@media (min-width: 768px) {
+  html[data-nye="on"] .nye-banner { padding: 28px 32px 26px; }
+  .nye-stage { width: 340px; height: 150px; }
+  .nye-mark { width: 112px; height: 112px; }
+}
 .nye-confetti {
   display: none;
   position: fixed;
