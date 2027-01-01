@@ -45,6 +45,9 @@ export const GLYPHS = {
   sofa: `<path d="M14 32V20a7 7 0 0 1 7-7h22a7 7 0 0 1 7 7v12" ${W}/><path d="M5 34a6 6 0 0 1 12 0v6h30v-6a6 6 0 0 1 12 0v15H5z" ${P}/><path d="M12 49v7M52 49v7M32 14v25" ${L}/>`,
   block: `<path d="M5 29h17v29H5zM22 13h20v45H22zM42 34h17v24H42z" ${W}/><path d="M22 13 32 4l10 9z" ${P}/><path d="M28 22h8M28 31h8M28 40h8M11 37h5M11 46h5M48 42h5M48 50h5" ${L}/>`,
   party: `<path d="M6 58 21 21l22 22z" ${P}/><path d="M17 31l16 16M12 44l8 8" ${L}/><path d="M33 26c0-8 3-13 9-15M39 32c6-1 12 1 16 6" ${L}/><circle cx="50" cy="13" r="3.500" ${W}/><circle cx="27" cy="9" r="3" ${W}/><path d="M55 24l3-3M35 14l-2-6M52 48l5 2" ${L}/>`,
+  shop: `<path d="M10 28h44v29H10z" ${W}/><path d="M9 9h46l5 15H4z" ${P}/><path d="M4 24a7 7 0 0 0 14 0 7 7 0 0 0 14 0 7 7 0 0 0 14 0 7 7 0 0 0 14 0z" ${W}/><path d="M18 9l-3 15M32 9v15M46 9l3 15" ${L}/><path d="M36 38h11v19H36z" ${P}/><path d="M16 38h13v11H16z" ${L}/>`,
+  phone: `<path d="M17 5h30a5 5 0 0 1 5 5v44a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5z" ${W}/><path d="M12 15h40M12 48h40" ${L}/><path d="M22 22h20v8H22z" ${P}/><path d="M22 37h3M31 37h3M39 37h3M28 54h8" ${L}/>`,
+  badge: `<path d="M20 38 14 60l11-5 7 6 7-6 11 5-6-22z" ${P}/><path d="M32 4l6 5 8-1 3 7 7 4-2 8 2 8-7 4-3 7-8-1-6 5-6-5-8 1-3-7-7-4 2-8-2-8 7-4 3-7 8 1z" ${W}/><path d="M22 27l7 7 13-14" fill="none" stroke="var(--gi)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
 } as const;
 
 export type GlyphId = keyof typeof GLYPHS;

@@ -1179,3 +1179,57 @@ a.settings-row:hover, button.settings-row:hover { background: var(--card-2); }
   @view-transition { navigation: none; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
 }
+
+/* ---------- Businesses ---------- */
+
+.rate-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.rate-line .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
+.spot-score { display: flex; align-items: center; gap: 5px; color: var(--soft); font-size: 13px; font-weight: 600; }
+.spot-score strong { color: var(--text); font-weight: 800; }
+.biz-verified { display: inline-flex; align-items: center; gap: 5px; flex: none; min-height: 28px; font-size: 13px; font-weight: 800; vertical-align: middle; }
+.biz-verified svg { fill: var(--play); color: var(--ink); }
+.spot-name .biz-verified { min-height: 0; margin-left: 5px; }
+.biz-art { background: var(--marigold); --gp: var(--eat); }
+.biz-ask { margin: 0; padding: 14px 18px; border-radius: 22px; background: var(--card-2); font-size: 15px; font-weight: 600; }
+.biz-ask a { color: var(--text); font-weight: 800; text-underline-offset: 3px; }
+.biz-steps { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.biz-steps li { display: flex; align-items: center; gap: 16px; padding: 14px 18px 14px 14px; border-radius: 26px; background: var(--card); }
+.biz-steps .glyph { flex: none; width: 76px; height: 76px; padding: 10px; border-radius: 22px; background: var(--live); transform: rotate(-4deg); }
+.biz-steps li:nth-child(2) .glyph { background: var(--hangout); transform: rotate(3deg); }
+.biz-steps li:nth-child(3) .glyph { background: var(--play); transform: rotate(-3deg); }
+.biz-steps span { display: grid; gap: 3px; min-width: 0; line-height: 1.35; }
+.biz-steps strong { font-size: 18px; font-weight: 800; }
+.biz-steps small { color: var(--soft); font-size: 15px; }
+.biz-cards { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.biz-cards:empty { display: none; }
+.biz-card { display: grid; gap: 14px; min-width: 0; padding: 16px; border-radius: 26px; background: var(--card); }
+.biz-card > * { min-width: 0; }
+.biz-place { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.cm-page > .biz-place { padding: 12px 16px; border-radius: 26px; background: var(--card); }
+.biz-place .settings-copy { flex: 1; min-width: 0; }
+.biz-place .plug-pill { flex: none; }
+.biz-code { display: grid; justify-items: center; gap: 8px; padding: 16px; border-radius: 20px; background: var(--marigold); color: var(--ink); text-align: center; }
+.biz-code p { margin: 0; font-size: 15px; font-weight: 600; }
+.biz-code strong { font-family: var(--display); font-size: 44px; font-weight: 400; line-height: 1; letter-spacing: 0.04em; }
+.biz-code .btn-secondary { background: #fff; color: var(--ink); text-align: center; }
+.biz-code.is-reviewer { background: var(--live); }
+.biz-told { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.biz-facts { display: grid; gap: 8px; margin: 0; }
+.biz-facts div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; font-size: 15px; }
+.biz-facts dt { color: var(--soft); font-weight: 600; }
+.biz-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.biz-facts a { color: inherit; text-underline-offset: 3px; }
+.biz-answer { display: flex; flex-wrap: wrap; gap: 10px; }
+.biz-answer button { flex: 1 1 9rem; }
+.biz-answer button:disabled { opacity: 0.45; }
+.biz-no { color: var(--danger); }
+.biz-private { display: grid; gap: 14px; padding: 16px; border-radius: 20px; background: var(--card-2); }
+.biz-private-note { margin: 0; font-size: 14px; font-weight: 700; }
+.biz-private .chip { background: var(--bg); }
+.biz-private .chip[aria-pressed="true"] { background: var(--text); }
+.biz-owner { display: grid; gap: 14px; }
+.biz-point { flex: 1 1 12rem; width: auto; }
+.biz-search { position: relative; display: block; }
+.biz-search svg { position: absolute; top: 15px; left: 16px; color: var(--soft); }
+.biz-search .cm-input { padding-left: 46px; font-weight: 400; }
+.biz-hits { background: var(--bg); }

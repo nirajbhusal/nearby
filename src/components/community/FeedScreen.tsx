@@ -14,6 +14,7 @@ import { useCommunity } from "@/lib/community/store";
 import type { Member, Post, PostKind } from "@/lib/community/types";
 import { HappeningList } from "@/components/home/Happenings";
 import { bucketInfo } from "@/lib/spots/buckets";
+import { useAddedSpots } from "@/lib/business/store";
 import { searchSpots, spotById } from "@/lib/spots/data";
 import { spotHref } from "@/lib/spots/query";
 import { showToast } from "@/lib/toast";
@@ -130,8 +131,9 @@ function Composer({ member, defaultGroupId }: { member: Member; defaultGroupId: 
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const hint = POST_KINDS.find((item) => item.id === kind)?.hint ?? "";
-  const place = spotById(placeId);
-  const matches = picking ? searchSpots(placeQuery, 6) : [];
+  const added = useAddedSpots();
+  const place = spotById(placeId) ?? added.find((spot) => spot.id === placeId) ?? null;
+  const matches = picking ? searchSpots(placeQuery, 6, added) : [];
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -274,7 +276,8 @@ function PostCard({ post, now }: { post: Post; now: Date | null }) {
   const likes = likeCount(state, target);
   const own = member?.id === post.authorId;
   const group = groupById(post.groupId);
-  const place = spotById(post.placeId);
+  const added = useAddedSpots();
+  const place = spotById(post.placeId) ?? added.find((spot) => spot.id === post.placeId) ?? null;
 
   return (
     <li className="cm-post">

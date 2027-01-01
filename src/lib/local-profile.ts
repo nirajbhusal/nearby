@@ -21,6 +21,7 @@ export const LOCAL_DATA_KEYS = [
   "nearby-community",
   "nearby-community-cloud",
   "nearby-auth",
+  "nearby-business",
   "nearby-map-scope",
   "nearby-install-dismissed",
   "nearby-sound",

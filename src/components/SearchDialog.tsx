@@ -5,6 +5,7 @@ import { Search, X } from "lucide-react";
 import { Peek, PeekEmpty, type PeekState } from "@/components/peek/Peek";
 import { toHref } from "@/components/SiteLink";
 import { SpotFlyer } from "@/components/spots/Flyer";
+import { useAddedSpots } from "@/lib/business/store";
 import { BUCKETS, cityInfo } from "@/lib/spots/buckets";
 import { kindLabels, searchSpots } from "@/lib/spots/data";
 import { spotHref } from "@/lib/spots/query";
@@ -74,7 +75,8 @@ export function SearchDialog() {
 function SearchBox({ onClose }: { onClose: () => void }) {
   const [draft, setDraft] = useState("");
   const field = useRef<HTMLInputElement>(null);
-  const hits = useMemo(() => searchSpots(draft), [draft]);
+  const added = useAddedSpots();
+  const hits = useMemo(() => searchSpots(draft, 24, added), [draft, added]);
   const asking = draft.trim().length >= 2;
   const mood: PeekState = !asking ? "idle" : hits.length > 0 ? "found" : "empty";
 

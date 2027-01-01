@@ -144,6 +144,7 @@ export function hostedMessage(error: { message?: string; code?: string } | null 
   if (message.includes("password")) return "Choose a longer password, at least 8 characters.";
   if (message.includes("too many posts")) return "That is a lot of posts in a few minutes. Try again shortly.";
   if (message.includes("duplicate post")) return "You already posted that.";
+  if (message.includes("own place review")) return "You run this place, so you can't rate it.";
   if (message.includes("profiles_handle") || message.includes("database error saving new user")) {
     return "That username is taken or not allowed. Try another.";
   }

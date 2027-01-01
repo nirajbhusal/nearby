@@ -102,9 +102,16 @@ function matches(spot: Spot, filter: string): boolean {
   return spot.kinds.includes(filter);
 }
 
-/** Closest first. Pass `"all"` to list every destination. */
-export function spotsNear(bucket: Bucket, city: ExplorerCity, origin: { lat: number; lng: number }, filter = "all"): NearSpot[] {
-  return SPOTS.filter((spot) => spot.bucket === bucket && (city === "all" || spot.city === city) && matches(spot, filter))
+/** Closest first. Pass `"all"` to list every destination. `added` holds live places that people added. */
+export function spotsNear(
+  bucket: Bucket,
+  city: ExplorerCity,
+  origin: { lat: number; lng: number },
+  filter = "all",
+  added: Spot[] = [],
+): NearSpot[] {
+  return [...SPOTS, ...added]
+    .filter((spot) => spot.bucket === bucket && (city === "all" || spot.city === city) && matches(spot, filter))
     .map((spot) => ({ ...spot, distanceKm: haversineKm(origin.lat, origin.lng, spot.lat, spot.lng) }))
     .sort((a, b) => a.distanceKm - b.distanceKm || a.name.localeCompare(b.name));
 }
@@ -164,13 +171,13 @@ function fold(value: string): string {
 }
 
 /** Plain-words search over every bucket. Each word has to land somewhere on the place. */
-export function searchSpots(query: string, limit = 24): Spot[] {
+export function searchSpots(query: string, limit = 24, added: Spot[] = []): Spot[] {
   const words = fold(query)
     .split(/[^a-z0-9.']+/)
     .filter((word) => word.length > 1 && !FILLER.has(word));
   if (words.length === 0) return [];
   const scored: { spot: Spot; score: number }[] = [];
-  for (const spot of SPOTS) {
+  for (const spot of added.length ? [...SPOTS, ...added] : SPOTS) {
     const name = fold(spot.name);
     const place = fold(`${spot.area ?? ""} ${spot.city} ${cityInfo(spot.city).label}`);
     const about = fold(`${kindLabels(spot).join(" ")} ${spot.knownFor ?? ""} ${spot.perks.join(" ")} ${spot.line ?? ""} ${bucketInfo(spot.bucket).label}`);

@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/nepal/EmptyState";
 import { toHref } from "@/components/SiteLink";
 import { DeviceNote, Stars } from "@/components/community/parts";
 import { DestinationPicker } from "@/components/spots/DestinationPicker";
+import { useAddedSpots } from "@/lib/business/store";
 import { BEST_LISTS, bestList, rankList, type RankedPlace } from "@/lib/community/best";
 import { scorePlaces } from "@/lib/community/logic";
 import { useCommunity } from "@/lib/community/store";
@@ -23,7 +24,7 @@ export function BestScreen() {
   const list = bestList(params.get("list"));
   const cityParam = params.get("city");
   const city: CityId = isCityId(cityParam) ? cityParam : "kathmandu";
-  const { ranked, unrated } = rankList(list, city, scorePlaces(state));
+  const { ranked, unrated } = rankList(list, city, scorePlaces(state), useAddedSpots());
 
   function go(next: { list: string; city: CityId }) {
     const sp = new URLSearchParams();

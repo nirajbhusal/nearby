@@ -29,6 +29,7 @@ const TITLES: [href: string, title: string][] = [
   ["/profile", "You"],
   ["/about", "About"],
   ["/privacy", "Privacy"],
+  ["/business", "Run a place?"],
   ["/happening", "Event"],
 ];
 

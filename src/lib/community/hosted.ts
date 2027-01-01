@@ -57,7 +57,7 @@ function fail<T>(error: unknown, fallback: string): Result<T> {
 let clientPromise: Promise<SupabaseClient> | null = null;
 
 /** The Supabase library is loaded only when shared accounts are switched on. */
-function getClient(): Promise<SupabaseClient> {
+export function getClient(): Promise<SupabaseClient> {
   if (!clientPromise) {
     clientPromise = import("@supabase/supabase-js")
       .then(({ createClient }) =>

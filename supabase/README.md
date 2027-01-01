@@ -20,6 +20,23 @@ reviews and likes. Photos and videos are not part of it.
    - `NEXT_PUBLIC_SUPABASE_KEY`: the publishable key (in older projects, the `anon` key)
 6. Publish the site again. The build prints whether the backend is on.
 
+## Switch on business listings
+
+This adds "add a place", "claim a place" and the verified badge. Do it after the steps above.
+
+1. In the SQL editor, paste all of `business.sql` and run it once.
+2. Sign up on the site with the account that will check claims.
+3. Make that account a reviewer. In the SQL editor, run this with its username:
+   `insert into public.reviewers select id from public.profiles where handle = 'your_username';`
+4. Open `/business/` on the site while logged in. New places and claims show under "Waiting for you".
+
+How a claim is checked: the person who sends it sees a six digit code. A reviewer calls the
+number on the place's own sign, website or page, never the number typed into the claim, and
+asks for the code. When it matches, the reviewer taps "Code matched" and the badge goes up.
+
+To add another reviewer, run step 3 with their username. To remove one, delete their row in `reviewers`.
+To take a badge down, delete the claim's row in `business_claims`. The badge goes with it.
+
 Use the publishable key only. It is meant to be public, and the rules in `schema.sql` decide
 what it can read and write. Never put the secret key (or the `service_role` key) in a variable,
 a file or a message: the build stops if it sees one.
@@ -29,12 +46,19 @@ a file or a message: the build stops if it sees one.
 - Anyone can read profiles (name, username, area, colour), posts, reviews and likes.
 - A signed-in person can add posts, reviews, likes and reports as themselves only,
   edit their own review and profile, and delete their own posts, reviews and likes.
+- Added places are hidden until a reviewer puts them live. Who sent one is not shown.
+- Claims, with the name, phone number, proof and code, are read only by their sender and the reviewers.
+  Turning a claim down wipes the name, phone number and proof.
+- One verified owner per place. The owner can change its hours, phone, website and Instagram, and cannot rate it.
+- At most 5 added places and 5 claims a day per person.
 - At most 5 posts in 10 minutes per person, and no exact repeats in that time.
 - Reports can be read only by the project owner, in the Supabase table editor (`reports`).
   To remove a post or review, delete its row there.
 
 ## Not built yet
 
+- Telling people by email when a claim is answered. They see it on `/business/`.
+- Editing a place someone added, before or after it goes live. Turn it down and ask for it again, or change its row.
 - "Forgot password" (needs an email sender).
 - Deleting an account from inside the app. The owner can delete a user in Authentication, Users,
   which also removes that person's profile, posts, reviews and likes.
@@ -42,5 +66,6 @@ a file or a message: the build stops if it sees one.
 
 ## Checks
 
+- `npx tsx scripts/check-business.ts` runs adding, claiming and verifying against a stand-in, with no network.
 - `npx tsx scripts/check-hosted.ts` runs every action against a stand-in server, with no network.
 - To switch back to device-only, remove the two repository variables and publish again.

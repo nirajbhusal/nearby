@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ThumbsUp, Trash2 } from "lucide-react";
+import { Star, ThumbsUp, Trash2 } from "lucide-react";
 import { DeviceNote, JoinPrompt, MemberAvatar, ReportMenu, StarInput, Stars, useNow } from "@/components/community/parts";
 import { community } from "@/lib/community/backend";
 import {
@@ -16,6 +16,7 @@ import {
   timeAgo,
 } from "@/lib/community/logic";
 import { useCommunity } from "@/lib/community/store";
+import { useBusiness } from "@/lib/business/store";
 import type { Review, ReviewTag } from "@/lib/community/types";
 import type { Bucket } from "@/lib/spots/types";
 import { showToast } from "@/lib/toast";
@@ -31,11 +32,12 @@ export function PlaceReviews({ placeId, placeName, bucket, next }: { placeId: st
   const score = scorePlaces(state).get(placeId) ?? null;
   const mine = member ? (state.reviews.find((row) => row.placeId === placeId && row.authorId === member.id) ?? null) : null;
   const [editing, setEditing] = useState(false);
+  const runsIt = useBusiness().myClaims.some((claim) => claim.placeId === placeId && claim.status === "verified");
 
   return (
-    <section className="cm-reviews" aria-labelledby={`reviews-${placeId}`}>
+    <section id="reviews" className="cm-reviews" aria-labelledby={`reviews-${placeId}`}>
       <div className="cm-reviews-head">
-        <h3 id={`reviews-${placeId}`}>The verdict</h3>
+        <h3 id={`reviews-${placeId}`}>Ratings and reviews</h3>
         {score?.average != null ? (
           <p className="cm-score">
             <Stars value={score.average} />
@@ -53,7 +55,7 @@ export function PlaceReviews({ placeId, placeName, bucket, next }: { placeId: st
 
       {!member ? <JoinPrompt action="rate this place" next={next} /> : null}
 
-      {member && (!mine || editing) ? (
+      {member && !runsIt && (!mine || editing) ? (
         <ReviewForm
           key={mine?.id ?? "new"}
           placeId={placeId}
@@ -136,6 +138,25 @@ export function PlaceReviews({ placeId, placeName, bucket, next }: { placeId: st
       ) : null}
       <DeviceNote />
     </section>
+  );
+}
+
+/** Near the top of a place: its rating, and one tap to add yours. */
+export function RateLine({ placeId }: { placeId: string }) {
+  const score = scorePlaces(useCommunity()).get(placeId) ?? null;
+  return (
+    <span className="rate-line">
+      {score?.average != null ? (
+        <>
+          <Stars value={score.average} size={16} />
+          <strong className="tabular">{score.average.toFixed(1)}</strong>
+        </>
+      ) : null}
+      <button type="button" className="chip" onClick={() => document.getElementById("reviews")?.scrollIntoView({ block: "start", behavior: "smooth" })}>
+        <Star size={16} strokeWidth={2.2} aria-hidden />
+        Rate and review
+      </button>
+    </span>
   );
 }
 

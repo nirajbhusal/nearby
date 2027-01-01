@@ -14,6 +14,7 @@ import { NewYearCheer } from "@/components/home/NewYear";
 import { IntroSplash } from "@/components/motion/IntroSplash";
 import { ToastHost } from "@/components/motion/ToastHost";
 import { SettingsMenu, ThemeSync, ThemeToggle } from "@/components/ThemeToggle";
+import { startBusiness } from "@/lib/business/backend";
 import { community } from "@/lib/community/backend";
 import { profileInitial } from "@/lib/local-profile";
 import { useProfile } from "@/lib/profile-store";
@@ -96,7 +97,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   // Shared posts and accounts load once the page is up. Nothing runs while they are kept on the device.
   useEffect(() => {
-    const timer = window.setTimeout(() => community.start?.(), 0);
+    const timer = window.setTimeout(() => {
+      community.start?.();
+      startBusiness();
+    }, 0);
     return () => window.clearTimeout(timer);
   }, []);
 

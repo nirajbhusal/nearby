@@ -6,14 +6,19 @@ import { ArrowLeft, List, Map as MapIcon, Share } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { MapBoundary } from "@/components/MapBoundary";
 import { SaveButton } from "@/components/SaveButton";
-import { PlaceReviews } from "@/components/community/PlaceReviews";
+import { PlaceReviews, RateLine } from "@/components/community/PlaceReviews";
+import { VerifiedMark } from "@/components/business/VerifiedMark";
 import { HappeningList } from "@/components/home/Happenings";
 import { DirectionsLink, googleMapsSearch } from "@/components/nepal/NavigateLinks";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { Peek, PeekEmpty, PeekLoading } from "@/components/peek/Peek";
 import { DestinationPicker } from "@/components/spots/DestinationPicker";
 import { SpotFlyer } from "@/components/spots/Flyer";
 import { SpotList, savedRecord, spotDistance } from "@/components/spots/SpotList";
 import type { MapFrame } from "@/components/spots/SpotMap";
+import { BUSINESS_ON } from "@/lib/business/backend";
+import { canClaim, isAdded, withOwnerDetails } from "@/lib/business/logic";
+import { useAddedSpots, useVerified } from "@/lib/business/store";
 import { haversineKm } from "@/lib/geo";
 import { shareOrCopy } from "@/lib/item-link";
 import { homeCityId, type DistanceUnit } from "@/lib/local-profile";
@@ -23,7 +28,7 @@ import { useProfile, useUnits } from "@/lib/profile-store";
 import { bucketInfo, cityInfo, countNoun } from "@/lib/spots/buckets";
 import { kindLabels, kmToNearestCity, nearestCity, spotById, spotsNear } from "@/lib/spots/data";
 import { readExplorerState, spotHref, writeExplorerSearch, type ExplorerState, type SheetSnap } from "@/lib/spots/query";
-import type { Bucket, ExplorerCity, NearSpot } from "@/lib/spots/types";
+import type { Bucket, ExplorerCity, NearSpot, Spot } from "@/lib/spots/types";
 import { playSound } from "@/lib/sound";
 import { showToast } from "@/lib/toast";
 
@@ -58,10 +63,10 @@ function frameFor(spots: NearSpot[], scope: "nearby" | "all", city: { lat: numbe
 }
 
 /** The bucket's places in one city, all of them and the filtered ones, closest first. */
-function useSpotsNear(bucket: Bucket, city: ExplorerCity, lat: number, lng: number, filter: string) {
+function useSpotsNear(bucket: Bucket, city: ExplorerCity, lat: number, lng: number, filter: string, added: Spot[]) {
   const origin = useMemo(() => ({ lat, lng }), [lat, lng]);
-  const everything = useMemo(() => spotsNear(bucket, city, origin), [bucket, city, origin]);
-  const spots = useMemo(() => spotsNear(bucket, city, origin, filter), [bucket, city, origin, filter]);
+  const everything = useMemo(() => spotsNear(bucket, city, origin, "all", added), [bucket, city, origin, added]);
+  const spots = useMemo(() => spotsNear(bucket, city, origin, filter, added), [bucket, city, origin, filter, added]);
   return { origin, everything, spots };
 }
 
@@ -77,13 +82,14 @@ export function SpotExplorer({ bucket }: { bucket: Bucket }) {
   const scope = effectiveMapScope(searchParams.has("scope"), state.scope, savedScope);
   const desktop = useSyncExternalStore(subscribeDesktop, () => window.matchMedia("(min-width: 1024px)").matches, () => false);
 
-  const picked = spotById(state.id);
+  const added = useAddedSpots();
+  const picked = spotById(state.id) ?? added.find((spot) => spot.id === state.id) ?? null;
   const selected = picked?.bucket === bucket ? picked : null;
   const cityId = selected?.city ?? state.city ?? homeCityId(profile);
   const city = cityInfo(cityId);
   const originLat = state.lat ?? city.lat;
   const originLng = state.lng ?? city.lng;
-  const { origin, everything, spots } = useSpotsNear(bucket, cityId, originLat, originLng, state.filter);
+  const { origin, everything, spots } = useSpotsNear(bucket, cityId, originLat, originLng, state.filter, added);
   const selectedSpot: NearSpot | null = selected
     ? { ...selected, distanceKm: haversineKm(origin.lat, origin.lng, selected.lat, selected.lng) }
     : null;
@@ -212,7 +218,7 @@ export function SpotExplorer({ bucket }: { bucket: Bucket }) {
     <div className="chip-row" role="group" aria-label={`Kinds of ${info.title.toLowerCase()}`}>
       {[{ id: "all", label: "All" }, ...info.filters].map((item) => {
         const on = state.filter === item.id;
-        const count = item.id === "all" ? everything.length : spotsNear(bucket, cityId, origin, item.id).length;
+        const count = item.id === "all" ? everything.length : spotsNear(bucket, cityId, origin, item.id, added).length;
         if (count === 0 && !on) return null;
         return (
           <button key={item.id} type="button" className="chip" aria-pressed={on} onClick={() => replace({ filter: item.id, id: null })}>
@@ -233,6 +239,11 @@ export function SpotExplorer({ bucket }: { bucket: Bucket }) {
       ) : (
         <SpotList spots={spots} unit={unit} selectedId={state.id} onSelect={open} />
       )}
+      {BUSINESS_ON ? (
+        <p className="biz-ask">
+          Know a good one we missed? <Link href="/business?add=1">Add a place</Link>
+        </p>
+      ) : null}
       <MapCredit />
     </>
   );
@@ -350,7 +361,9 @@ function siteLabel(url: string): string {
   }
 }
 
-function SpotDetail({ spot, unit, backLabel, onBack }: { spot: NearSpot; unit: DistanceUnit; backLabel: string; onBack: () => void }) {
+function SpotDetail({ spot: listed, unit, backLabel, onBack }: { spot: NearSpot; unit: DistanceUnit; backLabel: string; onBack: () => void }) {
+  const verified = useVerified().get(listed.id) ?? null;
+  const spot = withOwnerDetails(listed, verified);
   const saved = savedRecord(spot);
   const phone = spot.phone?.split(";")[0].trim() ?? null;
   const call = phoneHref(phone);
@@ -373,10 +386,12 @@ function SpotDetail({ spot, unit, backLabel, onBack }: { spot: NearSpot; unit: D
         <div>
           <h2 className="shout">{spot.name}</h2>
           <p>{[spot.area, spotDistance(spot, unit)].filter(Boolean).join(" · ")}</p>
+          <RateLine placeId={spot.id} />
         </div>
       </div>
       {spot.line ? <p className="spot-say">{spot.line}</p> : null}
       <p className="tag-row">
+        {verified ? <VerifiedMark label /> : null}
         {[...kindLabels(spot), ...spot.perks].map((label) => (
           <span className="tag" key={label}>
             {label}
@@ -441,8 +456,13 @@ function SpotDetail({ spot, unit, backLabel, onBack }: { spot: NearSpot; unit: D
           </dd>
         </div>
       </dl>
-      {spot.approx && !isArea ? <p className="fine">The pin marks the neighbourhood, not the front door.</p> : null}
+      {spot.approx && !isArea ? <p className="fine">The pin marks the {isAdded(spot.id) ? "town" : "neighbourhood"}, not the front door.</p> : null}
       <PlaceReviews placeId={spot.id} placeName={spot.name} bucket={spot.bucket} next={spotHref(spot)} />
+      {BUSINESS_ON && !verified && canClaim(spot) ? (
+        <p className="biz-ask">
+          Is this your place? <Link href={`/business?claim=${encodeURIComponent(spot.id)}`}>Claim it</Link>
+        </p>
+      ) : null}
       <MapCredit />
     </article>
   );

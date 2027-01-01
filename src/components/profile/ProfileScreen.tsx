@@ -1,13 +1,15 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { ChevronRight, Download, Info, Moon, Ruler, Share, Trash2, User, Volume2 } from "lucide-react";
+import { ChevronRight, Download, Info, Moon, Ruler, Share, Store, Trash2, User, Volume2 } from "lucide-react";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { CommunityCard } from "@/components/community/CommunityCard";
 import { useInstallOffer } from "@/components/InstallPrompt";
 import { PeekEmpty } from "@/components/peek/Peek";
 import { SpotFlyer } from "@/components/spots/Flyer";
 import { ThemeChoiceControl } from "@/components/ThemeToggle";
+import { BUSINESS_ON } from "@/lib/business/backend";
+import { useAddedSpots } from "@/lib/business/store";
 import { community } from "@/lib/community/backend";
 import { AVATAR_COLORS, homeCityId, profileInitial } from "@/lib/local-profile";
 import { clearLocalData, toggleSaved, useProfile, useSaved, useUnits, writeProfile, writeUnits } from "@/lib/profile-store";
@@ -91,6 +93,7 @@ export function ProfileScreen() {
 
 function Plans() {
   const saved = useSaved();
+  const added = useAddedSpots();
   return (
     <section id="saved" className="settings-group" aria-labelledby="profile-plans">
       <h2 id="profile-plans">Your plans</h2>
@@ -142,7 +145,7 @@ function Plans() {
             </h3>
             <div className="settings-list">
               {rows.map((item) => {
-                const spot = spotById(item.id);
+                const spot = spotById(item.id) ?? added.find((row) => row.id === item.id) ?? null;
                 return (
                   <div key={item.id} className="settings-row plan-row">
                     <Link href={item.href} className="spot-open">
@@ -239,6 +242,18 @@ function SettingsGroup() {
               <small>Tap Share, then Add to Home Screen</small>
             </span>
           </p>
+        ) : null}
+        {BUSINESS_ON ? (
+          <Link className="settings-row" href="/business">
+            <span className="settings-icon" aria-hidden>
+              <Store size={18} strokeWidth={2.2} />
+            </span>
+            <span className="settings-copy">
+              <strong>Run a place?</strong>
+              <small>Add it, claim it, get verified</small>
+            </span>
+            <ChevronRight size={18} strokeWidth={2.2} aria-hidden />
+          </Link>
         ) : null}
         <Link className="settings-row" href="/about">
           <span className="settings-icon" aria-hidden>

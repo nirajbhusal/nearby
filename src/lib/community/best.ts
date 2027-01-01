@@ -104,8 +104,9 @@ export function rankList(
   list: BestList,
   city: CityId,
   scores: Map<string, PlaceScore>,
+  added: Spot[] = [],
 ): { ranked: RankedPlace[]; unrated: RankedPlace[] } {
-  const pool = SPOTS.filter((place) => place.city === city && list.candidate(place));
+  const pool = [...SPOTS, ...added].filter((place) => place.city === city && list.candidate(place));
   const rows = pool.map((place) => ({ place, group: placeGroup(place), score: scores.get(place.id) ?? null }));
   const rated = rows
     .filter((row) => isRated(list, row.place, row.score))
