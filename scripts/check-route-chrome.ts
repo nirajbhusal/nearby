@@ -10,6 +10,8 @@ for (const [path, title, bucket] of [
   ["/live?city=pokhara", "Places to live", "live"],
   ["/play", "Fun activities", "play"],
   ["/feed", "The buzz", null],
+  ["/weekly", "On this week", null],
+  ["/nearby/weekly/?day=fri", "On this week", null],
   ["/best", "Top picks", null],
   ["/join", "Join in", null],
   ["/profile", "You", null],

@@ -14,6 +14,7 @@ const cases = [
   ["live/index.html", "Places to live", "Live"],
   ["play/index.html", "Fun activities", "Play"],
   ["feed/index.html", "The buzz", "Buzz"],
+  ["weekly/index.html", "On this week", null],
   ["best/index.html", "Top picks", null],
   ["join/index.html", "Join in", null],
   ["profile/index.html", "You", null],

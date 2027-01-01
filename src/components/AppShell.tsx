@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { CalendarHeart, House, KeyRound, MessageCircle, Music, PanelLeft, Search, Ticket, Trophy, User, Utensils } from "lucide-react";
+import { CalendarDays, CalendarHeart, House, KeyRound, MessageCircle, Music, PanelLeft, Search, Ticket, Trophy, User, Utensils } from "lucide-react";
 import { BrandLockup, BrandMark } from "@/components/brand/Logo";
 import { InstallBridge } from "@/components/InstallPrompt";
 import { AvatarFace } from "@/components/ProfileAvatar";
@@ -38,7 +38,10 @@ const MAIN = [
   { href: "/feed", label: "The buzz", short: "Buzz", icon: MessageCircle, bucket: undefined },
 ];
 
-const SOCIAL = [{ href: "/best", label: "Top picks", icon: Trophy }];
+const SOCIAL = [
+  { href: "/weekly", label: "On this week", icon: CalendarDays },
+  { href: "/best", label: "Top picks", icon: Trophy },
+];
 
 function subscribeLocation(onStoreChange: () => void) {
   window.addEventListener("popstate", onStoreChange);

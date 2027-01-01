@@ -24,6 +24,7 @@ export function routeBucket(pathname: string): Bucket | null {
 
 const TITLES: [href: string, title: string][] = [
   ["/feed", "The buzz"],
+  ["/weekly", "On this week"],
   ["/best", "Top picks"],
   ["/join", "Join in"],
   ["/profile", "You"],
