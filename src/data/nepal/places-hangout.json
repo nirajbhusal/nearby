@@ -1406,6 +1406,578 @@
    "website": null,
    "phone": null,
    "line": null
+  },
+  {
+   "id": "w913456563",
+   "name": "Narayani River Park",
+   "kinds": [
+    "park",
+    "sunset"
+   ],
+   "city": "chitwan",
+   "area": "Narayangadh",
+   "lat": 27.699569,
+   "lng": 84.422005,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Green stop for a sunset walk along the Narayani riverbank."
+  },
+  {
+   "id": "w235776262",
+   "name": "Hupra Chaur",
+   "kinds": [
+    "park"
+   ],
+   "city": "hetauda",
+   "area": "Hetauda",
+   "lat": 27.42311,
+   "lng": 85.033523,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Open recreation ground in town."
+  },
+  {
+   "id": "w626437539",
+   "name": "Shahid Smarak",
+   "kinds": [
+    "park"
+   ],
+   "city": "hetauda",
+   "area": "Hetauda",
+   "lat": 27.442898,
+   "lng": 84.999831,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Memorial park with a museum on Makwanpur's ethnic groups."
+  },
+  {
+   "id": "w837564073",
+   "name": "Pushpa Lal Park",
+   "kinds": [
+    "park"
+   ],
+   "city": "hetauda",
+   "area": "Hetauda",
+   "lat": 27.427877,
+   "lng": 85.038755,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n4995245165",
+   "name": "Daman View Tower",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "hetauda",
+   "area": "Daman",
+   "lat": 27.610531,
+   "lng": 85.093848,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Up in Daman for the long Himalayan panorama."
+  },
+  {
+   "id": "n8425615124",
+   "name": "Simbhanjyang Pass",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "hetauda",
+   "area": "Simbhanjyang",
+   "lat": 27.591684,
+   "lng": 85.085376,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Mountain pass at 2,504 m, just south of Daman."
+  },
+  {
+   "id": "w510529012",
+   "name": "Mountain Botanical Garden, Daman",
+   "kinds": [
+    "park"
+   ],
+   "city": "hetauda",
+   "area": "Daman",
+   "lat": 27.608577,
+   "lng": 85.093644,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Mountain garden a short walk south of the view tower."
+  },
+  {
+   "id": "w58427059",
+   "name": "Na:pukhu",
+   "kinds": [
+    "park"
+   ],
+   "city": "kathmandu",
+   "area": "Bhaktapur",
+   "lat": 27.67286,
+   "lng": 85.423575,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Town pond, a short walk west of the Durbar Square."
+  },
+  {
+   "id": "n6333301847",
+   "name": "Chandragiri Hill",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "kathmandu",
+   "area": "Chandragiri",
+   "lat": 27.666,
+   "lng": 85.2054,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "A 2,551 m hilltop above Matatirtha."
+  },
+  {
+   "id": "n316997699",
+   "name": "Poon Hill",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "annapurna",
+   "area": "Ghorepani",
+   "lat": 28.400043,
+   "lng": 83.68954,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Annapurna and Dhaulagiri in one view from 3,190 m."
+  },
+  {
+   "id": "w485312788",
+   "name": "Begnas Rupa View Tower",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "pokhara",
+   "area": "Begnas",
+   "lat": 28.166589,
+   "lng": 84.116779,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Lookout tower on the ridge between two lakes."
+  },
+  {
+   "id": "n6176110788",
+   "name": "Pandeli Park",
+   "kinds": [
+    "sunset",
+    "park"
+   ],
+   "city": "pokhara",
+   "area": "Below Sarangkot",
+   "lat": 28.23834,
+   "lng": 83.940346,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Viewpoint on the slope above the lake's north shore."
+  },
+  {
+   "id": "n10845829026",
+   "name": "Dipang Lake Picnic Site",
+   "kinds": [
+    "park"
+   ],
+   "city": "pokhara",
+   "area": "Dipang Lake",
+   "lat": 28.177741,
+   "lng": 84.070922,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Picnic ground by a small lake, short of Begnas."
+  },
+  {
+   "id": "n5491473586",
+   "name": "Duna Tapari",
+   "kinds": [
+    "park"
+   ],
+   "city": "pokhara",
+   "area": "Khapaudi",
+   "lat": 28.22706,
+   "lng": 83.941914,
+   "hours": "sunrise-sunset",
+   "website": null,
+   "phone": null,
+   "line": "Spot by the lake on the north shore, open sunrise to sunset."
+  },
+  {
+   "id": "n3487183796",
+   "name": "Kurintar Garden",
+   "kinds": [
+    "park"
+   ],
+   "city": "gorkha",
+   "area": "Kurintar",
+   "lat": 27.8778,
+   "lng": 84.591129,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Garden beside the lower cable car station."
+  },
+  {
+   "id": "n12039492522",
+   "name": "Khusap Gumba",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "mustang",
+   "area": "Between Jomsom and Marpha",
+   "lat": 28.765397,
+   "lng": 83.707171,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Hilltop lookout at 2,956 m, just west of Dhumba Lake."
+  },
+  {
+   "id": "n4311715390",
+   "name": "Sitalpati",
+   "kinds": [
+    "park"
+   ],
+   "city": "tansen",
+   "area": "Tansen",
+   "lat": 27.868478,
+   "lng": 83.54563,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w965974251",
+   "name": "Sahid Lakhan Thapa Park",
+   "kinds": [
+    "park"
+   ],
+   "city": "tansen",
+   "area": "Tundikhel, Tansen",
+   "lat": 27.865198,
+   "lng": 83.547793,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Small park by the Tundikhel ground."
+  },
+  {
+   "id": "n5822676159",
+   "name": "Purple Haze Lodge & Bar",
+   "kinds": [
+    "bar"
+   ],
+   "city": "dang",
+   "area": "Ghorahi",
+   "lat": 28.039685,
+   "lng": 82.482912,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n12193636601",
+   "name": "Khartung Viewpoint",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "tansen",
+   "area": "Khartung, west of Tansen",
+   "lat": 27.893625,
+   "lng": 83.499529,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Hilltop viewpoint a few kilometres out of town."
+  },
+  {
+   "id": "w806469680",
+   "name": "Rapti Peace Park",
+   "kinds": [
+    "park"
+   ],
+   "city": "dang",
+   "area": "Tulsipur",
+   "lat": 28.145416,
+   "lng": 82.317297,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Park and picnic ground at the edge of Tulsipur."
+  },
+  {
+   "id": "n9800662620",
+   "name": "Roof Top Bar and Cafe",
+   "kinds": [
+    "bar"
+   ],
+   "city": "dang",
+   "area": "Tulsipur",
+   "lat": 28.133352,
+   "lng": 82.283857,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n5377960184",
+   "name": "D Edge Restaurant and Bar",
+   "kinds": [
+    "bar"
+   ],
+   "city": "nepalgunj",
+   "area": "Airport road side, Nepalgunj",
+   "lat": 28.097632,
+   "lng": 81.661749,
+   "hours": null,
+   "website": null,
+   "phone": "9851008199",
+   "line": null
+  },
+  {
+   "id": "w227879471",
+   "name": "Rani Talau",
+   "kinds": [
+    "park"
+   ],
+   "city": "nepalgunj",
+   "area": "Nepalgunj",
+   "lat": 28.056309,
+   "lng": 81.62634,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Pond in the old part of town, with small temples around it."
+  },
+  {
+   "id": "n10235501347",
+   "name": "Butwal City Viewpoint",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "butwal",
+   "area": "Nuwakot, above Butwal",
+   "lat": 27.727075,
+   "lng": 83.455531,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Look down on the city from the Nuwakot hill, near the cable car."
+  },
+  {
+   "id": "n14074217306",
+   "name": "Tilottama Park",
+   "kinds": [
+    "park"
+   ],
+   "city": "butwal",
+   "area": "Tilottama, south of Butwal",
+   "lat": 27.643375,
+   "lng": 83.449978,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n10569359437",
+   "name": "View Tower",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "dharan",
+   "area": "Hile",
+   "lat": 27.03535,
+   "lng": 87.31374,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Tower above the bazaar, looking over ridges and valleys."
+  },
+  {
+   "id": "n9801445387",
+   "name": "Inside Cottage Restaurant & Bar",
+   "kinds": [
+    "bar"
+   ],
+   "city": "itahari",
+   "area": "Itahari",
+   "lat": 26.682747,
+   "lng": 87.272368,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n5224347823",
+   "name": "Everest View",
+   "kinds": [
+    "sunset"
+   ],
+   "city": "everest",
+   "area": "Syangboche",
+   "lat": 27.816914,
+   "lng": 86.723655,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Viewpoint right beside the Everest View Hotel."
+  },
+  {
+   "id": "w525778165",
+   "name": "Kanari Bal Udhyan",
+   "kinds": [
+    "park"
+   ],
+   "city": "dhangadhi",
+   "area": "Kanari",
+   "lat": 28.678308,
+   "lng": 80.671557,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w1201831881",
+   "name": "Bulbule Taal",
+   "kinds": [
+    "park"
+   ],
+   "city": "surkhet",
+   "area": "Birendranagar",
+   "lat": 28.580543,
+   "lng": 81.61994,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n13290100701",
+   "name": "The Waves Pub",
+   "kinds": [
+    "bar"
+   ],
+   "city": "everest",
+   "area": "Lukla",
+   "lat": 27.689838,
+   "lng": 86.729241,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "A bar in Lukla, a short walk from the gompa."
+  },
+  {
+   "id": "w249854445",
+   "name": "Mahendranagar Park",
+   "kinds": [
+    "park"
+   ],
+   "city": "dhangadhi",
+   "area": "Mahendranagar",
+   "lat": 28.962961,
+   "lng": 80.178227,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w343895319",
+   "name": "Zero Mile Park",
+   "kinds": [
+    "park"
+   ],
+   "city": "janakpur",
+   "area": "Zero Mile, Janakpur",
+   "lat": 26.723501,
+   "lng": 85.916475,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w1192827651",
+   "name": "Bhaktapur Durbar Square",
+   "kinds": [
+    "park"
+   ],
+   "city": "kathmandu",
+   "area": "Bhaktapur",
+   "lat": 27.672194,
+   "lng": 85.428104,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Old palace square of the Malla kings. Pick a step and watch the town go by."
+  },
+  {
+   "id": "w38605233",
+   "name": "Siddha Pokhari",
+   "kinds": [
+    "park"
+   ],
+   "city": "kathmandu",
+   "area": "Bhaktapur",
+   "lat": 27.671933,
+   "lng": 85.420419,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Big old pond at the edge of Bhaktapur, made for an evening lap."
+  },
+  {
+   "id": "n1390372808",
+   "name": "Namaste Pub and Lounge",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.714171,
+   "lng": 85.311409,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Pub and lounge steps from Thamel Chowk."
+  },
+  {
+   "id": "n8699923409",
+   "name": "Guitar Lounge and Bar",
+   "kinds": [
+    "bar"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.714416,
+   "lng": 85.311725,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
   }
  ]
 }

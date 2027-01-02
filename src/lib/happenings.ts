@@ -1,5 +1,6 @@
 import festivals from "@/data/nepal/festivals.json";
 import { ktmDay } from "@/lib/nepal/format";
+import { CITIES } from "@/lib/spots/buckets";
 
 export type Happening = {
   id: string;
@@ -90,14 +91,56 @@ export function happeningInCity(item: Happening, city: string | undefined): bool
   return Boolean(item.also?.includes(city));
 }
 
+function lengthInDays(item: Happening): number {
+  return Math.round((Date.parse(item.end) - Date.parse(item.start)) / 86_400_000);
+}
+
 /** What is on today, and what is next, by the local date. Past events drop off on their own. */
 export function happeningsAt(now: Date): { on: Happening[]; next: Happening[] } {
   const today = ktmDay(now);
   const rows = [...HAPPENINGS].sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
   return {
-    on: rows.filter((item) => item.start <= today && today <= item.end),
+    // Festivals the whole country keeps come first, then the short ones, so a month-long fair does not hide today's big day.
+    on: rows
+      .filter((item) => item.start <= today && today <= item.end)
+      .sort((a, b) => Number(b.city === "all") - Number(a.city === "all") || lengthInDays(a) - lengthInDays(b)),
     next: rows.filter((item) => item.start > today),
   };
+}
+
+const LONG_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** Coming events under the month they start in, soonest first. */
+export function byMonth(items: Happening[]): { id: string; label: string; items: Happening[] }[] {
+  const months: { id: string; label: string; items: Happening[] }[] = [];
+  for (const item of items) {
+    const id = item.start.slice(0, 7);
+    const last = months[months.length - 1];
+    if (last?.id === id) last.items.push(item);
+    else months.push({ id, label: `${LONG_MONTHS[Number(id.slice(5)) - 1]} ${id.slice(0, 4)}`, items: [item] });
+  }
+  return months;
+}
+
+/** Destinations with something of their own still to come. */
+export function happeningCities(now: Date): typeof CITIES {
+  const today = ktmDay(now);
+  const live = HAPPENINGS.filter((item) => item.end >= today);
+  return CITIES.filter((city) => live.some((item) => item.city === city.id || item.also?.includes(city.id)));
+}
+
+/** Plain-words search over the events that are not over yet. */
+export function searchHappenings(query: string, now: Date, limit = 5): Happening[] {
+  const words = query.toLowerCase().split(/[^a-z0-9]+/).filter((word) => word.length > 2);
+  if (words.length === 0) return [];
+  const { on, next } = happeningsAt(now);
+  return [...on, ...next]
+    .filter((item) => {
+      const city = CITIES.find((row) => row.id === item.city)?.label ?? "";
+      const about = `${item.name} ${item.where} ${city}`.toLowerCase();
+      return words.every((word) => about.includes(word));
+    })
+    .slice(0, limit);
 }
 
 export function daysUntil(item: Happening, now: Date): number {

@@ -1,5 +1,36 @@
 [
   {
+    "id": "kanchanpur-tourism-festival-2027",
+    "name": "Kanchanpur Tourism Festival",
+    "start": "2026-12-23",
+    "end": "2027-01-03",
+    "city": "dhangadhi",
+    "where": "Mahendranagar Open Stage, Bhimdatta, Kanchanpur",
+    "line": "Nearly 200 stalls and a Tharu village, out in Shuklaphanta country.",
+    "certain": true,
+    "facts": [
+      "17th edition.",
+      "Includes displays on the wildlife of Shuklaphanta National Park."
+    ],
+    "source": "https://www.janasarokarpost.com/news-details/19739/2026-12-23"
+  },
+  {
+    "id": "nepalgunj-mahamela-2027",
+    "name": "Nepalgunj Agriculture, Tourism and Culture Fair",
+    "start": "2026-12-23",
+    "end": "2027-01-05",
+    "city": "nepalgunj",
+    "where": "Festival ground, Nepalgunj, Banke",
+    "line": "Folk dress, village food and a show every night. Nepalgunj keeps the fair running into January.",
+    "certain": true,
+    "facts": [
+      "Has a Tharu village with Tharu food and customs.",
+      "Daily music by local and national artists.",
+      "This is the first edition."
+    ],
+    "source": "https://www.gorkhapatraonline.com/news/233767"
+  },
+  {
     "id": "pokhara-street-festival-2027",
     "name": "Pokhara Street Festival",
     "start": "2026-12-28",
@@ -53,6 +84,21 @@
     "source": "https://nepalitimes.com/about-town/archive/2027-01-01"
   },
   {
+    "id": "dang-magh-festival-2027",
+    "name": "Magh Cultural and Tharu Food Festival",
+    "start": "2027-01-02",
+    "end": "2027-01-03",
+    "city": "dang",
+    "where": "Ghorahi, Dang",
+    "line": "Dancers from 151 villages and a lot of Tharu food. Maghi warms up early in Ghorahi.",
+    "certain": true,
+    "facts": [
+      "A group Maghauta dance with 151 villages is the headline act.",
+      "Tharu dishes, crafts, jewellery and books on sale."
+    ],
+    "source": "https://www.gorkhapatraonline.com/news/234527"
+  },
+  {
     "id": "ilam-literature-festival-2027",
     "name": "Ilam Literature Festival",
     "start": "2027-01-08",
@@ -71,6 +117,66 @@
     "source": "https://icn.news/culture/sixth-ilam-literature-festival-january-2027"
   },
   {
+    "id": "gorkha-trade-tourism-fair-2027",
+    "name": "Gorkha Agriculture, Tourism and Trade Fair",
+    "start": "2027-01-08",
+    "end": "2027-01-19",
+    "city": "gorkha",
+    "where": "Harmatari sports ground, Gorkha Municipality-6",
+    "line": "Farm stalls, local products and hill-town bargains. A good excuse for a Gorkha weekend.",
+    "certain": true,
+    "facts": [
+      "Fourth edition, run by the Gorkha Chamber of Commerce."
+    ],
+    "source": "https://kantipurpati.com/breaking_1/10379/"
+  },
+  {
+    "id": "sudurpashchim-provincial-mahotsav-2027",
+    "name": "Sudurpashchim Provincial Mahotsav",
+    "start": "2027-01-08",
+    "end": "2027-01-22",
+    "city": "dhangadhi",
+    "where": "Suraksha Mahila Community Forest ground, Attariya, Kailali",
+    "line": "Deuda dance, Tharu culture, local food and a talent show. The far west puts on two weeks of it.",
+    "certain": true,
+    "facts": [
+      "About 150 stalls plus a fair and children's park.",
+      "Entry NPR 100, students NPR 50 with ID.",
+      "Back after a two-year gap."
+    ],
+    "source": "https://attariyaonline.com/146337/"
+  },
+  {
+    "id": "syangja-street-festival-2027",
+    "name": "Syangja Street Festival",
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "city": "syangja",
+    "where": "Putalibazar, Syangja",
+    "line": "Syangja throws its very first street festival, and Kuma Sagar & The Khwopa bring the songs.",
+    "certain": false,
+    "facts": [
+      "First edition."
+    ],
+    "source": "https://katajaam.com/events/live-music"
+  },
+  {
+    "id": "chitwan-mahotsav-2027",
+    "name": "Chitwan Mahotsav",
+    "start": "2027-01-09",
+    "end": "2027-01-23",
+    "city": "chitwan",
+    "where": "Narayani Exhibition Ground, Narayani river bank, Bharatpur",
+    "line": "Hundreds of stalls, rides and music by the Narayani. Chitwan's big one comes round every two years.",
+    "certain": true,
+    "facts": [
+      "16th edition; the fair is held every two years.",
+      "Over 500 stalls listed, with a food festival, stage shows and a children's park.",
+      "Listed tickets: adults NPR 100, students NPR 70."
+    ],
+    "source": "https://hamrogantabya.com/event-chitawan-chitwan-mahotsav-2083.html"
+  },
+  {
     "id": "pramod-kharel-dharan-2027",
     "name": "Pramod Kharel live in Dharan",
     "start": "2027-01-10",
@@ -86,6 +192,64 @@
       "The bill also names Trishna Gurung and The Collab."
     ],
     "source": "https://katajaam.com/events/nepal"
+  },
+  {
+    "id": "pokhara-mahotsav-2027",
+    "name": "Pokhara Mahotsav",
+    "start": "2027-01-13",
+    "end": "2027-01-25",
+    "city": "pokhara",
+    "where": "Amar Singh Secondary School ground, Pokhara",
+    "line": "Stalls by day, concerts after dark. Pokhara's winter fair runs for almost two weeks.",
+    "certain": true,
+    "facts": [
+      "15th edition, about 250 stalls.",
+      "Run by United Club Pokhara.",
+      "Listed tickets: NPR 100, students NPR 80; evenings from NPR 300."
+    ],
+    "source": "https://hamrogantabya.com/event-kaski-pokhara-mahotsav-2027.html"
+  },
+  {
+    "id": "arjundhara-music-fest-2027",
+    "name": "Arjundhara Music Fest",
+    "start": "2027-01-15",
+    "end": "2027-01-15",
+    "city": "jhapa",
+    "where": "Arjundhara-7, Jhapa",
+    "line": "Kandara and Dong on one bill in Jhapa. Wear shoes you can jump in.",
+    "certain": false,
+    "facts": [
+      "Starts at 4 pm.",
+      "Kandara and Dong, with Kairo Band."
+    ],
+    "source": "https://katajaam.com/events/live-music"
+  },
+  {
+    "id": "glory-fest-sauraha-2027",
+    "name": "Glory Fest Sauraha",
+    "start": "2027-01-15",
+    "end": "2027-01-15",
+    "city": "chitwan",
+    "where": "Sauraha City Hall",
+    "line": "A Maghe Sankranti morning of live music in Sauraha.",
+    "certain": true,
+    "lat": 27.5785,
+    "lng": 84.4945,
+    "facts": [
+      "Listed for 15 January from 8am, with Bridge Music."
+    ],
+    "source": "https://katajaam.com/events/nepal"
+  },
+  {
+    "id": "kamalamai-mela-2027",
+    "name": "Kamalamai Maghe Sankranti Mela",
+    "start": "2027-01-15",
+    "end": "2027-01-15",
+    "city": "sindhuli",
+    "where": "Kamalamai, Sindhuli",
+    "line": "Sindhuli heads to Kamalamai for its Maghe Sankranti fair. Go early, it's a one-day thing.",
+    "certain": true,
+    "source": "https://batosathi.com/events"
   },
   {
     "id": "maghe-sankranti-2027",
@@ -106,20 +270,15 @@
     "source": "https://nepal-tourism.com/blog/maghe-sankranti-nepal"
   },
   {
-    "id": "glory-fest-sauraha-2027",
-    "name": "Glory Fest Sauraha",
+    "id": "panauti-makar-mela-2027",
+    "name": "Panauti Makar Mela",
     "start": "2027-01-15",
     "end": "2027-01-15",
-    "city": "chitwan",
-    "where": "Sauraha City Hall",
-    "line": "A Maghe Sankranti morning of live music in Sauraha.",
-    "certain": true,
-    "lat": 27.5785,
-    "lng": 84.4945,
-    "facts": [
-      "Listed for 15 January from 8am, with Bridge Music."
-    ],
-    "source": "https://katajaam.com/events/nepal"
+    "city": "dhulikhel",
+    "where": "Panauti, Kavre",
+    "line": "Panauti's own Maghe Sankranti fair. Old town, cold river, warm crowd.",
+    "certain": false,
+    "source": "https://batosathi.com/events"
   },
   {
     "id": "swar-biratnagar-2027",
@@ -137,6 +296,88 @@
       "Ticket price on the listing: NPR 300. Check the source before you go."
     ],
     "source": "https://katajaam.com/events/nepal"
+  },
+  {
+    "id": "yama-buddha-hologram-concert-2027",
+    "name": "Yama Buddha Hologram Concert",
+    "start": "2027-01-15",
+    "end": "2027-01-15",
+    "city": "kathmandu",
+    "where": "Sallaghari Ground, Bhaktapur",
+    "line": "The late rapper is back on stage, in light. Bring your lyrics and maybe a tissue.",
+    "certain": true,
+    "facts": [
+      "Starts at 4 pm.",
+      "Billed as the country's first public hologram concert.",
+      "Listed at NPR 700 on Khalti; one listing says online sales have closed."
+    ],
+    "source": "https://katajaam.com/events/J5cApzx8AvGb43gb0gKd"
+  },
+  {
+    "id": "maghi-2027",
+    "name": "Maghi in the Tharu villages",
+    "start": "2027-01-15",
+    "end": "2027-01-16",
+    "city": "dang",
+    "also": [
+      "bardiya",
+      "nepalgunj",
+      "dhangadhi"
+    ],
+    "where": "Tharu villages of Dang, Banke, Bardiya, Kailali and Kanchanpur",
+    "line": "New year, Tharu style: dhikri, fish, pork and Maghauta dancing for days. Say yes to seconds.",
+    "certain": true,
+    "facts": [
+      "Celebrations run four to five days from Maghe Sankranti.",
+      "Villages traditionally choose their headman and plan the year ahead.",
+      "Families living away come home for it."
+    ],
+    "source": "https://www.ratopati.com/story/614547/maghi-bustle-in-tharu-settlements-of-dang-two-day-festival-underway-in-ghorahi"
+  },
+  {
+    "id": "baglung-street-food-festival-2027",
+    "name": "Baglung Street Food and Culture Festival",
+    "start": "2027-01-15",
+    "end": "2027-01-17",
+    "city": "baglung",
+    "where": "Hallan Chowk to Summit Chowk, Baglung Bazaar",
+    "line": "Local plates, folk songs and ratyauli dancing right in the bazaar. Come hungry, leave humming.",
+    "certain": true,
+    "facts": [
+      "Folk performances and cultural floats every evening.",
+      "Contests in ratyauli, solo dance and solo singing."
+    ],
+    "source": "https://www.gorkhapatraonline.com/news/234005"
+  },
+  {
+    "id": "ridi-mela-2027",
+    "name": "Ridi Mela",
+    "start": "2027-01-15",
+    "end": "2027-01-17",
+    "city": "tansen",
+    "where": "Ridi (Ruru Kshetra), on the Kali Gandaki where Gulmi, Palpa and Syangja meet",
+    "line": "Three districts, one river and a holy dip in the cold. Ridi's Magh fair is worth the early alarm.",
+    "certain": false,
+    "facts": [
+      "Ridi is known for shaligram stones from the Kali Gandaki.",
+      "The Rishikesh temple and a three-way suspension bridge are both here."
+    ],
+    "source": "https://batosathi.com/events"
+  },
+  {
+    "id": "everest-womens-volleyball-league-2027",
+    "name": "Everest Women's Volleyball League, Season 3",
+    "start": "2027-01-15",
+    "end": "2027-01-24",
+    "city": "kathmandu",
+    "where": "Covered Hall, Dasharath Stadium, Tripureshwor",
+    "line": "Five teams, ten days, one very loud covered hall. Pick a side and lose your voice.",
+    "certain": true,
+    "facts": [
+      "Third edition.",
+      "Teams: Karnali Yashvis, Sudurpaschim Royal Warriors, Kathmandu Goldens, Lumbini Lavas and Pokhara Angels."
+    ],
+    "source": "https://english.onlinekhabar.com/everest-womens-volleyball-league-2.html"
   },
   {
     "id": "bardiya-rajapur-magh-mahotsav-2027",
@@ -157,6 +398,22 @@
     "source": "https://bhauratappa.com/archives/7603"
   },
   {
+    "id": "nepal-moto-assembly-2027",
+    "name": "Moto Assembly",
+    "start": "2027-01-16",
+    "end": "2027-01-16",
+    "city": "kathmandu",
+    "where": "Chobhar Ground, Kirtipur",
+    "line": "Hundreds of bikes, stunt shows, a tug of war and live bands. Hear it before you see it.",
+    "certain": true,
+    "facts": [
+      "Gates open at 11 am, main stage until 6:30 pm.",
+      "More than 400 riders are expected in the parade.",
+      "On stage: The Puzzle, Naina, Rockheads and Rachana Dahal."
+    ],
+    "source": "https://english.onlinekhabar.com/nepal-moto-assembly-2027-to-feature-parade-of-over-400-riders-in-chobhar.html"
+  },
+  {
     "id": "sabin-rai-butwal-2027",
     "name": "Sabin Rai live in Butwal",
     "start": "2027-01-16",
@@ -171,6 +428,20 @@
       "Listed for 16 January from 5pm."
     ],
     "source": "https://katajaam.com/events/nepal"
+  },
+  {
+    "id": "ramailo-surtal-hetauda-2027",
+    "name": "Ramailo Surtal Music Fest",
+    "start": "2027-01-17",
+    "end": "2027-01-17",
+    "city": "hetauda",
+    "where": "TCN Ground, Hetauda",
+    "line": "Pramod Kharel and Trishna Gurung in one evening. Hetauda wins this weekend.",
+    "certain": false,
+    "facts": [
+      "Starts at 4 pm."
+    ],
+    "source": "https://katajaam.com/events/live-music"
   },
   {
     "id": "pokhara-gold-cup-2027",
@@ -191,6 +462,47 @@
     "source": "https://english.khabarhub.com/2026/15/579383/"
   },
   {
+    "id": "vegan-food-festival-pokhara-2027",
+    "name": "Osho Upaban Vegan Food Festival",
+    "start": "2027-01-19",
+    "end": "2027-01-19",
+    "city": "pokhara",
+    "where": "Osho Upaban Spiritual Village, Pokhara",
+    "line": "Plates full of plants up at Osho Upaban. Meat lovers, be brave.",
+    "certain": false,
+    "source": "https://katajaam.com/events/food-festivals"
+  },
+  {
+    "id": "kitab-jatra-2027",
+    "name": "Kitab Jatra",
+    "start": "2027-01-21",
+    "end": "2027-01-22",
+    "city": "kathmandu",
+    "where": "Police Club, Bhrikutimandap",
+    "line": "Two days of books and the people who write them. Your reading pile is about to grow.",
+    "certain": false,
+    "facts": [
+      "Eighth edition."
+    ],
+    "source": "https://oazis.app/evenements/kitab-jatra-festival-8th-edition-at-nepal-police-club"
+  },
+  {
+    "id": "u19-womens-t20-world-cup-2027",
+    "name": "ICC Under-19 Women's T20 World Cup",
+    "start": "2027-01-21",
+    "end": "2027-01-28",
+    "city": "kathmandu",
+    "where": "TU Cricket Ground, Kirtipur, and Mulpani Cricket Ground",
+    "line": "A cricket World Cup in the valley. Go and roar for the home girls at Kirtipur.",
+    "certain": true,
+    "facts": [
+      "Shared with Bangladesh; the semi-finals and final are in Chattogram.",
+      "The home team meets Ireland on 22 January, India on 24 January and West Indies on 26 January at Kirtipur.",
+      "Sixteen teams take part."
+    ],
+    "source": "https://en.wikipedia.org/wiki/2027_Under-19_Women%27s_T20_World_Cup"
+  },
+  {
     "id": "bic-fiesta-bharatpur-2027",
     "name": "BIC Fiesta Bharatpur",
     "start": "2027-01-22",
@@ -208,6 +520,74 @@
     "source": "https://katajaam.com/events/nepal"
   },
   {
+    "id": "hetauda-trade-mahotsav-2027",
+    "name": "Hetauda Industrial Trade Mahotsav",
+    "start": "2027-01-22",
+    "end": "2027-02-06",
+    "city": "hetauda",
+    "where": "Rapti river bank, Hetauda",
+    "line": "About 350 stalls on the Rapti river bank, with music and crafts. Hetauda goes big for two weeks.",
+    "certain": true,
+    "facts": [
+      "11th edition, about 350 stalls.",
+      "Entry NPR 100, or NPR 80 with the discount."
+    ],
+    "source": "https://makwanpurkhabar.com/?p=7875"
+  },
+  {
+    "id": "swasthani-madhav-narayan-mela-2027",
+    "name": "Swasthani and Madhav Narayan Mela",
+    "start": "2027-01-22",
+    "end": "2027-02-20",
+    "city": "kathmandu",
+    "where": "Shali Nadi, Sankhu",
+    "line": "A month of fasting and sacred stories by the Shali river, out at Sankhu.",
+    "certain": true,
+    "source": "https://hamrogantabya.com/events.html"
+  },
+  {
+    "id": "budhanilkantha-winter-fest-2027",
+    "name": "Budhanilkantha Winter Fest",
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "city": "kathmandu",
+    "where": "Kapan Handball Ground",
+    "line": "Kapan warms up a cold January Saturday with a fest of its own.",
+    "certain": false,
+    "source": "https://katajaam.com/events/nepal"
+  },
+  {
+    "id": "patan-cultural-carnival-2027",
+    "name": "Patan Cultural Carnival",
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "city": "kathmandu",
+    "where": "Patan Durbar Square",
+    "line": "A free carnival in front of the prettiest square in town. Go early, stay for momo.",
+    "certain": false,
+    "facts": [
+      "Free.",
+      "Starts at 9 am.",
+      "Run by Rotaract Patan Heritage."
+    ],
+    "source": "https://katajaam.com/events/GsGzmZPAGWpDXCHeCYaF"
+  },
+  {
+    "id": "bhaktapur-international-trade-fair-2027",
+    "name": "Bhaktapur International Trade Fair",
+    "start": "2027-01-27",
+    "end": "2027-01-31",
+    "city": "kathmandu",
+    "where": "Sallaghari, Bhaktapur",
+    "line": "Five days of stalls at Sallaghari, free to walk in. The durbar square is right there too.",
+    "certain": false,
+    "facts": [
+      "Second edition.",
+      "Free entry."
+    ],
+    "source": "https://oazis.app/en/event/2nd-bhaktapur-international-trade-fair-2027-at-sallaghari"
+  },
+  {
     "id": "echoes-in-the-valley-2027",
     "name": "Echoes in the Valley",
     "start": "2027-01-29",
@@ -223,6 +603,63 @@
       "Check the source for the day-by-day programme."
     ],
     "source": "https://katajaam.com/events/nepal"
+  },
+  {
+    "id": "rampur-mahotsav-palpa-2027",
+    "name": "Rampur Mahotsav",
+    "start": "2027-02-03",
+    "end": "2027-02-15",
+    "city": "tansen",
+    "where": "Rampur, Palpa",
+    "line": "Farm shows, stalls and a national volleyball tournament. Palpa's Rampur keeps it busy.",
+    "certain": true,
+    "facts": [
+      "Fifth edition, over 13 days.",
+      "Local products get priority on the stalls."
+    ],
+    "source": "https://katuwalkhabar.com/2026/12/08/25377/"
+  },
+  {
+    "id": "locus-2027",
+    "name": "LOCUS National Technological Festival",
+    "start": "2027-02-04",
+    "end": "2027-02-04",
+    "city": "kathmandu",
+    "where": "Pulchowk Campus, Lalitpur",
+    "line": "Students, robots and big ideas at Pulchowk. Something will definitely beep.",
+    "certain": false,
+    "facts": [
+      "23rd edition."
+    ],
+    "source": "https://katajaam.com/events/nepal"
+  },
+  {
+    "id": "pokhara-national-trade-fair-2027",
+    "name": "National Industrial Trade Fair, Pokhara",
+    "start": "2027-02-04",
+    "end": "2027-02-14",
+    "city": "pokhara",
+    "where": "Pokhara Exhibition Centre, Naya Bazaar",
+    "line": "Ten days of trade stalls in Naya Bazaar. Go for one thing, come home with nine.",
+    "certain": true,
+    "facts": [
+      "35th edition, run by the Pokhara Chamber of Commerce and Industry."
+    ],
+    "source": "https://www.samadhannews.com/2026/12/06/155029/"
+  },
+  {
+    "id": "madhes-literature-festival-2027",
+    "name": "Madhes Literature Festival",
+    "start": "2027-02-05",
+    "end": "2027-02-07",
+    "city": "birgunj",
+    "where": "Birgunj",
+    "line": "Three days of Madhesi stories, language and art. Birgunj takes the microphone.",
+    "certain": true,
+    "facts": [
+      "Third edition; it runs every year."
+    ],
+    "source": "https://www.hamropatro.com/en/news/detail/1796577805478721930-magh-22-dekhi-viraganjama-madhes-sahity-mahotsav-hune"
   },
   {
     "id": "dharan-run-2027",
@@ -243,17 +680,6 @@
     "source": "https://www.niguro.com/news/dharan-run-777-nepal-marathon-challenge"
   },
   {
-    "id": "sonam-losar-2027",
-    "name": "Sonam Losar",
-    "start": "2027-02-07",
-    "end": "2027-02-07",
-    "city": "kathmandu",
-    "where": "Boudha and around the valley",
-    "line": "Tamang New Year. Music, dance and everyone in their best.",
-    "certain": true,
-    "source": "https://theglocalvillage.com/journal/nepal-festivals-2027"
-  },
-  {
     "id": "dharan-marathon-2027",
     "name": "Dharan marathon",
     "start": "2027-02-07",
@@ -269,6 +695,17 @@
       "Full and half marathon distances are offered."
     ],
     "source": "https://777nepalmarathon.com/"
+  },
+  {
+    "id": "sonam-losar-2027",
+    "name": "Sonam Losar",
+    "start": "2027-02-07",
+    "end": "2027-02-07",
+    "city": "kathmandu",
+    "where": "Boudha and around the valley",
+    "line": "Tamang New Year. Music, dance and everyone in their best.",
+    "certain": true,
+    "source": "https://theglocalvillage.com/journal/nepal-festivals-2027"
   },
   {
     "id": "janakpur-marathon-2027",
@@ -301,6 +738,17 @@
       "Listed for 9 February in Narayanghat."
     ],
     "source": "https://777nepalmarathon.com/"
+  },
+  {
+    "id": "saraswati-puja-2027",
+    "name": "Saraswati Puja and Basanta Panchami",
+    "start": "2027-02-11",
+    "end": "2027-02-11",
+    "city": "all",
+    "where": "Schools and Saraswati temples across the country",
+    "line": "Books get blessed, lessons begin and spring officially shows up.",
+    "certain": true,
+    "source": "https://pradhanlaw.com/publications/list-of-public-holidays-2083-202627"
   },
   {
     "id": "lumbini-marathon-2027",
@@ -352,6 +800,33 @@
     "source": "https://ngff.org.np/events/"
   },
   {
+    "id": "kupinde-mela-2027",
+    "name": "Kupinde Daha Mela",
+    "start": "2027-02-20",
+    "end": "2027-02-20",
+    "city": "salyan",
+    "where": "Kupinde lake, Salyan",
+    "line": "A winter fair at a lake in the Salyan hills.",
+    "certain": false,
+    "source": "https://batosathi.com/events"
+  },
+  {
+    "id": "armaan-malik-itahari-2027",
+    "name": "Armaan Malik Live",
+    "start": "2027-02-27",
+    "end": "2027-02-27",
+    "city": "itahari",
+    "where": "Itahari Stadium",
+    "line": "A Bollywood voice, a stadium and everyone in the east singing along.",
+    "certain": true,
+    "facts": [
+      "Starts at 4 pm.",
+      "Tickets listed from NPR 1,500 to NPR 7,000.",
+      "The Edge Band and Ekdev Limbu are also on the bill."
+    ],
+    "source": "https://katajaam.com/events/JczfIX0XbwopTQYjHN75"
+  },
+  {
     "id": "maha-shivaratri-2027",
     "name": "Maha Shivaratri",
     "start": "2027-03-06",
@@ -368,6 +843,22 @@
       "The army also parades at Tundikhel the same day."
     ],
     "source": "https://nepal-tourism.com/blog/maha-shivaratri-pashupatinath"
+  },
+  {
+    "id": "mithila-madhya-parikrama-2027",
+    "name": "Mithila Madhya Parikrama",
+    "start": "2027-03-08",
+    "end": "2027-03-22",
+    "city": "janakpur",
+    "where": "Kachuri village to Janaki Mandir, Janakpur",
+    "line": "Fifteen days on foot around old Mithila, ending in Janakpur just in time for Holi.",
+    "certain": false,
+    "facts": [
+      "The walk is about 128 km, with stops on both sides of the border.",
+      "Starts at Kachuri and finishes at Janaki Mandir.",
+      "On Holi, pilgrims also walk an 8 km loop inside Janakpur."
+    ],
+    "source": "https://en.wikipedia.org/wiki/Mithila_Madhya_Parikrama"
   },
   {
     "id": "gyalpo-losar-2027",
@@ -433,6 +924,52 @@
     "source": "https://www.lumbinipeacemarathon.com/blog/lumbini-peace-marathon-running-around-buddha-s-home-mon-22-march-2027"
   },
   {
+    "id": "nepal-international-film-festival-2027",
+    "name": "NIFF, the international film festival",
+    "start": "2027-03-25",
+    "end": "2027-03-29",
+    "city": "kathmandu",
+    "where": "QFX Civil Mall, QFX Chhaya Center and Tourism Board hall",
+    "line": "Five days of films from everywhere, in cinemas you already know. Popcorn counts as culture.",
+    "certain": true,
+    "facts": [
+      "Tenth edition."
+    ],
+    "source": "https://filmfreeway.com/niff2027"
+  },
+  {
+    "id": "bangladesh-t20i-series-2027",
+    "name": "Cricket: Bangladesh T20I series at Kirtipur",
+    "start": "2027-03-26",
+    "end": "2027-03-30",
+    "city": "kathmandu",
+    "where": "TU Cricket Ground, Kirtipur",
+    "line": "Three T20s against a Test team, at home. Get to the hill early, it will be packed.",
+    "certain": true,
+    "facts": [
+      "Matches on 26, 28 and 30 March.",
+      "First bilateral series here by a Test-playing nation.",
+      "Dedicated to people who died in the recent floods."
+    ],
+    "source": "https://english.onlinekhabar.com/nepal-bangladesh-t20i-tu.html"
+  },
+  {
+    "id": "pahan-charhe-2027",
+    "name": "Pahan Charhe (Pahachahre)",
+    "start": "2027-04-05",
+    "end": "2027-04-07",
+    "city": "kathmandu",
+    "where": "Asan, Naradevi and Tundikhel, Kathmandu",
+    "line": "Three days of Newa feasts, goddess palanquins and flaming torches in Asan. Guests welcome.",
+    "certain": false,
+    "facts": [
+      "The name comes from the Newa word for guest.",
+      "Palanquins of three Ajima goddesses meet at Asan on the last day.",
+      "Day two is Ghode Jatra, the horse festival."
+    ],
+    "source": "https://www.aroundtrail.com/calendar/2027-04"
+  },
+  {
     "id": "ghode-jatra-2027",
     "name": "Ghode Jatra",
     "start": "2027-04-06",
@@ -450,6 +987,17 @@
     "source": "https://kathmanduvalleytours.com/festivals/ghode-jatra/"
   },
   {
+    "id": "nepal-tattoo-convention-2027",
+    "name": "Tattoo Convention",
+    "start": "2027-04-09",
+    "end": "2027-04-11",
+    "city": "kathmandu",
+    "where": "Heritage Garden, Sanepa, Lalitpur",
+    "line": "Three days, one garden and a lot of fresh ink. Try to leave without a tattoo.",
+    "certain": false,
+    "source": "https://inkppl.com/en/tattooevents/2027/april-2027/nepal-tattoo-convention-2027"
+  },
+  {
     "id": "bisket-jatra-2027",
     "name": "Bisket Jatra",
     "start": "2027-04-10",
@@ -465,6 +1013,52 @@
     "source": "https://kathmanduvalleytours.com/festivals/calendar/"
   },
   {
+    "id": "chaite-dashain-2027",
+    "name": "Chaite Dashain",
+    "start": "2027-04-13",
+    "end": "2027-04-14",
+    "city": "all",
+    "where": "Durga temples across the country",
+    "line": "Dashain's little spring cousin: temple visits, tika and a good mutton curry.",
+    "certain": false,
+    "facts": [
+      "Families visit Durga temples and elders give tika."
+    ],
+    "source": "https://joishi.com/patro/2027-04-13"
+  },
+  {
+    "id": "seto-machhindranath-jatra-2027",
+    "name": "Seto Machhindranath Jatra",
+    "start": "2027-04-13",
+    "end": "2027-04-17",
+    "city": "kathmandu",
+    "where": "Jamal, Asan, Hanuman Dhoka and Lagan, Kathmandu",
+    "line": "A tower on wheels squeezes through the old city's lanes. Mind the balconies.",
+    "certain": false,
+    "facts": [
+      "The chariot goes from Jamal to Asan, Hanuman Dhoka and Lagan.",
+      "The deity lives at Jana Baha, between Asan and Indra Chowk.",
+      "The image goes home on the fifth day."
+    ],
+    "source": "https://joishi.com/patro/2027-04-13"
+  },
+  {
+    "id": "baglung-kalika-chaite-dashain-2027",
+    "name": "Baglung Kalika Chaite Dashain Fair",
+    "start": "2027-04-14",
+    "end": "2027-04-14",
+    "city": "baglung",
+    "where": "Kalika Bhagwati Temple, Baglung",
+    "line": "A 300-year-old fair with folk duets, volleyball and a stone-throwing contest. Baglung knows how to party.",
+    "certain": false,
+    "facts": [
+      "The fair is said to be over 300 years old.",
+      "Stalls, folk duets, volleyball, stone throwing and a chariot procession.",
+      "The 2026 fair ran for five days."
+    ],
+    "source": "https://english.ratopati.com/story/50720"
+  },
+  {
     "id": "nepali-new-year-2084",
     "name": "New Year 2084",
     "start": "2027-04-14",
@@ -474,6 +1068,447 @@
     "line": "New year, take two. Baishakh 1 is made for a picnic or a party.",
     "certain": true,
     "source": "https://kathmanduvalleytours.com/festivals/calendar/"
+  },
+  {
+    "id": "salhesh-fulbari-mela-2027",
+    "name": "Salhesh Fulbari Mela",
+    "start": "2027-04-14",
+    "end": "2027-04-14",
+    "city": "lahan",
+    "where": "Salhesh Fulbari, 4 km west of Lahan, Siraha",
+    "line": "An orchid is said to bloom for one day, on New Year's Day, and thousands turn up to check.",
+    "certain": true,
+    "lat": 26.71444,
+    "lng": 86.4475,
+    "facts": [
+      "Held on the first day of Baisakh.",
+      "The garden covers 14 acres and dates from the 1880s.",
+      "It honours Salhesh, a folk hero of the Mithila region."
+    ],
+    "source": "https://en.wikipedia.org/wiki/Salahesh_Fulbari"
+  },
+  {
+    "id": "halesi-ram-navami-mela-2027",
+    "name": "Halesi Ram Navami Mela",
+    "start": "2027-04-15",
+    "end": "2027-04-15",
+    "city": "halesi",
+    "where": "Halesi Mahadev caves, Khotang",
+    "line": "An all-night vigil at a cave shrine in the eastern hills. Bring a jacket and stay up with the pilgrims.",
+    "certain": false,
+    "facts": [
+      "Pilgrims stay awake all night and worship in the morning.",
+      "About 5,000 pilgrims came on one Saturday of the 2025 fair."
+    ],
+    "source": "https://ekantipur.com/koshi-pradesh/2025/04/05/pilgrims-flock-to-hallesi-28-34.html"
+  },
+  {
+    "id": "ram-navami-2027",
+    "name": "Ram Navami",
+    "start": "2027-04-15",
+    "end": "2027-04-15",
+    "city": "janakpur",
+    "where": "Janaki Mandir, Janakpur, and Ram temples across the country",
+    "line": "Ram's birthday in Sita's home town. Janakpur takes it personally.",
+    "certain": true,
+    "source": "https://nepgram.com/festivals/chaite-dashain"
+  },
+  {
+    "id": "sindoor-jatra-thimi-2027",
+    "name": "Sindoor Jatra",
+    "start": "2027-04-15",
+    "end": "2027-04-15",
+    "city": "kathmandu",
+    "where": "Madhyapur Thimi, Bhaktapur",
+    "line": "Thimi turns orange. Clouds of vermilion powder everywhere, so leave the white shirt at home.",
+    "certain": true,
+    "facts": [
+      "Held the day after New Year's Day, 2 Baisakh."
+    ],
+    "source": "https://redreachhimalaya.com/nepal-festivals-calendar-2027/"
+  },
+  {
+    "id": "kathmandu-heritage-race-2027",
+    "name": "Kathmandu Heritage Race",
+    "start": "2027-05-01",
+    "end": "2027-05-01",
+    "city": "kathmandu",
+    "where": "Kathmandu",
+    "line": "A May morning race in the old city. You will stop for photos. Everyone does.",
+    "certain": false,
+    "source": "https://aims-worldrunning.org/countries/148.html"
+  },
+  {
+    "id": "mata-tirtha-aunsi-2027",
+    "name": "Mother's Day (Mata Tirtha Aunsi)",
+    "start": "2027-05-06",
+    "end": "2027-05-06",
+    "city": "all",
+    "where": "Mata Tirtha pond, Kathmandu, and every home",
+    "line": "Call your mum. Better still, take her out. Sweet shops will be very, very busy.",
+    "certain": true,
+    "facts": [
+      "Mata Tirtha on the edge of Kathmandu is the main place of worship."
+    ],
+    "source": "https://redreachhimalaya.com/nepal-festivals-calendar-2027/"
+  },
+  {
+    "id": "rara-ultra-marathon-2027",
+    "name": "Jumla Rara Ultra Marathon",
+    "start": "2027-05-08",
+    "end": "2027-05-08",
+    "city": "rara",
+    "where": "Jumla and the Rara area",
+    "line": "Ultra distance, high trails and Rara country all around. Breathe while you can.",
+    "certain": true,
+    "facts": [
+      "Eighth edition."
+    ],
+    "source": "https://trailrunningnepal.org/race-events-calendar/"
+  },
+  {
+    "id": "fishtail-100-2027",
+    "name": "Fishtail 100 Ultra",
+    "start": "2027-05-16",
+    "end": "2027-05-16",
+    "city": "pokhara",
+    "where": "Pokhara",
+    "line": "An ultra race out of Pokhara. The rest of us will be having breakfast.",
+    "certain": false,
+    "source": "https://www.ahotu.com/calendar/trail-running/nepal"
+  },
+  {
+    "id": "buddha-jayanti-2027",
+    "name": "Buddha Jayanti",
+    "start": "2027-05-20",
+    "end": "2027-05-20",
+    "city": "all",
+    "where": "Lumbini, Boudhanath and Swayambhunath",
+    "line": "Butter lamps, chanting and a full moon. Lumbini is where it all began, and Boudha glows too.",
+    "certain": true,
+    "facts": [
+      "Falls on the full moon of Baisakh."
+    ],
+    "source": "https://vedicmarga.com/hindu-calendar/2027/05/?view=list"
+  },
+  {
+    "id": "ubhauli-sakela-2027",
+    "name": "Ubhauli (Sakela)",
+    "start": "2027-05-20",
+    "end": "2027-05-20",
+    "city": "all",
+    "where": "Kirat villages of the east and Tundikhel, Kathmandu",
+    "line": "Drums, cymbals and one giant circle dance. Copy the person in front and you'll be fine.",
+    "certain": true,
+    "facts": [
+      "A Kirat festival kept by the Rai, Limbu, Sunuwar and Yakkha.",
+      "Shares its full moon with Buddha Jayanti."
+    ],
+    "source": "https://qppstudio.net/publicholidays2027/nepal.htm"
+  },
+  {
+    "id": "everest-marathon-2027",
+    "name": "Tenzing Hillary Everest Marathon",
+    "start": "2027-05-29",
+    "end": "2027-05-29",
+    "city": "everest",
+    "where": "Everest Base Camp to Namche Bazaar",
+    "line": "The start line is at Everest Base Camp. That is the whole story, really.",
+    "certain": true,
+    "facts": [
+      "Full marathon of 42 km from Base Camp to Namche.",
+      "Also a 21 km half from Dingboche and a 70 km ultra.",
+      "Held every year on 29 May."
+    ],
+    "source": "https://everestmarathon.com/"
+  },
+  {
+    "id": "tiji-2027",
+    "name": "Tiji Festival",
+    "start": "2027-06-01",
+    "end": "2027-06-03",
+    "city": "mustang",
+    "where": "Palace square, Lo Manthang, Upper Mustang",
+    "line": "Three days of masked monks chasing out a demon, inside a walled city. Worth every bumpy kilometre.",
+    "certain": false,
+    "facts": [
+      "Monks of Choede Monastery dance in front of the old royal palace.",
+      "The dances tell of Dorje Jono, who defeats a demon.",
+      "Upper Mustang needs a restricted area permit and a licensed guide.",
+      "Lo Manthang sits at about 3,800 m."
+    ],
+    "source": "https://mustang-trekking.com/tiji-festival-2027/"
+  },
+  {
+    "id": "annapurna-marathon-2027",
+    "name": "Annapurna Marathon",
+    "start": "2027-06-03",
+    "end": "2027-06-03",
+    "city": "annapurna",
+    "where": "Chhomrong, Annapurna",
+    "line": "A full marathon in the Annapurna hills. Your knees have opinions, the mountains do not care.",
+    "certain": true,
+    "facts": [
+      "42 km."
+    ],
+    "source": "https://trailrunningnepal.org/race-events-calendar/"
+  },
+  {
+    "id": "himalayan-literature-festival-2027",
+    "name": "Himalayan Literature Festival",
+    "start": "2027-06-04",
+    "end": "2027-06-05",
+    "city": "kathmandu",
+    "where": "Kathmandu",
+    "line": "Big-name writers in town, and two days when anyone can come and listen.",
+    "certain": true,
+    "facts": [
+      "Colm Tóibín, Joyce Maynard and Victoria Chang are on the guest list.",
+      "A writers' workshop runs before it, from 29 May."
+    ],
+    "source": "https://radionepalonline.com/en/2026/11/10/438570.html"
+  },
+  {
+    "id": "sithi-nakha-2027",
+    "name": "Sithi Nakha",
+    "start": "2027-06-10",
+    "end": "2027-06-10",
+    "city": "kathmandu",
+    "where": "Newar towns across the valley",
+    "line": "The valley cleans its wells and stone spouts before the rains, then sits down to a proper Newar feast.",
+    "certain": true,
+    "facts": [
+      "Wells, stone spouts and channels are cleaned before the monsoon."
+    ],
+    "source": "https://vedicmarga.com/hindu-calendar/2027/06/?view=list"
+  },
+  {
+    "id": "ropain-2027",
+    "name": "Ropain (Asar 15, National Paddy Day)",
+    "start": "2027-06-29",
+    "end": "2027-06-29",
+    "city": "all",
+    "where": "Rice fields everywhere",
+    "line": "Mud fights with a purpose. Plant some rice, fall over, then eat curd and beaten rice.",
+    "certain": true,
+    "facts": [
+      "Always on 15 Asar, rice planting season."
+    ],
+    "source": "https://www.hamropatro.com/calendar/2084/3"
+  },
+  {
+    "id": "gathemangal-2027",
+    "name": "Gathemangal (Ghanta Karna)",
+    "start": "2027-08-01",
+    "end": "2027-08-01",
+    "city": "kathmandu",
+    "where": "Crossroads in the valley's Newar towns",
+    "line": "Straw demons at the crossroads by day, gone by dark. The valley's own ghost-chasing night.",
+    "certain": false,
+    "source": "https://journeydmc.com/festival-list"
+  },
+  {
+    "id": "gunla-2027",
+    "name": "Gunla",
+    "start": "2027-08-03",
+    "end": "2027-09-01",
+    "city": "kathmandu",
+    "where": "Swayambhunath and the old Buddhist courtyards",
+    "line": "A month of dawn walks to Swayambhu with drums and horns. Set an alarm, just once.",
+    "certain": false,
+    "facts": [
+      "The holy month of the valley's Newar Buddhists."
+    ],
+    "source": "https://www.aroundtrail.com/calendar/2027-08"
+  },
+  {
+    "id": "nag-panchami-2027",
+    "name": "Nag Panchami",
+    "start": "2027-08-06",
+    "end": "2027-08-06",
+    "city": "all",
+    "where": "Front doors everywhere, Nag Pokhari and Taudaha in Kathmandu",
+    "line": "Snake pictures go up over every door. Be polite to them, they look after the house.",
+    "certain": true,
+    "source": "https://vedicmarga.com/hindu-calendar/2027/08/?view=list"
+  },
+  {
+    "id": "badimalika-mela-2027",
+    "name": "Badimalika Mela",
+    "start": "2027-08-16",
+    "end": "2027-08-16",
+    "city": "bajura",
+    "where": "Badimalika Temple, Bajura",
+    "line": "A fair on a green ridge at 4,200 m in the far west. The walk up is half the prayer.",
+    "certain": false,
+    "facts": [
+      "The temple stands at about 4,200 m.",
+      "More than 45,000 people came in 2025.",
+      "The main worship is normally the day before Janai Purnima."
+    ],
+    "source": "https://www.onlinekhabar.com/?p=1997617"
+  },
+  {
+    "id": "janai-purnima-2027",
+    "name": "Janai Purnima and Rakshya Bandhan",
+    "start": "2027-08-17",
+    "end": "2027-08-17",
+    "city": "all",
+    "where": "Kumbheshwar Temple in Patan, Pashupatinath and temples countrywide",
+    "line": "New threads on every wrist and a big fair at Patan's Kumbheshwar. Leave room for nine-bean soup.",
+    "certain": true,
+    "facts": [
+      "Kumbheshwar Temple in Patan is one of the busiest spots.",
+      "Falls on the full moon of Shrawan."
+    ],
+    "source": "https://vedicmarga.com/hindu-calendar/2027/08/?view=list"
+  },
+  {
+    "id": "yartung-2027",
+    "name": "Yartung",
+    "start": "2027-08-17",
+    "end": "2027-08-19",
+    "city": "mustang",
+    "where": "Lo Manthang, and around Muktinath",
+    "line": "Horse races, singing and a whole lot of dust. Mustang waves summer goodbye at a gallop.",
+    "certain": false,
+    "facts": [
+      "A horse festival held at the end of the Himalayan summer.",
+      "Celebrated in Lo Manthang and around Muktinath and Ranipauwa."
+    ],
+    "source": "https://www.himalayandream.team/blog/upper-mustang-the-land-of-stories-and-tiji-yartung-festivals"
+  },
+  {
+    "id": "godawari-mela-2027",
+    "name": "Godawari Mela",
+    "start": "2027-08-17",
+    "end": "2027-09-16",
+    "city": "kathmandu",
+    "where": "Godawari Kunda, Godawari, Lalitpur",
+    "line": "It comes round once in twelve years and lasts a month. Miss it and you wait another twelve.",
+    "certain": false,
+    "facts": [
+      "Held every 12 years; the last one was in 2015.",
+      "Pilgrims bathe in the Godawari pond, fed by five stone spouts.",
+      "It opens with a music-filled procession from Harisiddhi temple.",
+      "Expect slow traffic between Satdobato and Godawari."
+    ],
+    "source": "https://enticinghimalayas.com/es/events/godavari-mela-2027-nepal-dates-complete-guide"
+  },
+  {
+    "id": "bagh-bhairab-jatra-kirtipur-2027",
+    "name": "Bagh Bhairab Jatra",
+    "start": "2027-08-18",
+    "end": "2027-08-18",
+    "city": "kathmandu",
+    "where": "Bagh Bhairab Temple, Kirtipur",
+    "line": "Kirtipur takes its tiger god for a walk. Climb up for the jatra, stay for the Newar food.",
+    "certain": false,
+    "source": "https://redreachhimalaya.com/nepal-festivals-calendar-2027/"
+  },
+  {
+    "id": "gai-jatra-2027",
+    "name": "Gai Jatra",
+    "start": "2027-08-18",
+    "end": "2027-08-18",
+    "city": "kathmandu",
+    "where": "Kathmandu, Patan and Bhaktapur",
+    "line": "Cows, costumes and jokes at everyone's expense, all to remember those who've gone. Bhaktapur does it loudest.",
+    "certain": true,
+    "facts": [
+      "A public holiday in the Kathmandu Valley."
+    ],
+    "source": "https://vedicmarga.com/hindu-calendar/2027/08/?view=list"
+  },
+  {
+    "id": "mataya-2027",
+    "name": "Mataya",
+    "start": "2027-08-19",
+    "end": "2027-08-19",
+    "city": "kathmandu",
+    "where": "Old Patan",
+    "line": "A long line of lamps winds through every Buddhist courtyard in old Patan. Bring good shoes.",
+    "certain": false,
+    "facts": [
+      "Held the day after Gai Jatra."
+    ],
+    "source": "https://www.spotlightnepal.com/2026/08/30/matya-2026-sacred-circuit-light-patan/"
+  },
+  {
+    "id": "gaura-parva-2027",
+    "name": "Gaura Parva",
+    "start": "2027-08-24",
+    "end": "2027-08-25",
+    "city": "dhangadhi",
+    "also": [
+      "kathmandu"
+    ],
+    "where": "Dhangadhi, Kanchanpur, Doti, Baitadi and Tundikhel in Kathmandu",
+    "line": "The far west sings and dances Deuda in one big stomping circle. No audition needed.",
+    "certain": false,
+    "facts": [
+      "It opens with soaking five kinds of grains and pulses.",
+      "Ashtami, the eighth lunar day, is the main day."
+    ],
+    "source": "https://qppstudio.net/publicholidays2027/nepal.htm"
+  },
+  {
+    "id": "krishna-janmashtami-2027",
+    "name": "Krishna Janmashtami",
+    "start": "2027-08-25",
+    "end": "2027-08-25",
+    "city": "all",
+    "where": "Krishna Mandir, Patan Durbar Square",
+    "line": "Patan's stone Krishna temple, thousands of lamps and a queue that sings. Go after dark.",
+    "certain": true,
+    "facts": [
+      "Patan's Krishna Mandir draws the biggest crowds."
+    ],
+    "source": "https://vedicmarga.com/hindu-calendar/2027/08/?view=list"
+  },
+  {
+    "id": "bhagwati-jatra-tansen-2027",
+    "name": "Bhagwati Jatra",
+    "start": "2027-08-26",
+    "end": "2027-08-26",
+    "city": "tansen",
+    "where": "Tansen Bazaar, Palpa",
+    "line": "A victory parade that never stopped. Tansen carries its goddess round the bazaar the day after Janmashtami.",
+    "certain": false,
+    "facts": [
+      "Held since 1877 BS to mark a win over British forces at Jitgadhi.",
+      "The goddess is carried around the bazaar the day after Krishna Janmashtami.",
+      "Colonel Ujirsingh Thapa built the temple to keep a vow."
+    ],
+    "source": "https://ekantipur.com/lumbini-pradesh/2026/09/05/bhagwati-jatra-has-been-going-on-in-palpa-for-207-years-46-06.html"
+  },
+  {
+    "id": "kushe-aunsi-2027",
+    "name": "Father's Day (Kushe Aunsi)",
+    "start": "2027-08-31",
+    "end": "2027-08-31",
+    "city": "all",
+    "where": "Gokarneshwar Temple, Gokarna, and every home",
+    "line": "Dad's turn. Sweets, a proper meal and the long way home past Gokarna.",
+    "certain": true,
+    "facts": [
+      "Gokarna in Kathmandu is the main gathering place."
+    ],
+    "source": "https://redreachhimalaya.com/nepal-festivals-calendar-2027/"
+  },
+  {
+    "id": "teej-2027",
+    "name": "Haritalika Teej",
+    "start": "2027-09-03",
+    "end": "2027-09-03",
+    "city": "all",
+    "where": "Pashupatinath Temple and Shiva temples countrywide",
+    "line": "Red saris, loud songs and dancing in the street on an empty stomach. Pashupatinath is a sea of red.",
+    "certain": true,
+    "facts": [
+      "Pashupatinath is the busiest temple of the day."
+    ],
+    "source": "https://vedicmarga.com/hindu-calendar/2027/09/?view=list"
   },
   {
     "id": "indra-jatra-2027",
@@ -488,5 +1523,296 @@
       "The street festival runs for about eight days, centred on Kathmandu Durbar Square."
     ],
     "source": "https://kathmanduvalleytours.com/festivals/calendar/"
+  },
+  {
+    "id": "jitiya-2027",
+    "name": "Jitiya",
+    "start": "2027-09-23",
+    "end": "2027-09-23",
+    "city": "all",
+    "where": "Tharu and Terai towns, from Chitwan to the east",
+    "line": "Women fast, then dance. Catch it in the Terai, where Tharu villages bring the songs and the steps.",
+    "certain": true,
+    "facts": [
+      "A Terai festival, strong around Chitwan and the east."
+    ],
+    "source": "https://vedicmarga.com/hindu-calendar/2027/09/?view=list"
+  },
+  {
+    "id": "kathmandu-marathon-2027",
+    "name": "Kathmandu Marathon",
+    "start": "2027-09-25",
+    "end": "2027-09-25",
+    "city": "kathmandu",
+    "where": "Kathmandu",
+    "line": "The one day the capital's roads belong to runners, not horns.",
+    "certain": false,
+    "source": "https://aims-worldrunning.org/countries/148.html"
+  },
+  {
+    "id": "sikali-jatra-khokana-2027",
+    "name": "Sikali Jatra",
+    "start": "2027-09-30",
+    "end": "2027-10-09",
+    "city": "kathmandu",
+    "where": "Sikali Chaur, Khokana, Lalitpur",
+    "line": "Khokana skips Dashain and does its own thing: masked gods, dancing and one very big feast.",
+    "certain": false,
+    "facts": [
+      "Runs from Ghatasthapana to Navami.",
+      "People here hold it in place of Dashain, with no tika.",
+      "Dancers act as gods and goddesses in the village field."
+    ],
+    "source": "https://english.ratopati.com/story/83950/the-splendor-of-the-sikali-jatra-in-khokana-photos"
+  },
+  {
+    "id": "dashain-2027",
+    "name": "Dashain",
+    "start": "2027-09-30",
+    "end": "2027-10-14",
+    "city": "all",
+    "where": "Every home in the country",
+    "line": "Kites, bamboo swings, red tika and too much food. Cities empty out, so book your bus early.",
+    "certain": true,
+    "facts": [
+      "It starts with Ghatasthapana on 30 September.",
+      "Phulpati is 6 October and the main tika day is expected on 10 October.",
+      "It closes on the full moon, Kojagrat Purnima, on 14 October."
+    ],
+    "source": "https://vedicmarga.com/hindu-calendar/2027/10/?view=list"
+  },
+  {
+    "id": "khadga-jatra-dolakha-2027",
+    "name": "Khadga Jatra",
+    "start": "2027-10-11",
+    "end": "2027-10-11",
+    "city": "dolakha",
+    "where": "Dolakha Bazaar, near Charikot",
+    "line": "Swords out, drums on. Dolakha dances an old war dance the day after Dashain's big tika.",
+    "certain": false,
+    "facts": [
+      "A traditional war dance, held the day after Vijaya Dashami."
+    ],
+    "source": "https://ekantipur.com/bagmati-pradesh/2026/10/22/en/the-splendor-of-the-khadga-jatra-in-dolakha-02-54.html"
+  },
+  {
+    "id": "yeti-marathon-2027",
+    "name": "Yeti Marathon",
+    "start": "2027-10-19",
+    "end": "2027-10-19",
+    "city": "annapurna",
+    "where": "Chame, Manang",
+    "line": "A marathon up in Manang. No yeti has ever entered, as far as we know.",
+    "certain": true,
+    "source": "https://www.ahotu.com/calendar/trail-running/nepal"
+  },
+  {
+    "id": "tihar-2027",
+    "name": "Tihar",
+    "start": "2027-10-27",
+    "end": "2027-10-31",
+    "city": "all",
+    "where": "Every street, rooftop and doorstep",
+    "line": "Crows, dogs and cows get their day, then the whole country lights up. Yes, pet the garlanded dogs.",
+    "certain": true,
+    "facts": [
+      "Dogs get their garlands on 28 October.",
+      "Laxmi Puja, the night of lights, is 29 October.",
+      "Bhai Tika is 31 October."
+    ],
+    "source": "https://vedicmarga.com/hindu-calendar/2027/10/?view=list"
+  },
+  {
+    "id": "mha-puja-nepal-sambat-2027",
+    "name": "Mha Puja and Newar New Year",
+    "start": "2027-10-30",
+    "end": "2027-10-30",
+    "city": "kathmandu",
+    "where": "Newar homes and squares in Kathmandu, Patan and Bhaktapur",
+    "line": "A New Year where you worship yourself. Honestly, a great idea. The old cities ring it in.",
+    "certain": true,
+    "facts": [
+      "Newar New Year, on the fourth day of Tihar."
+    ],
+    "source": "https://vedicmarga.com/hindu-calendar/2027/10/?view=list"
+  },
+  {
+    "id": "chhath-2027",
+    "name": "Chhath",
+    "start": "2027-11-02",
+    "end": "2027-11-05",
+    "city": "all",
+    "where": "Ponds of Janakpur, ghats of Birgunj, Kamal Pokhari in Kathmandu",
+    "line": "Waist-deep in water, baskets of fruit, facing the sun. Go for sunset, come back for sunrise.",
+    "certain": true,
+    "facts": [
+      "Four days, with the main day on 4 November.",
+      "Janakpur is the classic place to see it."
+    ],
+    "source": "https://www.aroundtrail.com/calendar/2027-11"
+  },
+  {
+    "id": "manaslu-trail-race-2027",
+    "name": "Manaslu Trail Race",
+    "start": "2027-11-06",
+    "end": "2027-11-18",
+    "city": "gorkha",
+    "where": "Around Manaslu, from Soti Khola (Gorkha)",
+    "line": "Seven race stages around the world's eighth highest mountain. Snacks strongly advised.",
+    "certain": true,
+    "facts": [
+      "About 140 km of running in seven stages.",
+      "The high pass is at 5,160 m."
+    ],
+    "source": "https://www.manaslutrailrace.org/"
+  },
+  {
+    "id": "kartik-naach-patan-2027",
+    "name": "Kartik Naach",
+    "start": "2027-11-10",
+    "end": "2027-11-12",
+    "city": "kathmandu",
+    "where": "Kartik Dabali, Patan Durbar Square",
+    "line": "Centuries-old dance drama under the stars, in front of the old palace. Free seats go early.",
+    "certain": false,
+    "facts": [
+      "The Jalashayan, Varaha and Narasimha nights always fall on these three lunar days.",
+      "In 2026 it ran for 12 nights, from 7 pm."
+    ],
+    "source": "https://kartiknach.org.np/"
+  },
+  {
+    "id": "barahakshetra-kartik-mela-2027",
+    "name": "Barahakshetra Kartik Mela",
+    "start": "2027-11-10",
+    "end": "2027-11-14",
+    "city": "dharan",
+    "where": "Barahakshetra, Sunsari, near Dharan",
+    "line": "Pilgrims pour in where the Koka meets the Koshi, and the big dip comes on the full moon.",
+    "certain": false,
+    "lat": 26.83,
+    "lng": 87.18,
+    "facts": [
+      "The fair runs from Prabodhini Ekadashi to the Kartik full moon.",
+      "The complex has nine temples.",
+      "Statues more than 1,500 years old have been found here."
+    ],
+    "source": "https://en.wikipedia.org/wiki/Baraha_Kshetra"
+  },
+  {
+    "id": "mani-rimdu-tengboche-2027",
+    "name": "Mani Rimdu, Tengboche",
+    "start": "2027-11-14",
+    "end": "2027-11-16",
+    "city": "everest",
+    "where": "Tengboche Monastery, on the Everest trail",
+    "line": "Masked monks, mountain views, very cold feet. The best show on the Everest trail.",
+    "certain": false,
+    "facts": [
+      "Three public days: a blessing, masked dances and a fire offering.",
+      "Tengboche Monastery stands at about 3,867 m.",
+      "It is tied to the full moon of the ninth Tibetan month."
+    ],
+    "source": "https://mountainkick.com/mani-rimdu-festival/"
+  },
+  {
+    "id": "impact-marathon-2027",
+    "name": "Impact Marathon",
+    "start": "2027-11-20",
+    "end": "2027-11-20",
+    "city": "kathmandu",
+    "where": "Batase village, in the hills above Kathmandu",
+    "line": "A hill-village race with 10, 23 and 42 km options. The long one is called the Beast of Batase.",
+    "certain": true,
+    "facts": [
+      "Race day is Saturday 20 November, in a week of events from 15 to 21 November.",
+      "Distances are 10, 23 and 42 km.",
+      "Runners camp in a pop-up village at about 1,800 m."
+    ],
+    "source": "https://www.impactmarathon.com/products/nepal-impact-marathon-2027"
+  },
+  {
+    "id": "bala-chaturdashi-2027",
+    "name": "Bala Chaturdashi",
+    "start": "2027-11-27",
+    "end": "2027-11-27",
+    "city": "kathmandu",
+    "where": "Pashupatinath in Kathmandu, and Halesi in Khotang",
+    "line": "Families walk the forest at Pashupatinath scattering seeds for the people they miss. Quiet and lovely.",
+    "certain": true,
+    "facts": [
+      "Pashupatinath and the Sleshmantak forest are the main place."
+    ],
+    "source": "https://www.aroundtrail.com/calendar/2027-11"
+  },
+  {
+    "id": "bibaha-panchami-2027",
+    "name": "Bibaha Panchami",
+    "start": "2027-12-03",
+    "end": "2027-12-03",
+    "city": "janakpur",
+    "where": "Janaki Temple, Janakpur",
+    "line": "Ram and Sita get married again, and the whole city is invited. So are you.",
+    "certain": true,
+    "facts": [
+      "Close to a week of events, starting with a city procession.",
+      "The wedding rites are in the Janaki Temple courtyard in the evening.",
+      "The garland exchange is at the Barhabigha Rangabhumi ground.",
+      "It falls on the fifth day of the bright half of Mangsir."
+    ],
+    "source": "https://vedicmarga.com/hindu-calendar/2027/12/?view=list"
+  },
+  {
+    "id": "udhauli-2027",
+    "name": "Udhauli (Sakela)",
+    "start": "2027-12-13",
+    "end": "2027-12-13",
+    "city": "all",
+    "where": "Kirat villages of the east, and Kathmandu",
+    "line": "Winter's coming, so the Kirat hills dance about it. Same drums as spring, warmer jackets.",
+    "certain": true,
+    "facts": [
+      "Celebrated most in the eastern hills."
+    ],
+    "source": "https://redreachhimalaya.com/nepal-festivals-calendar-2027/"
+  },
+  {
+    "id": "yomari-punhi-2027",
+    "name": "Yomari Punhi",
+    "start": "2027-12-13",
+    "end": "2027-12-13",
+    "city": "kathmandu",
+    "where": "Newar towns, especially Patan and Bhaktapur",
+    "line": "A full moon devoted to a dumpling full of molasses. We fully support this.",
+    "certain": true,
+    "facts": [
+      "Falls on the full moon of Mangsir."
+    ],
+    "source": "https://vedicmarga.com/hindu-calendar/2027/12/?view=list"
+  },
+  {
+    "id": "christmas-2027",
+    "name": "Christmas",
+    "start": "2027-12-25",
+    "end": "2027-12-25",
+    "city": "all",
+    "where": "Thamel, Lakeside, hotels and churches",
+    "line": "Fairy lights, plum cake and carols in Thamel. Snow not included.",
+    "certain": true,
+    "source": "https://sacredtrails.com.np/nepal-festival-calendar-2027/"
+  },
+  {
+    "id": "tamu-losar-2027",
+    "name": "Tamu Losar",
+    "start": "2027-12-30",
+    "end": "2027-12-30",
+    "city": "all",
+    "where": "Tundikhel in Kathmandu, Pokhara and Gurung villages",
+    "line": "Gurung New Year. Best coats, big drums, and a lot of food before the other New Year even starts.",
+    "certain": true,
+    "facts": [
+      "The Gurung New Year, always on 15 Poush."
+    ],
+    "source": "https://sacredtrails.com.np/nepal-festival-calendar-2027/"
   }
 ]

@@ -14,7 +14,21 @@ export type CityId =
   | "ilam"
   | "mustang"
   | "janakpur"
-  | "bardiya";
+  | "bardiya"
+  | "everest"
+  | "annapurna"
+  | "gorkha"
+  | "hetauda"
+  | "tansen"
+  | "dang"
+  | "nepalgunj"
+  | "birgunj"
+  | "itahari"
+  | "jhapa"
+  | "surkhet"
+  | "dhangadhi"
+  | "dolakha"
+  | "rara";
 /** Destination picker value, including the nationwide view. */
 export type ExplorerCity = CityId | "all";
 

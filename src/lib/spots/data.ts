@@ -118,9 +118,25 @@ export function kmToNearestCity(lat: number, lng: number): number {
   return Math.min(...CITIES.map((city) => haversineKm(lat, lng, city.lat, city.lng)));
 }
 
+/** Some destinations cover a whole valley or district, so the next stop also has to be within reach. */
+const NEXT_STOP_KM = 12;
+
+function nextStops(bucket: Bucket, city: CityId, from: { lat: number; lng: number }): Spot[] {
+  return spotsNear(bucket, city, from).filter((spot) => spot.distanceKm <= NEXT_STOP_KM);
+}
+
+/** Hangouts close to this stop that also have something to play close by. */
+function planHangouts(city: CityId, from: Spot): Spot[] {
+  return nextStops("hangout", city, from).filter((spot) => nextStops("play", city, spot).length > 0);
+}
+
+function planStarts(city: CityId): Spot[] {
+  return SPOTS.filter((spot) => spot.bucket === "eat" && spot.city === city && planHangouts(city, spot).length > 0);
+}
+
 /** Destinations that can fill a three-stop plan: eat, hang out, then play. */
 export function canDealPlan(city: CityId): boolean {
-  return (["eat", "hangout", "play"] as const).every((bucket) => SPOTS.some((spot) => spot.bucket === bucket && spot.city === city));
+  return planStarts(city).length > 0;
 }
 
 export const PLAN_CITIES = CITIES.filter((city) => canDealPlan(city.id));
@@ -204,11 +220,8 @@ export const BUCKET_COUNTS: Record<Bucket, number> = Object.fromEntries(
  */
 export function dealPlan(city: CityId, pick: () => number): Spot[] {
   const choose = (pool: Spot[]) => pool[Math.min(pool.length - 1, Math.floor(pick() * pool.length))];
-  const first = choose(SPOTS.filter((spot) => spot.bucket === "eat" && spot.city === city));
-  const plan = [first];
-  for (const bucket of ["hangout", "play"] as const) {
-    const last = plan[plan.length - 1];
-    plan.push(choose(spotsNear(bucket, city, last).slice(0, 8)));
-  }
-  return plan;
+  const eat = choose(planStarts(city));
+  const hangout = choose(planHangouts(city, eat).slice(0, 8));
+  const play = choose(nextStops("play", city, hangout).slice(0, 8));
+  return [eat, hangout, play];
 }

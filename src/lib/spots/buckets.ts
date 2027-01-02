@@ -113,6 +113,20 @@ export const CITIES: { id: CityId; label: string; lat: number; lng: number }[] =
   { id: "dhulikhel", label: "Dhulikhel", lat: 27.6207, lng: 85.5528 },
   { id: "bhairahawa", label: "Bhairahawa", lat: 27.506, lng: 83.453 },
   { id: "bardiya", label: "Bardiya", lat: 28.4499, lng: 81.2433 },
+  { id: "everest", label: "Everest & Namche", lat: 27.8042, lng: 86.7098 },
+  { id: "annapurna", label: "Annapurna & Manang", lat: 28.3769, lng: 83.8078 },
+  { id: "gorkha", label: "Gorkha", lat: 27.996, lng: 84.6251 },
+  { id: "hetauda", label: "Hetauda & Daman", lat: 27.4231, lng: 85.0335 },
+  { id: "tansen", label: "Tansen", lat: 27.8685, lng: 83.5456 },
+  { id: "dang", label: "Dang", lat: 28.0399, lng: 82.4852 },
+  { id: "nepalgunj", label: "Nepalgunj", lat: 28.0593, lng: 81.6258 },
+  { id: "birgunj", label: "Birgunj", lat: 27.0135, lng: 84.8764 },
+  { id: "itahari", label: "Itahari", lat: 26.6631, lng: 87.2773 },
+  { id: "jhapa", label: "Jhapa & Birtamod", lat: 26.6432, lng: 87.9908 },
+  { id: "surkhet", label: "Surkhet", lat: 28.5974, lng: 81.6204 },
+  { id: "dhangadhi", label: "Dhangadhi", lat: 28.7038, lng: 80.5819 },
+  { id: "dolakha", label: "Dolakha & Kalinchowk", lat: 27.6695, lng: 86.0401 },
+  { id: "rara", label: "Rara & Jumla", lat: 29.5293, lng: 82.0926 },
 ];
 
 export const CITY_IDS: CityId[] = CITIES.map((city) => city.id);

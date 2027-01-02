@@ -85,6 +85,20 @@ const CITIES = [
   { id: "dhulikhel", label: "Dhulikhel" },
   { id: "bhairahawa", label: "Bhairahawa" },
   { id: "bardiya", label: "Bardiya" },
+  { id: "everest", label: "Everest & Namche" },
+  { id: "annapurna", label: "Annapurna & Manang" },
+  { id: "gorkha", label: "Gorkha" },
+  { id: "hetauda", label: "Hetauda & Daman" },
+  { id: "tansen", label: "Tansen" },
+  { id: "dang", label: "Dang" },
+  { id: "nepalgunj", label: "Nepalgunj" },
+  { id: "birgunj", label: "Birgunj" },
+  { id: "itahari", label: "Itahari" },
+  { id: "jhapa", label: "Jhapa & Birtamod" },
+  { id: "surkhet", label: "Surkhet" },
+  { id: "dhangadhi", label: "Dhangadhi" },
+  { id: "dolakha", label: "Dolakha & Kalinchowk" },
+  { id: "rara", label: "Rara & Jumla" },
 ];
 
 const CITY_IDS = new Set(CITIES.map((city) => city.id));

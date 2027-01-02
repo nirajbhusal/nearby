@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { Peek, PeekEmpty, type PeekState } from "@/components/peek/Peek";
 import { toHref } from "@/components/SiteLink";
-import { SpotFlyer } from "@/components/spots/Flyer";
+import { Flyer, SpotFlyer } from "@/components/spots/Flyer";
+import { happeningDates, happeningHref, searchHappenings } from "@/lib/happenings";
 import { BUCKETS, cityInfo } from "@/lib/spots/buckets";
 import { kindLabels, searchSpots } from "@/lib/spots/data";
 import { spotHref } from "@/lib/spots/query";
@@ -18,6 +19,7 @@ export function openSearch() {
 
 const IDEAS: { label: string; href: string }[] = [
   { label: "On this week", href: "/weekly" },
+  { label: "Festivals", href: "/festivals" },
   { label: "Live music tonight", href: "/hangout?cat=live" },
   { label: "Momo near me", href: "/eat?cat=momo&near=1" },
   { label: "Sunset in Pokhara", href: "/hangout?city=pokhara&cat=sunset" },
@@ -76,8 +78,10 @@ function SearchBox({ onClose }: { onClose: () => void }) {
   const [draft, setDraft] = useState("");
   const field = useRef<HTMLInputElement>(null);
   const hits = useMemo(() => searchSpots(draft), [draft]);
+  const events = useMemo(() => searchHappenings(draft, new Date()), [draft]);
+  const found = hits.length + events.length;
   const asking = draft.trim().length >= 2;
-  const mood: PeekState = !asking ? "idle" : hits.length > 0 ? "found" : "empty";
+  const mood: PeekState = !asking ? "idle" : found > 0 ? "found" : "empty";
 
   useEffect(() => {
     field.current?.focus();
@@ -89,6 +93,7 @@ function SearchBox({ onClose }: { onClose: () => void }) {
       onSubmit={(event) => {
         event.preventDefault();
         if (hits[0]) window.location.assign(toHref(spotHref(hits[0])));
+        else if (events[0]) window.location.assign(toHref(happeningHref(events[0].id)));
       }}
     >
       <div className="search-bar">
@@ -96,7 +101,7 @@ function SearchBox({ onClose }: { onClose: () => void }) {
         <input
           ref={field}
           value={draft}
-          aria-label="Search places"
+          aria-label="Search places and festivals"
           placeholder="What are you up for?"
           autoComplete="off"
           enterKeyHint="search"
@@ -108,35 +113,55 @@ function SearchBox({ onClose }: { onClose: () => void }) {
       </div>
       {asking ? (
         <div className="search-hits" aria-live="polite">
-          {hits.length === 0 ? (
+          {found === 0 ? (
             <PeekEmpty>
               <p>No luck with &ldquo;{draft.trim()}&rdquo;. Try &ldquo;momo&rdquo;, &ldquo;rooftop&rdquo; or a neighbourhood.</p>
             </PeekEmpty>
           ) : (
-            BUCKETS.map((bucket) => {
-              const rows = hits.filter((spot) => spot.bucket === bucket.id).slice(0, 5);
-              if (rows.length === 0) return null;
-              return (
-                <section key={bucket.id}>
-                  <h2>{bucket.title}</h2>
-                  <ul>
-                    {rows.map((spot) => (
-                      <li key={spot.id}>
-                        <a className="spot-open" href={toHref(spotHref(spot))}>
-                          <SpotFlyer spot={spot} className="is-small" />
-                          <span className="spot-copy">
-                            <span className="spot-name">{spot.name}</span>
-                            <span className="spot-meta">
-                              {[kindLabels(spot)[0], spot.area, cityInfo(spot.city).label].filter(Boolean).join(" · ")}
+            <>
+              {BUCKETS.map((bucket) => {
+                const rows = hits.filter((spot) => spot.bucket === bucket.id).slice(0, 5);
+                if (rows.length === 0) return null;
+                return (
+                  <section key={bucket.id}>
+                    <h2>{bucket.title}</h2>
+                    <ul>
+                      {rows.map((spot) => (
+                        <li key={spot.id}>
+                          <a className="spot-open" href={toHref(spotHref(spot))}>
+                            <SpotFlyer spot={spot} className="is-small" />
+                            <span className="spot-copy">
+                              <span className="spot-name">{spot.name}</span>
+                              <span className="spot-meta">
+                                {[kindLabels(spot)[0], spot.area, cityInfo(spot.city).label].filter(Boolean).join(" · ")}
+                              </span>
                             </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                );
+              })}
+              {events.length > 0 ? (
+                <section>
+                  <h2>Festivals and events</h2>
+                  <ul>
+                    {events.map((item) => (
+                      <li key={item.id}>
+                        <a className="spot-open" href={toHref(happeningHref(item.id))}>
+                          <Flyer glyph="party" bucket="play" look={item.id.length} className="is-small" />
+                          <span className="spot-copy">
+                            <span className="spot-name">{item.name}</span>
+                            <span className="spot-meta">{`${happeningDates(item)} · ${item.where}`}</span>
                           </span>
                         </a>
                       </li>
                     ))}
                   </ul>
                 </section>
-              );
-            })
+              ) : null}
+            </>
           )}
         </div>
       ) : (

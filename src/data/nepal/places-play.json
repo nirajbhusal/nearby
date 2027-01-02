@@ -1397,6 +1397,1103 @@
    "website": null,
    "phone": null,
    "line": "Tharu museum and information centre in Rajapur."
+  },
+  {
+   "id": "w185667222",
+   "name": "Narayani Kala Mandir",
+   "kinds": [
+    "screen"
+   ],
+   "city": "chitwan",
+   "area": "Bharatpur",
+   "lat": 27.696689,
+   "lng": 84.427479,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Theatre hall in Bharatpur."
+  },
+  {
+   "id": "w186080464",
+   "name": "Indradev Hall",
+   "kinds": [
+    "screen"
+   ],
+   "city": "chitwan",
+   "area": "Narayangadh",
+   "lat": 27.694732,
+   "lng": 84.423813,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w185668630",
+   "name": "Jun Hall",
+   "kinds": [
+    "screen"
+   ],
+   "city": "chitwan",
+   "area": "Narayangadh",
+   "lat": 27.69605,
+   "lng": 84.42288,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w347313785",
+   "name": "Kumal Lake",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "chitwan",
+   "area": "Sauraha",
+   "lat": 27.599358,
+   "lng": 84.477444,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Lake a short ride northwest of Sauraha."
+  },
+  {
+   "id": "w387632338",
+   "name": "Omax Cinemas",
+   "kinds": [
+    "screen"
+   ],
+   "city": "hetauda",
+   "area": "Hetauda",
+   "lat": 27.42213,
+   "lng": 85.03196,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n8827808120",
+   "name": "Narayani Cinema Hall",
+   "kinds": [
+    "screen"
+   ],
+   "city": "hetauda",
+   "area": "Hetauda",
+   "lat": 27.427464,
+   "lng": 85.031412,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w626437545",
+   "name": "Shahid Smarak Swimming Pool",
+   "kinds": [
+    "splash"
+   ],
+   "city": "hetauda",
+   "area": "Hetauda",
+   "lat": 27.444216,
+   "lng": 84.999963,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Swimming pool just north of Shahid Smarak park."
+  },
+  {
+   "id": "n2498290842",
+   "name": "Trimurti Cinema Hall",
+   "kinds": [
+    "screen"
+   ],
+   "city": "birgunj",
+   "area": "Birgunj",
+   "lat": 27.027133,
+   "lng": 84.885211,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w85470341",
+   "name": "Nyatapola Temple",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "kathmandu",
+   "area": "Bhaktapur",
+   "lat": 27.67141,
+   "lng": 85.429372,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Five-tiered temple, the tallest monument in Bhaktapur."
+  },
+  {
+   "id": "w186264410",
+   "name": "Changu Narayan Temple",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "kathmandu",
+   "area": "Changunarayan",
+   "lat": 27.71635,
+   "lng": 85.4279,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Hilltop temple believed to date from the 4th century."
+  },
+  {
+   "id": "w85552443",
+   "name": "Budhanilkantha Temple",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "kathmandu",
+   "area": "Budhanilkantha",
+   "lat": 27.778126,
+   "lng": 85.362342,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Open-air temple around a large reclining Vishnu."
+  },
+  {
+   "id": "n3944316658",
+   "name": "Shankhapura Paragliding Take-off Site",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "nagarkot",
+   "area": "Jhule, Shankharapur",
+   "lat": 27.775143,
+   "lng": 85.501957,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Paragliding take-off by the forest in Shankharapur."
+  },
+  {
+   "id": "n1420156237",
+   "name": "Panauti Museum",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "dhulikhel",
+   "area": "Panauti",
+   "lat": 27.585009,
+   "lng": 85.517131,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w128058227",
+   "name": "Indreshwar Temple Area",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "dhulikhel",
+   "area": "Panauti",
+   "lat": 27.585168,
+   "lng": 85.517382,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Indreshwar and its neighbouring temples, grouped together."
+  },
+  {
+   "id": "n3388349822",
+   "name": "Thrangu Tashi Yangtse Monastery",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "dhulikhel",
+   "area": "Namobuddha",
+   "lat": 27.571278,
+   "lng": 85.582757,
+   "hours": null,
+   "website": "https://namobuddha.org",
+   "phone": null,
+   "line": "Tibetan Buddhist monastery, a short walk from the Namobuddha stupa."
+  },
+  {
+   "id": "w596603713",
+   "name": "World Peace Pagoda",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "pokhara",
+   "area": "Min Thumki",
+   "lat": 28.201031,
+   "lng": 83.944741,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Hilltop stupa across the lake from Lakeside."
+  },
+  {
+   "id": "w102128260",
+   "name": "Begnas Lake",
+   "kinds": [
+    "splash",
+    "wonder"
+   ],
+   "city": "pokhara",
+   "area": "Begnas",
+   "lat": 28.177756,
+   "lng": 84.102405,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Second largest lake in the valley, with boats for hire."
+  },
+  {
+   "id": "n11818070813",
+   "name": "Begnas Aqua Park",
+   "kinds": [
+    "splash"
+   ],
+   "city": "pokhara",
+   "area": "Begnas",
+   "lat": 28.170039,
+   "lng": 84.116175,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "A pool on the ridge above Begnas Lake."
+  },
+  {
+   "id": "n4791064421",
+   "name": "Champion Futsal and Paintball",
+   "kinds": [
+    "adrenaline",
+    "games"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.211173,
+   "lng": 83.960657,
+   "hours": null,
+   "website": null,
+   "phone": "061463368",
+   "line": "Futsal and paintball a few streets back from the lake."
+  },
+  {
+   "id": "n11493069369",
+   "name": "Tal Park",
+   "kinds": [
+    "splash"
+   ],
+   "city": "bandipur",
+   "area": "Bandipur",
+   "lat": 27.939955,
+   "lng": 84.405642,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Water park a short walk from the bazaar."
+  },
+  {
+   "id": "n1329281600",
+   "name": "Silk Factory",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "bandipur",
+   "area": "West of Bandipur",
+   "lat": 27.934515,
+   "lng": 84.395545,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "West of the bazaar, past the Thani Mai hill."
+  },
+  {
+   "id": "n1330353540",
+   "name": "Tallo Kot",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "gorkha",
+   "area": "Gorkha hill",
+   "lat": 28.00503,
+   "lng": 84.62508,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Ruins on the hill at the north side of town."
+  },
+  {
+   "id": "n1727432206",
+   "name": "Manakamana Temple",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "gorkha",
+   "area": "Manakamana",
+   "lat": 27.90422,
+   "lng": 84.58399,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Hilltop temple to Bhagwati, reached by cable car."
+  },
+  {
+   "id": "n1726693455",
+   "name": "Manakamana Cable Car, hill station",
+   "kinds": [
+    "games"
+   ],
+   "city": "gorkha",
+   "area": "Manakamana",
+   "lat": 27.903277,
+   "lng": 84.585499,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Top station of the ride, a short walk from the temple."
+  },
+  {
+   "id": "n13108486153",
+   "name": "Yacdonalds Spa",
+   "kinds": [
+    "splash"
+   ],
+   "city": "mustang",
+   "area": "Kagbeni",
+   "lat": 28.836749,
+   "lng": 83.783421,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "A sauna in the middle of Kagbeni."
+  },
+  {
+   "id": "w83590306",
+   "name": "Royal Palace",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "mustang",
+   "area": "Lo Manthang",
+   "lat": 29.182899,
+   "lng": 83.956889,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "The royal palace at the heart of Lo Manthang."
+  },
+  {
+   "id": "w72224120",
+   "name": "Muktinath Temple",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "mustang",
+   "area": "Muktinath",
+   "lat": 28.816587,
+   "lng": 83.871355,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "High shrine at 3,700 m, sacred to Hindus and Buddhists."
+  },
+  {
+   "id": "n1280030501",
+   "name": "Chairo Gompa",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "mustang",
+   "area": "Near Marpha",
+   "lat": 28.738115,
+   "lng": 83.682895,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Monastery a little south of Marpha."
+  },
+  {
+   "id": "w345077638",
+   "name": "Ghandruk Cultural Museum",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "annapurna",
+   "area": "Ghandruk",
+   "lat": 28.381348,
+   "lng": 83.804867,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Village museum in Ghandruk."
+  },
+  {
+   "id": "w26772994",
+   "name": "Tilicho Lake",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "annapurna",
+   "area": "Manang",
+   "lat": 28.69107,
+   "lng": 83.85266,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Glacial lake at around 4,900 m."
+  },
+  {
+   "id": "n10069789051",
+   "name": "Rupa Lake",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "pokhara",
+   "area": "Rupa Lake",
+   "lat": 28.150401,
+   "lng": 84.109893,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Smaller neighbour of Begnas, just to the south."
+  },
+  {
+   "id": "w675891044",
+   "name": "Choede Monastery",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "mustang",
+   "area": "Lo Manthang",
+   "lat": 29.183899,
+   "lng": 83.957318,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Monastery a couple of minutes north of the palace."
+  },
+  {
+   "id": "w239160142",
+   "name": "Amarnarayan Temple",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "tansen",
+   "area": "Tansen",
+   "lat": 27.867854,
+   "lng": 83.547992,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Temple from 1806, a short walk from Sitalpati."
+  },
+  {
+   "id": "n4201941890",
+   "name": "Santosh Cinema Hall",
+   "kinds": [
+    "screen"
+   ],
+   "city": "tansen",
+   "area": "Film Hall, Tansen",
+   "lat": 27.866727,
+   "lng": 83.54437,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w626848080",
+   "name": "Barhakune Daha",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "dang",
+   "area": "Barakune, Ghorahi",
+   "lat": 28.073576,
+   "lng": 82.485586,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Still pond with Baraha temples on its banks."
+  },
+  {
+   "id": "w443066566",
+   "name": "Ganesh Cinema Hall",
+   "kinds": [
+    "screen"
+   ],
+   "city": "dang",
+   "area": "Ghorahi",
+   "lat": 28.042502,
+   "lng": 82.484951,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n3359338503",
+   "name": "Ranighat Palace",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "tansen",
+   "area": "Ranighat, on the Kali Gandaki",
+   "lat": 27.926708,
+   "lng": 83.527799,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Rana palace from 1893 on the bank of the Kali Gandaki."
+  },
+  {
+   "id": "w396337273",
+   "name": "Bageshwori Temple",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "nepalgunj",
+   "area": "Nepalgunj",
+   "lat": 28.061657,
+   "lng": 81.623578,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n3921511529",
+   "name": "QFX Bageshwori Cinemas",
+   "kinds": [
+    "screen"
+   ],
+   "city": "nepalgunj",
+   "area": "New Road, Nepalgunj",
+   "lat": 28.065644,
+   "lng": 81.628453,
+   "hours": null,
+   "website": "http://bageshwori.qfxcinemas.com",
+   "phone": null,
+   "line": "Films on New Road."
+  },
+  {
+   "id": "w1169644430",
+   "name": "Nigali Sagar",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "lumbini",
+   "area": "Nigalihawa, Kapilvastu",
+   "lat": 27.594983,
+   "lng": 83.095781,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "What is left of an Ashoka pillar, about 20 km from Lumbini."
+  },
+  {
+   "id": "n10235292661",
+   "name": "Siddhartha Cable Car, Nuwakot Station",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "butwal",
+   "area": "Nuwakot, above Butwal",
+   "lat": 27.727575,
+   "lng": 83.453176,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Cable car stop on the Nuwakot hill, close to a city viewpoint."
+  },
+  {
+   "id": "n2254123783",
+   "name": "Tilaurakot Palace Ruins (Suddhodana's Palace)",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "lumbini",
+   "area": "Tilaurakot, Kapilvastu",
+   "lat": 27.576193,
+   "lng": 83.05587,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Palace ruins between an eastern and a western gate."
+  },
+  {
+   "id": "n2218694148",
+   "name": "Royal Thai Monastery",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "lumbini",
+   "area": "Monastic zone, Lumbini",
+   "lat": 27.48175,
+   "lng": 83.278835,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w1029631161",
+   "name": "Dhundi Dream Park",
+   "kinds": [
+    "games"
+   ],
+   "city": "dang",
+   "area": "Ghorahi",
+   "lat": 28.004793,
+   "lng": 82.498256,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Theme park on the south side of Ghorahi."
+  },
+  {
+   "id": "n9808046535",
+   "name": "Padmashree Cinema Hall",
+   "kinds": [
+    "screen"
+   ],
+   "city": "bhairahawa",
+   "area": "Bhairahawa",
+   "lat": 27.503084,
+   "lng": 83.456423,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n8936257954",
+   "name": "Dharan Sky Adventure Paragliding",
+   "kinds": [
+    "adrenaline"
+   ],
+   "city": "dharan",
+   "area": "Bhedetar road",
+   "lat": 26.85204,
+   "lng": 87.311108,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Paragliding in the hills above Dharan."
+  },
+  {
+   "id": "n4613103241",
+   "name": "Shiva Jatta",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "dharan",
+   "area": "Near Bhedetar",
+   "lat": 26.843888,
+   "lng": 87.324431,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Waterfall in the hills south of Bhedetar."
+  },
+  {
+   "id": "n3431031254",
+   "name": "Dantakali Temple",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "dharan",
+   "area": "Bijaypur, Dharan",
+   "lat": 26.8186,
+   "lng": 87.29093,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Named for the legend of the goddess Sati's tooth."
+  },
+  {
+   "id": "w455070109",
+   "name": "Ocean Park",
+   "kinds": [
+    "splash"
+   ],
+   "city": "itahari",
+   "area": "Itahari",
+   "lat": 26.651148,
+   "lng": 87.280697,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Water park, busiest on public holidays."
+  },
+  {
+   "id": "w289712962",
+   "name": "Mechi Koshi Pond",
+   "kinds": [
+    "splash"
+   ],
+   "city": "itahari",
+   "area": "Itahari",
+   "lat": 26.663118,
+   "lng": 87.277265,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Boat rides on a pond with a temple in the middle."
+  },
+  {
+   "id": "w56096157",
+   "name": "Tengboche Monastery",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "everest",
+   "area": "Tengboche",
+   "lat": 27.836093,
+   "lng": 86.763806,
+   "hours": null,
+   "website": "http://www.tengboche.org",
+   "phone": null,
+   "line": "Gompa beside a tiny village at 3,867 m."
+  },
+  {
+   "id": "w329747447",
+   "name": "Rara Lake",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "rara",
+   "area": "Rara",
+   "lat": 29.52925,
+   "lng": 82.09259,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Mountain lake in Mugu."
+  },
+  {
+   "id": "n736940464",
+   "name": "Sherpa Culture Museum",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "everest",
+   "area": "Namche Bazaar",
+   "lat": 27.80504,
+   "lng": 86.71435,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Museum of Sherpa life at Namche."
+  },
+  {
+   "id": "w312775992",
+   "name": "Tenzing Norgay Sherpa Heritage Center",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "everest",
+   "area": "Namche Bazaar",
+   "lat": 27.80315,
+   "lng": 86.71473,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Sherpa heritage museum, with the Everest View Point close by."
+  },
+  {
+   "id": "n10790460875",
+   "name": "Norbu Art Gallery Khumjung",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "everest",
+   "area": "Khumjung",
+   "lat": 27.819467,
+   "lng": 86.715991,
+   "hours": null,
+   "website": "https://www.sherurai.com",
+   "phone": "+977 9840176388",
+   "line": "Art gallery in Khumjung village."
+  },
+  {
+   "id": "n2460373870",
+   "name": "Khumjung Gompa",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "everest",
+   "area": "Khumjung",
+   "lat": 27.825151,
+   "lng": 86.716183,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Khumjung village's Buddhist temple."
+  },
+  {
+   "id": "w210557290",
+   "name": "Ghantaghar",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "surkhet",
+   "area": "Birendranagar",
+   "lat": 28.597455,
+   "lng": 81.620374,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "The town's clock tower."
+  },
+  {
+   "id": "w232245392",
+   "name": "Joshi Talkies",
+   "kinds": [
+    "screen"
+   ],
+   "city": "dhangadhi",
+   "area": "Dhangadhi",
+   "lat": 28.70384,
+   "lng": 80.58192,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n2662636091",
+   "name": "Kalinchowk Bhagwati Temple",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "dolakha",
+   "area": "Kalinchowk",
+   "lat": 27.757778,
+   "lng": 86.033737,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Pilgrim shrine, 150 m from the top cable car station."
+  },
+  {
+   "id": "w1079358899",
+   "name": "Chandannath Temple",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "rara",
+   "area": "Jumla",
+   "lat": 29.274191,
+   "lng": 82.183432,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "w353910330",
+   "name": "Girija Chalchitra Mandir",
+   "kinds": [
+    "screen"
+   ],
+   "city": "janakpur",
+   "area": "Janakpur",
+   "lat": 26.728041,
+   "lng": 85.936849,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n2590117371",
+   "name": "Himalayan Hall",
+   "kinds": [
+    "screen"
+   ],
+   "city": "biratnagar",
+   "area": "Biratnagar",
+   "lat": 26.45401,
+   "lng": 87.278169,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n9865172203",
+   "name": "QFX Birtamode",
+   "kinds": [
+    "screen"
+   ],
+   "city": "jhapa",
+   "area": "Birtamod",
+   "lat": 26.6432,
+   "lng": 87.99083,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Movies on the highway in Birtamod."
+  },
+  {
+   "id": "w235800150",
+   "name": "Himalayan Goodrick Tea Estate",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "jhapa",
+   "area": "Damak",
+   "lat": 26.662581,
+   "lng": 87.673608,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Flat rows of tea at the edge of Damak."
+  },
+  {
+   "id": "n2155539389",
+   "name": "Apsana Cinema",
+   "kinds": [
+    "screen"
+   ],
+   "city": "ilam",
+   "area": "Fikkal",
+   "lat": 26.89593,
+   "lng": 88.068072,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": null
+  },
+  {
+   "id": "n9776941356",
+   "name": "Pathibhara Temple",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "ilam",
+   "area": "Near Kanyam",
+   "lat": 26.826072,
+   "lng": 88.075714,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Temple in the hills below Kanyam."
+  },
+  {
+   "id": "w115379177",
+   "name": "Swayambhunath",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "kathmandu",
+   "area": "Swayambhu",
+   "lat": 27.715166,
+   "lng": 85.290356,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Hilltop stupa west of the centre. The name means self-arisen."
+  },
+  {
+   "id": "w311127880",
+   "name": "Kopan Monastery",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "kathmandu",
+   "area": "Kopan",
+   "lat": 27.742264,
+   "lng": 85.363833,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Monastery up in Kopan, north of Boudha."
+  },
+  {
+   "id": "w166915129",
+   "name": "Jyapu Samaj Museum",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "kathmandu",
+   "area": "Patan",
+   "lat": 27.67378,
+   "lng": 85.331936,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Museum of the Jyapu community in Patan."
+  },
+  {
+   "id": "n553340076",
+   "name": "Namo Buddha Stupa",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "dhulikhel",
+   "area": "Namobuddha",
+   "lat": 27.573236,
+   "lng": 85.582567,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "The stupa itself, a short walk from the big monastery."
+  },
+  {
+   "id": "n10083390106",
+   "name": "Ethnic Tharu Museum",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "chitwan",
+   "area": "Near Meghauli",
+   "lat": 27.616468,
+   "lng": 84.241936,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Tharu museum a few kilometres north of Meghauli."
+  },
+  {
+   "id": "w187063089",
+   "name": "Maula Kalika Temple",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "chitwan",
+   "area": "Gaindakot",
+   "lat": 27.727538,
+   "lng": 84.408713,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Hilltop temple across the river from Narayangadh."
+  },
+  {
+   "id": "w209782172",
+   "name": "Kalaiya Darbar",
+   "kinds": [
+    "wonder"
+   ],
+   "city": "birgunj",
+   "area": "Kalaiya",
+   "lat": 27.026366,
+   "lng": 84.998957,
+   "hours": null,
+   "website": null,
+   "phone": null,
+   "line": "Old palace in the middle of Kalaiya, east of Birgunj."
   }
  ]
 }

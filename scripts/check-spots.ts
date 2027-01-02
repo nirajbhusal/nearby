@@ -1,8 +1,9 @@
 /** The four buckets: place data, search, links, dealt plans, festivals and older saved places. */
 import assert from "node:assert/strict";
 import { GLYPHS, glyphFor } from "../src/components/spots/glyphs";
-import { countdown, happeningById, happeningCalendar, happeningHref, HAPPENINGS, happeningsAt } from "../src/lib/happenings";
+import { byMonth, countdown, happeningCities, searchHappenings, happeningById, happeningCalendar, happeningHref, HAPPENINGS, happeningsAt } from "../src/lib/happenings";
 import { parseProfile, parseSaved } from "../src/lib/local-profile";
+import { haversineKm } from "../src/lib/geo";
 import { readableHours } from "../src/lib/nepal/format";
 import { BUCKETS, CITIES } from "../src/lib/spots/buckets";
 import { PLAN_CITIES, SPOTS, dealPlan, kindLabels, nearestCity, searchSpots, spotById, spotsInBucket, spotsNear } from "../src/lib/spots/data";
@@ -36,8 +37,8 @@ for (const bucket of BUCKETS) {
   }
 }
 
-assert.equal(CITIES.length, 15, "fifteen destinations");
-assert.equal(SPOTS.length, 426, "every listed place is loaded");
+assert.equal(CITIES.length, 29, "twenty-nine destinations");
+assert.equal(SPOTS.length, 660, "every listed place is loaded");
 for (const city of CITIES) {
   assert.ok(SPOTS.some((spot) => spot.city === city.id), `${city.id} has places`);
 }
@@ -84,21 +85,31 @@ for (const city of PLAN_CITIES) {
     const plan = dealPlan(city.id, () => step / 40);
     assert.deepEqual(plan.map((spot) => spot.bucket), ["eat", "hangout", "play"]);
     assert.ok(plan.every((spot) => spot.city === city.id));
+    for (const [index, spot] of plan.slice(1).entries()) assert.ok(haversineKm(plan[index].lat, plan[index].lng, spot.lat, spot.lng) <= 12, `${city.id} stops are close together`);
   }
 }
 
 // Festivals, by the date in Nepal
 const at = (iso: string) => happeningsAt(new Date(iso)).on.map((item) => item.id);
-assert.deepEqual(at("2026-12-27T18:14:00Z"), [], "still the 27th in Nepal");
-assert.deepEqual(at("2026-12-27T18:16:00Z"), ["pokhara-street-festival-2027"], "just past midnight on the 28th");
-assert.deepEqual(at("2027-01-01T18:00:00Z"), ["pokhara-street-festival-2027", "bandipur-new-year-street-festival-2027"], "the last day counts");
-assert.deepEqual(at("2027-01-01T18:16:00Z"), ["thaiba-fest-2027"]);
+assert.ok(!at("2026-12-27T18:14:00Z").includes("pokhara-street-festival-2027"), "still the 27th in Nepal");
+assert.ok(at("2026-12-27T18:16:00Z").includes("pokhara-street-festival-2027"), "just past midnight on the 28th");
+assert.ok(at("2027-01-01T18:00:00Z").includes("pokhara-street-festival-2027"), "the last day counts");
+assert.ok(!at("2027-01-01T18:16:00Z").includes("pokhara-street-festival-2027"));
+assert.equal(at("2027-01-01T18:16:00Z")[0], "thaiba-fest-2027", "a one-day event comes before the long fairs");
+assert.equal(at("2027-01-15T06:00:00Z")[0], "maghe-sankranti-2027", "a countrywide festival leads the day");
 const streetFestival = happeningById("pokhara-street-festival-2027");
 assert.ok(streetFestival);
 assert.equal(countdown(streetFestival, new Date("2026-12-28T11:00:00Z")), "On now");
 assert.equal(countdown(streetFestival, new Date("2026-12-27T06:00:00Z")), "Tomorrow");
 assert.equal(new Set(HAPPENINGS.map((item) => item.id)).size, HAPPENINGS.length, "event ids are unique");
-assert.ok(HAPPENINGS.length >= 20, "the calendar covers more than the valley and Pokhara");
+assert.ok(HAPPENINGS.length >= 100, "the calendar covers the whole year and the whole country");
+const newYear = new Date("2027-01-02T06:00:00Z");
+assert.deepEqual(byMonth(happeningsAt(newYear).next).map((month) => month.id), [...new Set(happeningsAt(newYear).next.map((item) => item.start.slice(0, 7)))], "months run in order, once each");
+assert.ok(happeningCities(newYear).some((city) => city.id === "chitwan"), "towns with their own events get a chip");
+assert.ok(searchHappenings("chitwan mahotsav", newYear).some((item) => item.id === "chitwan-mahotsav-2027"));
+assert.ok(searchHappenings("dashain", newYear).some((item) => item.id === "dashain-2027"));
+assert.deepEqual(searchHappenings("zzzz", newYear), []);
+for (const item of HAPPENINGS) for (const id of item.also ?? []) assert.ok(CITIES.some((city) => city.id === id), `${item.id} also names a known town`);
 for (const item of HAPPENINGS) {
   assert.ok(item.start <= item.end && item.source.startsWith("https://"), `${item.id} has dates and a source`);
   assert.equal(happeningHref(item.id), `/happening/${item.id}/`);

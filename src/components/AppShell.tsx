@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { CalendarDays, CalendarHeart, House, KeyRound, MessageCircle, Music, PanelLeft, Search, Ticket, Trophy, User, Utensils } from "lucide-react";
+import { CalendarDays, CalendarHeart, House, KeyRound, MessageCircle, Music, PanelLeft, PartyPopper, Search, Ticket, Trophy, User, Utensils } from "lucide-react";
 import { BrandLockup, BrandMark } from "@/components/brand/Logo";
 import { InstallBridge } from "@/components/InstallPrompt";
 import { AvatarFace } from "@/components/ProfileAvatar";
@@ -40,6 +40,7 @@ const MAIN = [
 
 const SOCIAL = [
   { href: "/weekly", label: "On this week", icon: CalendarDays },
+  { href: "/festivals", label: "Festivals", icon: PartyPopper },
   { href: "/best", label: "Top picks", icon: Trophy },
 ];
 

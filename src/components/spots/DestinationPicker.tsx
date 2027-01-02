@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ALL_DESTINATIONS, CITIES } from "@/lib/spots/buckets";
 import type { ExplorerCity } from "@/lib/spots/types";
+
+/** How many wrapping chips show before the rest fold behind a button. */
+const FOLDED = 8;
 
 type Props = {
   value: ExplorerCity;
@@ -10,7 +13,7 @@ type Props = {
   includeAll?: boolean;
   cities?: typeof CITIES;
   label?: string;
-  /** Wrapping chips show every destination. A row stays compact on explorer pages. */
+  /** Wrapping chips open up to show every destination. A row stays compact on explorer pages. */
   layout?: "row" | "wrap";
 };
 
@@ -29,6 +32,7 @@ export function DestinationPicker({
   layout = "row",
 }: Props) {
   const items = includeAll ? [ALL_DESTINATIONS, ...cities] : cities;
+  const [unfolded, setUnfolded] = useState(false);
   const rowRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number; moved: boolean; pointerId: number } | null>(null);
 
@@ -54,7 +58,9 @@ export function DestinationPicker({
     return () => row.removeEventListener("wheel", onWheel);
   }, [layout]);
 
-  const chips = items.map((item) => (
+  const fold = layout === "wrap" && !unfolded && items.length > FOLDED + 2;
+  const shown = fold ? items.filter((item, index) => index < FOLDED || item.id === value) : items;
+  const chips = shown.map((item) => (
     <button
       key={item.id}
       type="button"
@@ -70,6 +76,11 @@ export function DestinationPicker({
     return (
       <div className="chip-wrap dest-wrap" role="group" aria-label={label}>
         {chips}
+        {fold ? (
+          <button type="button" className="chip chip-more" aria-expanded={false} onClick={() => setUnfolded(true)}>
+            {items.length - shown.length} more
+          </button>
+        ) : null}
       </div>
     );
   }

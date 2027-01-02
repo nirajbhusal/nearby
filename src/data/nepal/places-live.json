@@ -1,5 +1,5 @@
 {
- "source": "Neighbourhoods and stays from nomad-stays.json, which holds the sources for each record",
+ "source": "Neighbourhoods and stays. Sources for the original Kathmandu and Pokhara records are in nomad-stays.json. Records with an n or w number are OpenStreetMap nodes and ways",
  "places": [
   {
    "id": "area-thamel",
@@ -1425,6 +1425,1196 @@
    "price": null,
    "price_as_of": null,
    "line": null
+  },
+  {
+   "id": "area-devghat",
+   "name": "Devghat",
+   "kinds": [
+    "area"
+   ],
+   "city": "chitwan",
+   "area": "Devghat",
+   "lat": 27.73919,
+   "lng": 84.42543,
+   "approx": true,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Small settlement north of Bharatpur."
+  },
+  {
+   "id": "area-meghauli",
+   "name": "Meghauli",
+   "kinds": [
+    "area"
+   ],
+   "city": "chitwan",
+   "area": "Meghauli",
+   "lat": 27.581228,
+   "lng": 84.234863,
+   "approx": true,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Village base with a community forest entrance close by."
+  },
+  {
+   "id": "chi-stay-n3392362856",
+   "name": "CMT Resort",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "chitwan",
+   "area": "Bharatpur",
+   "lat": 27.670404,
+   "lng": 84.437481,
+   "approx": false,
+   "website": "https://www.cmtresort.com",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "chi-stay-n4382219391",
+   "name": "Hotel Elephant Camp & Korean Restaurant",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "chitwan",
+   "area": "Sauraha",
+   "lat": 27.576852,
+   "lng": 84.495657,
+   "approx": false,
+   "website": "https://www.hotelelephantcamp.com",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Hotel with a Korean restaurant attached."
+  },
+  {
+   "id": "chi-stay-n5911890137",
+   "name": "Happy Lemon Tree Lodge",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "chitwan",
+   "area": "Sauraha",
+   "lat": 27.581632,
+   "lng": 84.49101,
+   "approx": false,
+   "website": "https://www.happylemontreelodge.com",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "chi-stay-n1036992021",
+   "name": "Jungle Safari Lodge",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "chitwan",
+   "area": "Sauraha",
+   "lat": 27.578381,
+   "lng": 84.494365,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "chi-stay-n1036992022",
+   "name": "River View Jungle Camp",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "chitwan",
+   "area": "Sauraha",
+   "lat": 27.578586,
+   "lng": 84.493931,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "het-stay-n4915169521",
+   "name": "Hotel Samana",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "hetauda",
+   "area": "Hetauda",
+   "lat": 27.42758,
+   "lng": 85.03135,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "het-stay-n4349824589",
+   "name": "Gaurisankar Guest House",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "hetauda",
+   "area": "Daman",
+   "lat": 27.611674,
+   "lng": 85.094336,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "A short walk north of the Daman view tower."
+  },
+  {
+   "id": "area-birgunj",
+   "name": "Birgunj",
+   "kinds": [
+    "area"
+   ],
+   "city": "birgunj",
+   "area": "Birgunj",
+   "lat": 27.0135,
+   "lng": 84.8764,
+   "approx": true,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Border city, across from Raxaul."
+  },
+  {
+   "id": "area-kalaiya",
+   "name": "Kalaiya",
+   "kinds": [
+    "area"
+   ],
+   "city": "birgunj",
+   "area": "Kalaiya",
+   "lat": 27.032719,
+   "lng": 85.00219,
+   "approx": true,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Bara's district headquarters, east of Birgunj."
+  },
+  {
+   "id": "bir-stay-w345741311",
+   "name": "Hotel Makalu",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "birgunj",
+   "area": "Birgunj",
+   "lat": 27.00845,
+   "lng": 84.87428,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "bir-stay-n2498287915",
+   "name": "Shamjhana Hotel",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "birgunj",
+   "area": "Birgunj",
+   "lat": 27.023155,
+   "lng": 84.884067,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "kat-stay-n4400954924",
+   "name": "Hotel Roadhouse",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "kathmandu",
+   "area": "Thamel",
+   "lat": 27.714419,
+   "lng": 85.310319,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Hotel with its own pizza and coffee place, near Thamel Chowk."
+  },
+  {
+   "id": "nag-stay-n1500932989",
+   "name": "Hotel Unkai",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "nagarkot",
+   "area": "Nagarkot",
+   "lat": 27.728082,
+   "lng": 85.526391,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "nag-stay-n1341029439",
+   "name": "Country Villa",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "nagarkot",
+   "area": "Nagarkot",
+   "lat": 27.72684,
+   "lng": 85.525231,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "nag-stay-n9795939517",
+   "name": "Zaika Resort",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "nagarkot",
+   "area": "Nagarkot",
+   "lat": 27.725065,
+   "lng": 85.524976,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "nag-stay-n3476798419",
+   "name": "Jhule Organic Farm House",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "nagarkot",
+   "area": "Jhule, Shankharapur",
+   "lat": 27.77342,
+   "lng": 85.493326,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Farm guest house beside the forest."
+  },
+  {
+   "id": "area-panauti",
+   "name": "Panauti",
+   "kinds": [
+    "area"
+   ],
+   "city": "dhulikhel",
+   "area": "Panauti",
+   "lat": 27.585045,
+   "lng": 85.516022,
+   "approx": true,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Old town with a medieval core."
+  },
+  {
+   "id": "dhu-stay-n1418994798",
+   "name": "Ananda Café and Guesthouse",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "dhulikhel",
+   "area": "Panauti",
+   "lat": 27.58502,
+   "lng": 85.51699,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Steps from the Panauti Museum."
+  },
+  {
+   "id": "dhu-stay-n1730543577",
+   "name": "Namo Buddha Resort",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "dhulikhel",
+   "area": "Namobuddha",
+   "lat": 27.580539,
+   "lng": 85.59008,
+   "approx": false,
+   "website": "https://namobuddharesort.com",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "pok-stay-w545413358",
+   "name": "Nepalaya Eco Hostel",
+   "kinds": [
+    "hostel"
+   ],
+   "city": "pokhara",
+   "area": "Lakeside",
+   "lat": 28.20955,
+   "lng": 83.960128,
+   "approx": false,
+   "website": "https://www.soundhealingnepal.com",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "area-begnas-tal",
+   "name": "Begnas Tal",
+   "kinds": [
+    "area"
+   ],
+   "city": "pokhara",
+   "area": "Begnas",
+   "lat": 28.16898,
+   "lng": 84.09052,
+   "approx": true,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Lake neighbourhood a good way east of the city."
+  },
+  {
+   "id": "pok-stay-w742783829",
+   "name": "Goodluck Resort",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "pokhara",
+   "area": "Lekhnath",
+   "lat": 28.160595,
+   "lng": 84.078654,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "ban-stay-w340743739",
+   "name": "Hotel Red Rose",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "bandipur",
+   "area": "Bandipur bazaar",
+   "lat": 27.93751,
+   "lng": 84.40655,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "gor-stay-n1461362183",
+   "name": "Hotel Gorkha Bisauni",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "gorkha",
+   "area": "Gorkha bazaar",
+   "lat": 27.995963,
+   "lng": 84.625103,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "mus-stay-n297440084",
+   "name": "Shangri La",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "mustang",
+   "area": "Kagbeni",
+   "lat": 28.836432,
+   "lng": 83.783048,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "mus-stay-n4389545552",
+   "name": "Show Boat Hotel and Ama Chorten Cafe",
+   "kinds": [
+    "hostel"
+   ],
+   "city": "mustang",
+   "area": "Kagbeni",
+   "lat": 28.838226,
+   "lng": 83.784666,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "mus-stay-n973490389",
+   "name": "Lo Manthang Guesthouse",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "mustang",
+   "area": "Lo Manthang",
+   "lat": 29.182721,
+   "lng": 83.95757,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Right beside the old palace."
+  },
+  {
+   "id": "ann-stay-w335030469",
+   "name": "Hotel Hilltop & Restaurant",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "annapurna",
+   "area": "Ghorepani",
+   "lat": 28.402408,
+   "lng": 83.698953,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "area-ghandruk",
+   "name": "Ghandruk",
+   "kinds": [
+    "area"
+   ],
+   "city": "annapurna",
+   "area": "Annapurna",
+   "lat": 28.376865,
+   "lng": 83.807793,
+   "approx": true,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Gurung village of stone houses, facing Annapurna South."
+  },
+  {
+   "id": "area-manang",
+   "name": "Manang",
+   "kinds": [
+    "area"
+   ],
+   "city": "annapurna",
+   "area": "Manang",
+   "lat": 28.66611,
+   "lng": 84.02312,
+   "approx": true,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Village at about 3,500 m, with Tilicho Lake to the west."
+  },
+  {
+   "id": "ann-stay-w618570934",
+   "name": "Hotel Marshyangdi Mandala",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "annapurna",
+   "area": "Chame",
+   "lat": 28.55131,
+   "lng": 84.24329,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "gor-stay-n3144947770",
+   "name": "Riverside Springs Resort",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "gorkha",
+   "area": "Kurintar",
+   "lat": 27.874627,
+   "lng": 84.616457,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "gor-stay-w547204810",
+   "name": "Summit River Lodge",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "gorkha",
+   "area": "Kurintar",
+   "lat": 27.879279,
+   "lng": 84.612481,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "mus-stay-w275429309",
+   "name": "The Paths of Dream",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "mustang",
+   "area": "Ranipauwa, Muktinath",
+   "lat": 28.81642,
+   "lng": 83.86611,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Half a kilometre below the temple."
+  },
+  {
+   "id": "tan-stay-n3356227262",
+   "name": "Hotel Gauri Shankar",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "tansen",
+   "area": "Silkhan Tole, Tansen",
+   "lat": 27.867083,
+   "lng": 83.542992,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "area-makhan-tol",
+   "name": "Makhan Tol",
+   "kinds": [
+    "area"
+   ],
+   "city": "tansen",
+   "area": "Tansen",
+   "lat": 27.86682,
+   "lng": 83.54586,
+   "approx": true,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "dan-stay-n4803483426",
+   "name": "Hotel City Plaza",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "dang",
+   "area": "Ghorahi",
+   "lat": 28.039542,
+   "lng": 82.486615,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "tan-stay-w238941947",
+   "name": "Srinagar Hotel",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "tansen",
+   "area": "Srinagar, Tansen",
+   "lat": 27.871492,
+   "lng": 83.536971,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "dan-stay-n5836085947",
+   "name": "Western Palace",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "dang",
+   "area": "Tulsipur",
+   "lat": 28.133047,
+   "lng": 82.301547,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "nep-stay-w560728010",
+   "name": "Hotel White House Regency",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "nepalgunj",
+   "area": "Nepalgunj",
+   "lat": 28.110955,
+   "lng": 81.663405,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "nep-stay-w396391861",
+   "name": "Hotel Maruti Nandan",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "nepalgunj",
+   "area": "Nepalgunj",
+   "lat": 28.065861,
+   "lng": 81.630408,
+   "approx": false,
+   "website": "https://www.hotelmarutinandan.com",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "lum-stay-n3500477826",
+   "name": "Korean Monastery",
+   "kinds": [
+    "hostel"
+   ],
+   "city": "lumbini",
+   "area": "Monastic zone, Lumbini",
+   "lat": 27.47886,
+   "lng": 83.27154,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "A hostel bed in the monastic zone, next door to the temples."
+  },
+  {
+   "id": "bha-stay-n4147034196",
+   "name": "Ashoka Intl",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "bhairahawa",
+   "area": "Bhairahawa",
+   "lat": 27.501113,
+   "lng": 83.457849,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "but-stay-n5784676557",
+   "name": "Umai Garden Resort",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "butwal",
+   "area": "Siddhartha Highway, Tilottama",
+   "lat": 27.664861,
+   "lng": 83.464836,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "area-bhedetar",
+   "name": "Bhedetar",
+   "kinds": [
+    "area"
+   ],
+   "city": "dharan",
+   "area": "Bhedetar",
+   "lat": 26.86796,
+   "lng": 87.32339,
+   "approx": true,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Cool hill stop above Dharan with a glass-bottom skywalk."
+  },
+  {
+   "id": "dha-stay-w466529958",
+   "name": "Mansanta Gallery Resort",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "dharan",
+   "area": "Bhedetar",
+   "lat": 26.859175,
+   "lng": 87.32025,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "area-hile",
+   "name": "Hile",
+   "kinds": [
+    "area"
+   ],
+   "city": "dharan",
+   "area": "Hile",
+   "lat": 27.032683,
+   "lng": 87.314202,
+   "approx": true,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Hill bazaar for a plate of sukuti and a warm tongba."
+  },
+  {
+   "id": "ita-stay-w596620224",
+   "name": "Mechikali Lakeside Hotel",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "itahari",
+   "area": "Itahari",
+   "lat": 26.663012,
+   "lng": 87.277951,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Hotel beside the town's boating pond."
+  },
+  {
+   "id": "area-namche-bazaar",
+   "name": "Namche Bazaar",
+   "kinds": [
+    "area"
+   ],
+   "city": "everest",
+   "area": "Khumbu",
+   "lat": 27.804166,
+   "lng": 86.709796,
+   "approx": true,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Car-free mountain town in the Khumbu."
+  },
+  {
+   "id": "eve-stay-n4866107279",
+   "name": "The Nest at Namche",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "everest",
+   "area": "Namche Bazaar",
+   "lat": 27.803935,
+   "lng": 86.709243,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "eve-stay-w539960397",
+   "name": "Everest View Hotel",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "everest",
+   "area": "Syangboche",
+   "lat": 27.816706,
+   "lng": 86.723509,
+   "approx": false,
+   "website": "http://www.hoteleverestview.com",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "eve-stay-w319378288",
+   "name": "Everest Bakery Lodge",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "everest",
+   "area": "Khumjung",
+   "lat": 27.822875,
+   "lng": 86.720469,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "rar-stay-n13195396083",
+   "name": "Hotel Kanjirowa",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "rara",
+   "area": "Jumla",
+   "lat": 29.272803,
+   "lng": 82.193615,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "dol-stay-n9557169717",
+   "name": "Hotel Golden Stupa",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "dolakha",
+   "area": "Kuri",
+   "lat": 27.747037,
+   "lng": 86.031866,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "bar-stay-n6091307750",
+   "name": "Samarth Bardia Adventure Resort",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "bardiya",
+   "area": "Thakurdwara",
+   "lat": 28.463855,
+   "lng": 81.249092,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "eve-stay-w345405877",
+   "name": "Namaste Lodge Restaurant & Bar",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "everest",
+   "area": "Phakding",
+   "lat": 27.74013,
+   "lng": 86.71262,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "eve-stay-w249739198",
+   "name": "Khumbhu Resort",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "everest",
+   "area": "Lukla",
+   "lat": 27.6891,
+   "lng": 86.72986,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "eve-stay-w312775998",
+   "name": "Panorama Lodge and Restaurant",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "everest",
+   "area": "Namche Bazaar",
+   "lat": 27.804204,
+   "lng": 86.71213,
+   "approx": false,
+   "website": "https://www.panoramalodge.com.np/home",
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "sur-stay-n5216241123",
+   "name": "Hotel De Namaste",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "surkhet",
+   "area": "Birendranagar",
+   "lat": 28.598434,
+   "lng": 81.618725,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "sur-stay-w780272366",
+   "name": "Koldada Tharu Homestay",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "surkhet",
+   "area": "Koldada",
+   "lat": 28.59315,
+   "lng": 81.578398,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Tharu homestay west of town, in Koldada."
+  },
+  {
+   "id": "dol-stay-n7026161315",
+   "name": "Hillside Resort",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "dolakha",
+   "area": "Kuri",
+   "lat": 27.74692,
+   "lng": 86.031866,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "area-kuri",
+   "name": "Kuri",
+   "kinds": [
+    "area"
+   ],
+   "city": "dolakha",
+   "area": "Kalinchowk",
+   "lat": 27.74747,
+   "lng": 86.03171,
+   "approx": true,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Village below the Kalinchowk Bhagwati shrine."
+  },
+  {
+   "id": "dol-stay-n3973407694",
+   "name": "Hotel Gauri Himal",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "dolakha",
+   "area": "Jiri",
+   "lat": 27.636686,
+   "lng": 86.228584,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "area-murma",
+   "name": "Murma",
+   "kinds": [
+    "area"
+   ],
+   "city": "rara",
+   "area": "Rara",
+   "lat": 29.528956,
+   "lng": 82.045481,
+   "approx": true,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Village to the west of Rara lake."
+  },
+  {
+   "id": "bir-stay-n9793144503",
+   "name": "Metro Guest House and Restaurant",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "biratnagar",
+   "area": "Biratnagar",
+   "lat": 26.454729,
+   "lng": 87.280727,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "jha-stay-n2037759761",
+   "name": "Hotel OSeen",
+   "kinds": [
+    "hotel"
+   ],
+   "city": "jhapa",
+   "area": "Bhadrapur",
+   "lat": 26.56882,
+   "lng": 88.07545,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "ila-stay-n4591768389",
+   "name": "Barpipal Bisauni Homestay",
+   "kinds": [
+    "guesthouse"
+   ],
+   "city": "ilam",
+   "area": "Suryodaya",
+   "lat": 26.884201,
+   "lng": 88.042116,
+   "approx": false,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": null
+  },
+  {
+   "id": "area-sri-antu",
+   "name": "Sri Antu",
+   "kinds": [
+    "area"
+   ],
+   "city": "ilam",
+   "area": "Ilam",
+   "lat": 26.880987,
+   "lng": 88.130738,
+   "approx": true,
+   "website": null,
+   "perks": [],
+   "price": null,
+   "price_as_of": null,
+   "line": "Hill village at about 1,520 m, out towards the eastern border."
   }
  ]
 }

@@ -10,7 +10,7 @@ four buckets:
 | Live | `/live` | Neighbourhoods, hostels, coliving, apartments, guesthouses, hotels |
 | Play | `/play` | Adrenaline, splash, games and rides, movies and stage, museums, festivals |
 
-Around them: **On this week** (`/weekly`, what comes round every week, by day), **The buzz** (`/feed`, posts by neighbourhood), **Top picks** (`/best`,
+Around them: **On this week** (`/weekly`, what comes round every week, by day), **The buzz** (`/feed`, posts by neighbourhood), **Festivals** (`/festivals`, by month and by town), **Top picks** (`/best`,
 ranked by reviews) and **Your plans** (`/profile`, everything you said "I'm in" to).
 
 **Live:** [https://nirajbhusal.github.io/nearby/](https://nirajbhusal.github.io/nearby/)
@@ -60,10 +60,10 @@ goes to `/live`.
 
 | File | What it is |
 | --- | --- |
-| `cafes-food.json` | 166 places to eat, from OpenStreetMap |
-| `places-hangout.json`, `places-play.json` | 93 places each, hand-picked from OpenStreetMap. The original Kathmandu and Pokhara rows came from `scripts/build-social-places.mjs` |
-| `places-live.json` | 19 neighbourhoods and 55 stays. Sources for the original Kathmandu and Pokhara stays are in `nomad-stays.json` |
-| `festivals.json` | Upcoming festivals. Each has a source link, and `certain: false` when the date could still move |
+| `cafes-food.json` | 219 places to eat, from OpenStreetMap |
+| `places-hangout.json`, `places-play.json` | 131 hangouts and 166 fun things to do, hand-picked from OpenStreetMap. The original Kathmandu and Pokhara rows came from `scripts/build-social-places.mjs` |
+| `places-live.json` | 34 neighbourhoods and villages and 110 stays. Sources for the original Kathmandu and Pokhara stays are in `nomad-stays.json`. An id ending in an `n` or `w` number is an OpenStreetMap node or way |
+| `festivals.json` | Festivals, concerts, fairs and races. Each has a source link, and `certain: false` when the date could still move. `city` is a destination id, `all` for the whole country, or a town we have no places for yet. `also` names more destinations |
 | `weekly.json` | Things that come round every week: gigs, markets, open mics, runs. Each has a source link and a `checked` date |
 | `province-boundaries.json`, `nepal-outline.geojson` | Country outline and provinces for the map, from the Survey Department of Nepal official map of 18 May 2020, including Lipulekh, Kalapani and Limpiyadhura |
 

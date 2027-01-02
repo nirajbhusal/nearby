@@ -12,6 +12,7 @@ for (const [path, title, bucket] of [
   ["/feed", "The buzz", null],
   ["/weekly", "On this week", null],
   ["/nearby/weekly/?day=fri", "On this week", null],
+  ["/festivals", "Festivals", null],
   ["/best", "Top picks", null],
   ["/join", "Join in", null],
   ["/profile", "You", null],

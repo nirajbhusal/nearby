@@ -22,6 +22,7 @@ const shell = [
   "play/index.html",
   "feed/index.html",
   "weekly/index.html",
+  "festivals/index.html",
   "best/index.html",
   "join/index.html",
   "profile/index.html",

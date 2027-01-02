@@ -29,11 +29,11 @@ export default function AboutPage() {
         <h2 className="shout">Where it all comes from</h2>
         <p>
           We picked the places by hand, from OpenStreetMap and, for places to live, mostly from their own websites. The hangouts and
-          fun were last pulled on 28 December 2026, the food and places to live in September 2026. We haven&rsquo;t knocked on every door,
-          so check before a big trip. The flyers are drawings, not photos of the venue.
+          fun were last pulled on 28 December 2026, the food and places to live in September 2026. The newest towns, and the places that came
+          with them, were read on 1 and 2 January 2027. We haven&rsquo;t knocked on every door, so check before a big trip. The flyers are drawings, not photos of the venue.
         </p>
         <p>
-          Festival dates come from published calendars. Each event opens inside Nearby, with a small link back to the original note. Some follow the moon and get confirmed late, so
+          Festival dates come from organisers, news reports and published calendars. Each event opens inside Nearby, with a small link back to the original note. Some follow the moon and get confirmed late, so
           we say when a date could still move.
         </p>
         <p>
