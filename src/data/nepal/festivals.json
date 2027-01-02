@@ -1,97 +1,492 @@
 [
- {
-  "id": "pokhara-street-festival-2027",
-  "name": "Pokhara Street Festival",
-  "start": "2026-12-28",
-  "end": "2027-01-01",
-  "city": "pokhara",
-  "where": "Lakeside, Fishtail Gate to Jarebar",
-  "line": "Eat on the street, dance on the street. Nearly four kilometres of Lakeside turns into one long party.",
-  "certain": true,
-  "lat": 28.2096,
-  "lng": 83.956,
-  "facts": [
-   "The 28th edition, organised by REBAN Pokhara.",
-   "Food, live music, folk performances and cultural displays.",
-   "An opening procession is due to start from Khahare Chowk.",
-   "First held in 1998."
-  ],
-  "source": "https://thehimalayantimes.com/nepal/pokhara-street-festival-kicks-off-with-five-days-of-food-music-and-culture"
- },
- {
-  "id": "sonam-losar-2027",
-  "name": "Sonam Losar",
-  "start": "2027-02-07",
-  "end": "2027-02-07",
-  "city": "kathmandu",
-  "where": "Boudha and around the valley",
-  "line": "Tamang New Year. Music, dance and everyone in their best.",
-  "certain": true,
-  "source": "https://theglocalvillage.com/journal/nepal-festivals-2027"
- },
- {
-  "id": "gyalpo-losar-2027",
-  "name": "Gyalpo Losar",
-  "start": "2027-03-09",
-  "end": "2027-03-09",
-  "city": "kathmandu",
-  "where": "Boudhanath Stupa",
-  "line": "Sherpa and Tibetan New Year. New prayer flags and tsampa flying through the air.",
-  "certain": true,
-  "facts": [
-   "Boudhanath fills with families for the day."
-  ],
-  "source": "https://theglocalvillage.com/journal/nepal-festivals-2027"
- },
- {
-  "id": "holi-2027",
-  "name": "Holi",
-  "start": "2027-03-21",
-  "end": "2027-03-21",
-  "city": "both",
-  "where": "Kathmandu, Pokhara and every street between",
-  "line": "Colour everywhere, water from every roof. Wear something you never want back.",
-  "certain": true,
-  "source": "https://theglocalvillage.com/journal/nepal-festivals-2027"
- },
- {
-  "id": "bisket-jatra-2027",
-  "name": "Bisket Jatra",
-  "start": "2027-04-10",
-  "end": "2027-04-18",
-  "city": "kathmandu",
-  "where": "Bhaktapur",
-  "line": "Giant chariots, a tug of war and a whole city yelling. Bhaktapur at full volume.",
-  "certain": false,
-  "facts": [
-   "A nine-day Newar festival around the new year.",
-   "Related events also run in Madhyapur Thimi and Bode."
-  ],
-  "source": "https://kathmanduvalleytours.com/festivals/calendar/"
- },
- {
-  "id": "nepali-new-year-2084",
-  "name": "Nepali New Year 2084",
-  "start": "2027-04-14",
-  "end": "2027-04-14",
-  "city": "both",
-  "where": "Everywhere",
-  "line": "New year, take two. Baishakh 1 is made for a picnic or a party.",
-  "certain": true,
-  "source": "https://kathmanduvalleytours.com/festivals/calendar/"
- },
- {
-  "id": "indra-jatra-2027",
-  "name": "Indra Jatra",
-  "start": "2027-09-14",
-  "end": "2027-09-14",
-  "city": "kathmandu",
-  "where": "Kathmandu Durbar Square",
-  "line": "Masked dancers, the Kumari's chariot and old Kathmandu packed to the rooftops. This is the main day of about eight.",
-  "certain": false,
-  "facts": [
-   "The street festival runs for about eight days, centred on Kathmandu Durbar Square."
-  ],
-  "source": "https://kathmanduvalleytours.com/festivals/calendar/"
- }
+  {
+    "id": "pokhara-street-festival-2027",
+    "name": "Pokhara Street Festival",
+    "start": "2026-12-28",
+    "end": "2027-01-01",
+    "city": "pokhara",
+    "where": "Lakeside, Fishtail Gate to Jarebar",
+    "line": "Eat on the street, dance on the street. Nearly four kilometres of Lakeside turns into one long party.",
+    "certain": true,
+    "lat": 28.2096,
+    "lng": 83.956,
+    "facts": [
+      "The 28th edition, organised by REBAN Pokhara.",
+      "Food, live music, folk performances and cultural displays.",
+      "An opening procession is due to start from Khahare Chowk.",
+      "First held in 1998."
+    ],
+    "source": "https://thehimalayantimes.com/nepal/pokhara-street-festival-kicks-off-with-five-days-of-food-music-and-culture"
+  },
+  {
+    "id": "bandipur-new-year-street-festival-2027",
+    "name": "Bandipur New Year street festival",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "city": "bandipur",
+    "where": "Bandipur bazaar",
+    "line": "A hill-town New Year with food stalls, music and a slower street than the big cities.",
+    "certain": true,
+    "lat": 27.9378,
+    "lng": 84.4063,
+    "facts": [
+      "Two days, 31 December and 1 January, organised by REBAN with local tourism groups.",
+      "Food stalls and a musical performance by Dhiraj Rai."
+    ],
+    "source": "https://thehimalayantimes.com/business/bandipur-to-welcome-2027-with-two-day-street-food-festival"
+  },
+  {
+    "id": "thaiba-fest-2027",
+    "name": "Thaiba Fest",
+    "start": "2027-01-02",
+    "end": "2027-01-02",
+    "city": "kathmandu",
+    "where": "Thaiba, Godawari",
+    "line": "A free daytime music festival on the valley rim, with Kutumba and a long bill of local acts.",
+    "certain": true,
+    "lat": 27.616,
+    "lng": 85.348,
+    "facts": [
+      "Listed for 2 January from 10am.",
+      "The published bill includes Kutumba, Madan Krishna Shrestha and Salina BK."
+    ],
+    "source": "https://nepalitimes.com/about-town/archive/2027-01-01"
+  },
+  {
+    "id": "ilam-literature-festival-2027",
+    "name": "Ilam Literature Festival",
+    "start": "2027-01-08",
+    "end": "2027-01-09",
+    "city": "ilam",
+    "where": "Ilam Bazaar",
+    "line": "Two days of writers, talks and performances in the tea hills.",
+    "certain": true,
+    "lat": 26.909,
+    "lng": 87.926,
+    "facts": [
+      "The sixth edition, 8 and 9 January, theme Literature for Tourism.",
+      "Organised by the Literature, Art and Music Academy under Ilam Municipality.",
+      "The detailed programme was still being prepared when the dates were announced."
+    ],
+    "source": "https://icn.news/culture/sixth-ilam-literature-festival-january-2027"
+  },
+  {
+    "id": "pramod-kharel-dharan-2027",
+    "name": "Pramod Kharel live in Dharan",
+    "start": "2027-01-10",
+    "end": "2027-01-10",
+    "city": "dharan",
+    "where": "Dharan Rangashala",
+    "line": "An evening stadium show on the Surtal Musical Tour, with Parampara and guests.",
+    "certain": true,
+    "lat": 26.812,
+    "lng": 87.284,
+    "facts": [
+      "Listed for 10 January from 4pm.",
+      "The bill also names Trishna Gurung and The Collab."
+    ],
+    "source": "https://katajaam.com/events/nepal"
+  },
+  {
+    "id": "maghe-sankranti-2027",
+    "name": "Maghe Sankranti and Maghi",
+    "start": "2027-01-15",
+    "end": "2027-01-15",
+    "city": "all",
+    "where": "Devghat, river ghats and Tharu towns",
+    "line": "Sesame sweets, a cold dawn bath, and Maghi, the Tharu new year, on the same Friday.",
+    "certain": true,
+    "lat": 27.708,
+    "lng": 84.428,
+    "facts": [
+      "Friday 15 January, a public holiday on the Magh 1 date.",
+      "Devghat, near Bharatpur, is the big river gathering if you are in Chitwan.",
+      "Tharu communities keep Maghi as the turn of the year."
+    ],
+    "source": "https://nepal-tourism.com/blog/maghe-sankranti-nepal"
+  },
+  {
+    "id": "glory-fest-sauraha-2027",
+    "name": "Glory Fest Sauraha",
+    "start": "2027-01-15",
+    "end": "2027-01-15",
+    "city": "chitwan",
+    "where": "Sauraha City Hall",
+    "line": "A Maghe Sankranti morning of live music in Sauraha.",
+    "certain": true,
+    "lat": 27.5785,
+    "lng": 84.4945,
+    "facts": [
+      "Listed for 15 January from 8am, with Bridge Music."
+    ],
+    "source": "https://katajaam.com/events/nepal"
+  },
+  {
+    "id": "swar-biratnagar-2027",
+    "name": "Swar live in Biratnagar",
+    "start": "2027-01-15",
+    "end": "2027-01-15",
+    "city": "biratnagar",
+    "where": "Jain Bhawan Ground",
+    "line": "A Maghe Sankranti afternoon concert on the east side of the plains.",
+    "certain": true,
+    "lat": 26.46,
+    "lng": 87.279,
+    "facts": [
+      "Listed for 15 January from 3pm.",
+      "Ticket price on the listing: NPR 300. Check the source before you go."
+    ],
+    "source": "https://katajaam.com/events/nepal"
+  },
+  {
+    "id": "bardiya-rajapur-magh-mahotsav-2027",
+    "name": "Rajapur Magh festival",
+    "start": "2027-01-15",
+    "end": "2027-01-25",
+    "city": "bardiya",
+    "where": "Rajapur",
+    "line": "Eleven days of local culture, food and a Magh gathering by the Karnali.",
+    "certain": true,
+    "lat": 28.428,
+    "lng": 81.125,
+    "facts": [
+      "Magh 1 to Magh 11, which is 15 to 25 January.",
+      "Held under Rajapur Municipality, organised by the local chamber of commerce.",
+      "The full programme had not been published when the dates were announced."
+    ],
+    "source": "https://bhauratappa.com/archives/7603"
+  },
+  {
+    "id": "sabin-rai-butwal-2027",
+    "name": "Sabin Rai live in Butwal",
+    "start": "2027-01-16",
+    "end": "2027-01-16",
+    "city": "butwal",
+    "where": "BICC Ground",
+    "line": "Sabin Rai and The Pharaoh, billed as a music-for-a-cause evening.",
+    "certain": true,
+    "lat": 27.69,
+    "lng": 83.465,
+    "facts": [
+      "Listed for 16 January from 5pm."
+    ],
+    "source": "https://katajaam.com/events/nepal"
+  },
+  {
+    "id": "pokhara-gold-cup-2027",
+    "name": "Aaha Rara Pokhara Gold Cup",
+    "start": "2027-01-18",
+    "end": "2027-01-29",
+    "city": "pokhara",
+    "where": "Pokhara International Football Stadium",
+    "line": "Twelve sides, twelve days of football, and a city that treats match night as a night out.",
+    "certain": true,
+    "lat": 28.22,
+    "lng": 83.99,
+    "facts": [
+      "The 26th edition, 18 to 29 January.",
+      "Organised by Sahara Club Pokhara, on the ANFA calendar.",
+      "Twelve teams, including departmental sides and the hosts."
+    ],
+    "source": "https://english.khabarhub.com/2026/15/579383/"
+  },
+  {
+    "id": "bic-fiesta-bharatpur-2027",
+    "name": "BIC Fiesta Bharatpur",
+    "start": "2027-01-22",
+    "end": "2027-01-23",
+    "city": "chitwan",
+    "where": "BIC Ground, Bharatpur",
+    "line": "Two nights of bands in Bharatpur, an easy hop from Sauraha.",
+    "certain": true,
+    "lat": 27.676,
+    "lng": 84.436,
+    "facts": [
+      "Day one on 22 January is listed as free, with Puskar and The Estamitra and The Ananta Swar.",
+      "Day two on 23 January lists Cobweb, Drishya and The Delusions."
+    ],
+    "source": "https://katajaam.com/events/nepal"
+  },
+  {
+    "id": "echoes-in-the-valley-2027",
+    "name": "Echoes in the Valley",
+    "start": "2027-01-29",
+    "end": "2027-01-30",
+    "city": "kathmandu",
+    "where": "Patan courtyards",
+    "line": "The folk and traditional music festival, back in Patan's old courtyards.",
+    "certain": true,
+    "lat": 27.6727,
+    "lng": 85.325,
+    "facts": [
+      "The eleventh edition, listed for 29 and 30 January in Patan.",
+      "Check the source for the day-by-day programme."
+    ],
+    "source": "https://katajaam.com/events/nepal"
+  },
+  {
+    "id": "dharan-run-2027",
+    "name": "Dharan Run 10K",
+    "start": "2027-02-06",
+    "end": "2027-02-06",
+    "city": "dharan",
+    "where": "Dharan",
+    "line": "The fifteenth charity 10K, the day before the seven-province marathon week starts here.",
+    "certain": true,
+    "lat": 26.812,
+    "lng": 87.284,
+    "facts": [
+      "Magh 23, which is 6 February.",
+      "Organisers expected about 5,000 runners.",
+      "Open, masters and junior races are on the programme."
+    ],
+    "source": "https://www.niguro.com/news/dharan-run-777-nepal-marathon-challenge"
+  },
+  {
+    "id": "sonam-losar-2027",
+    "name": "Sonam Losar",
+    "start": "2027-02-07",
+    "end": "2027-02-07",
+    "city": "kathmandu",
+    "where": "Boudha and around the valley",
+    "line": "Tamang New Year. Music, dance and everyone in their best.",
+    "certain": true,
+    "source": "https://theglocalvillage.com/journal/nepal-festivals-2027"
+  },
+  {
+    "id": "dharan-marathon-2027",
+    "name": "Dharan marathon",
+    "start": "2027-02-07",
+    "end": "2027-02-07",
+    "city": "dharan",
+    "where": "Dharan",
+    "line": "Day one of the seven-province marathon week, on the roads out of Dharan.",
+    "certain": true,
+    "lat": 26.812,
+    "lng": 87.284,
+    "facts": [
+      "The 777 challenge starts here on 7 February.",
+      "Full and half marathon distances are offered."
+    ],
+    "source": "https://777nepalmarathon.com/"
+  },
+  {
+    "id": "janakpur-marathon-2027",
+    "name": "Janakpur marathon",
+    "start": "2027-02-08",
+    "end": "2027-02-08",
+    "city": "janakpur",
+    "where": "Janakpur",
+    "line": "A marathon through the temple city, day two of the seven-province week.",
+    "certain": true,
+    "lat": 26.7304,
+    "lng": 85.9257,
+    "facts": [
+      "Listed for 8 February on the official challenge itinerary."
+    ],
+    "source": "https://777nepalmarathon.com/"
+  },
+  {
+    "id": "chitwan-marathon-2027",
+    "name": "Narayanghat marathon",
+    "start": "2027-02-09",
+    "end": "2027-02-09",
+    "city": "chitwan",
+    "where": "Narayanghat, Bharatpur",
+    "line": "Day three of the marathon week, on the Chitwan side of the river.",
+    "certain": true,
+    "lat": 27.7,
+    "lng": 84.43,
+    "facts": [
+      "Listed for 9 February in Narayanghat."
+    ],
+    "source": "https://777nepalmarathon.com/"
+  },
+  {
+    "id": "lumbini-marathon-2027",
+    "name": "Lumbini marathon",
+    "start": "2027-02-12",
+    "end": "2027-02-12",
+    "city": "lumbini",
+    "where": "Lumbini",
+    "line": "Day six of the marathon week, on the roads around the sacred garden.",
+    "certain": true,
+    "lat": 27.47,
+    "lng": 83.28,
+    "facts": [
+      "Listed for 12 February in Lumbini."
+    ],
+    "source": "https://777nepalmarathon.com/"
+  },
+  {
+    "id": "pokhara-marathon-2027",
+    "name": "Pokhara International Marathon",
+    "start": "2027-02-13",
+    "end": "2027-02-13",
+    "city": "pokhara",
+    "where": "Pokhara Stadium to Barahi Ghat, Lakeside",
+    "line": "The lakeside marathon, half, 10K and shorter races, finishing by Phewa.",
+    "certain": true,
+    "lat": 28.2096,
+    "lng": 83.959,
+    "facts": [
+      "Race day is 13 February. Start is 7am.",
+      "The course runs from Pokhara Stadium to Barahi Ghat.",
+      "The same morning is also the last day of the seven-province marathon week."
+    ],
+    "source": "https://pokharamarathon.org/"
+  },
+  {
+    "id": "nepal-global-film-festival-2027",
+    "name": "Global Film Festival",
+    "start": "2027-02-19",
+    "end": "2027-02-22",
+    "city": "kathmandu",
+    "where": "Kathmandu",
+    "line": "Four days of screenings, filmmaker talks and a first edition built for a full house.",
+    "certain": true,
+    "facts": [
+      "The inaugural edition, 19 to 22 February.",
+      "Venue details were not on the festival schedule page. Check the source."
+    ],
+    "source": "https://ngff.org.np/events/"
+  },
+  {
+    "id": "maha-shivaratri-2027",
+    "name": "Maha Shivaratri",
+    "start": "2027-03-06",
+    "end": "2027-03-06",
+    "city": "kathmandu",
+    "where": "Pashupatinath",
+    "line": "The night of Shiva. Bonfires, sadhus and a temple town that does not sleep.",
+    "certain": true,
+    "lat": 27.7106,
+    "lng": 85.3487,
+    "facts": [
+      "Saturday 6 March, a public holiday.",
+      "The main temple is open to Hindu worshippers. Everyone else can watch from across the river.",
+      "The army also parades at Tundikhel the same day."
+    ],
+    "source": "https://nepal-tourism.com/blog/maha-shivaratri-pashupatinath"
+  },
+  {
+    "id": "gyalpo-losar-2027",
+    "name": "Gyalpo Losar",
+    "start": "2027-03-09",
+    "end": "2027-03-09",
+    "city": "kathmandu",
+    "where": "Boudhanath Stupa",
+    "line": "Sherpa and Tibetan New Year. New prayer flags and tsampa flying through the air.",
+    "certain": true,
+    "facts": [
+      "Boudhanath fills with families for the day."
+    ],
+    "source": "https://theglocalvillage.com/journal/nepal-festivals-2027"
+  },
+  {
+    "id": "manjushree-trail-race-2027",
+    "name": "Manjushree Trail Race",
+    "start": "2027-03-12",
+    "end": "2027-03-14",
+    "city": "nagarkot",
+    "where": "Nagarkot and the valley ridges",
+    "line": "Ultra and trail races around the valley rim, with the 80 km starting in Nagarkot.",
+    "certain": true,
+    "lat": 27.7185,
+    "lng": 85.5197,
+    "facts": [
+      "The 100 mile and 80 km races start on 12 March. Shorter races start on 13 March.",
+      "The 80 km starts in Nagarkot. The long races finish at Pataleban in Chandragiri.",
+      "Nagarkot is a spectator point from mid-afternoon on the first day."
+    ],
+    "source": "https://manjushreetrailrace.com/race/100-mile"
+  },
+  {
+    "id": "holi-2027",
+    "name": "Holi",
+    "start": "2027-03-21",
+    "end": "2027-03-22",
+    "city": "all",
+    "where": "Hill towns on the 21st, the plains on the 22nd",
+    "line": "Colour everywhere, water from every roof. Wear something you never want back.",
+    "certain": true,
+    "facts": [
+      "The hills and Kathmandu keep Holi on 21 March. The plains, including Chitwan, Lumbini, Bhairahawa and Bardiya, keep it on 22 March."
+    ],
+    "source": "https://theglocalvillage.com/journal/nepal-festivals-2027"
+  },
+  {
+    "id": "lumbini-peace-marathon-2027",
+    "name": "Lumbini Peace Marathon",
+    "start": "2027-03-22",
+    "end": "2027-03-22",
+    "city": "lumbini",
+    "where": "Lumbini, Tilaurakot and Kapilvastu",
+    "line": "A full-moon marathon through the Buddhist sites around Lumbini.",
+    "certain": true,
+    "lat": 27.47,
+    "lng": 83.28,
+    "facts": [
+      "Listed for Monday 22 March.",
+      "The route is described as running through Lumbini, Tilaurakot and Kapilvastu."
+    ],
+    "source": "https://www.lumbinipeacemarathon.com/blog/lumbini-peace-marathon-running-around-buddha-s-home-mon-22-march-2027"
+  },
+  {
+    "id": "ghode-jatra-2027",
+    "name": "Ghode Jatra",
+    "start": "2027-04-06",
+    "end": "2027-04-06",
+    "city": "kathmandu",
+    "where": "Tundikhel",
+    "line": "Army horses across the old parade ground, and a valley holiday built around the show.",
+    "certain": true,
+    "lat": 27.704,
+    "lng": 85.315,
+    "facts": [
+      "Tuesday 6 April, a holiday in the Kathmandu Valley.",
+      "The public usually watches from outside the fence."
+    ],
+    "source": "https://kathmanduvalleytours.com/festivals/ghode-jatra/"
+  },
+  {
+    "id": "bisket-jatra-2027",
+    "name": "Bisket Jatra",
+    "start": "2027-04-10",
+    "end": "2027-04-18",
+    "city": "kathmandu",
+    "where": "Bhaktapur",
+    "line": "Giant chariots, a tug of war and a whole city yelling. Bhaktapur at full volume.",
+    "certain": false,
+    "facts": [
+      "A nine-day Newar festival around the new year.",
+      "Related events also run in Madhyapur Thimi and Bode."
+    ],
+    "source": "https://kathmanduvalleytours.com/festivals/calendar/"
+  },
+  {
+    "id": "nepali-new-year-2084",
+    "name": "New Year 2084",
+    "start": "2027-04-14",
+    "end": "2027-04-14",
+    "city": "all",
+    "where": "Everywhere",
+    "line": "New year, take two. Baishakh 1 is made for a picnic or a party.",
+    "certain": true,
+    "source": "https://kathmanduvalleytours.com/festivals/calendar/"
+  },
+  {
+    "id": "indra-jatra-2027",
+    "name": "Indra Jatra",
+    "start": "2027-09-14",
+    "end": "2027-09-14",
+    "city": "kathmandu",
+    "where": "Kathmandu Durbar Square",
+    "line": "Masked dancers, the Kumari's chariot and old Kathmandu packed to the rooftops. This is the main day of about eight.",
+    "certain": false,
+    "facts": [
+      "The street festival runs for about eight days, centred on Kathmandu Durbar Square."
+    ],
+    "source": "https://kathmanduvalleytours.com/festivals/calendar/"
+  }
 ]

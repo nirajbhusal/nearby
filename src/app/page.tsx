@@ -54,7 +54,7 @@ export default function HomePage() {
       <HappeningNow />
       <WeeklyToday />
       <PlanDealer />
-      <HappeningList skipFirst />
+      <HappeningList skipFirst limit={8} />
 
       <section className="home-social" aria-label="From people nearby">
         <a href={toHref("/feed")}>

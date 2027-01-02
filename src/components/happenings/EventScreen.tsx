@@ -61,7 +61,7 @@ export function EventScreen({ item }: { item: Happening }) {
   const saved = savedEvent(item);
   const nearby = nearbyFor(item);
   const cityLinks =
-    item.city === "both"
+    item.city === "both" || item.city === "all"
       ? [
           { href: "/eat/?city=kathmandu", label: "Eat in Kathmandu" },
           { href: "/eat/?city=pokhara", label: "Eat in Pokhara" },

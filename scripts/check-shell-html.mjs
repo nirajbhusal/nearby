@@ -21,6 +21,8 @@ const cases = [
   ["about/index.html", "About", null],
   ["privacy/index.html", "Privacy", null],
   ["happening/pokhara-street-festival-2027/index.html", "Event", null],
+  ["happening/thaiba-fest-2027/index.html", "Event", null],
+  ["happening/ilam-literature-festival-2027/index.html", "Event", null],
 ];
 
 const read = (file) => fs.readFileSync(path.join("out", file), "utf8");
@@ -64,6 +66,8 @@ for (const file of ["food/index.html", "nomad/index.html", "nomad/kathmandu/inde
 assert.ok(read("404.html").includes("Wrong party"), "friendly 404");
 assert.ok(read("happening/pokhara-street-festival-2027/index.html").includes("Pokhara Street Festival"), "the festival page is built");
 assert.ok(read("happening/pokhara-street-festival-2027/index.html").includes("the original note"), "the festival page credits its source");
+assert.ok(read("happening/thaiba-fest-2027/index.html").includes("Thaiba Fest"), "a new event page is built");
+assert.ok(read("happening/ilam-literature-festival-2027/index.html").includes("the original note"), "new event pages credit their source");
 for (const gone of ["charge", "jobs", "learn", "events", "ev"]) {
   assert.equal(fs.existsSync(path.join("out", gone)), false, `/${gone} is still built`);
 }
@@ -75,6 +79,8 @@ const shareFor = {
   "live/index.html": "share-live.png",
   "play/index.html": "share-play.png",
   "happening/pokhara-street-festival-2027/index.html": "share/pokhara-street-festival-2027.png",
+  "happening/thaiba-fest-2027/index.html": "share/thaiba-fest-2027.png",
+  "happening/ilam-literature-festival-2027/index.html": "share/ilam-literature-festival-2027.png",
 };
 
 for (const file of fs.readdirSync("out", { recursive: true })) {

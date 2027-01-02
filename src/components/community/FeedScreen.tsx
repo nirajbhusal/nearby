@@ -113,7 +113,7 @@ export function FeedScreen() {
         )}
       </section>
 
-      <HappeningList city={city} />
+      <HappeningList limit={12} />
 
       <DeviceNote />
     </main>

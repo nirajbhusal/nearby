@@ -8,6 +8,8 @@ export type Happening = {
   start: string;
   end: string;
   city: string;
+  /** Extra destinations that share the same dates, such as a plains race or a second Holi day. */
+  also?: string[];
   where: string;
   line: string;
   /** False while the date comes from a pattern or an unconfirmed calendar. */
@@ -81,10 +83,17 @@ export function happeningDates(item: Happening): string {
   return `${from.date} ${from.month} to ${to.date} ${to.month} ${to.year}`;
 }
 
-/** What is on today, and what is next, by the date in Nepal. */
+export function happeningInCity(item: Happening, city: string | undefined): boolean {
+  if (!city || city === "all") return true;
+  if (item.city === "all" || item.city === "both") return true;
+  if (item.city === city) return true;
+  return Boolean(item.also?.includes(city));
+}
+
+/** What is on today, and what is next, by the local date. Past events drop off on their own. */
 export function happeningsAt(now: Date): { on: Happening[]; next: Happening[] } {
   const today = ktmDay(now);
-  const rows = [...HAPPENINGS].sort((a, b) => a.start.localeCompare(b.start));
+  const rows = [...HAPPENINGS].sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
   return {
     on: rows.filter((item) => item.start <= today && today <= item.end),
     next: rows.filter((item) => item.start > today),
