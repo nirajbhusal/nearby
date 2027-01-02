@@ -683,6 +683,39 @@ html[data-nye="on"] .nye-confetti { display: block; }
 .happening-copy strong { font-size: 18px; font-weight: 800; }
 .happening-copy small { color: var(--soft); font-size: 13px; font-weight: 600; }
 
+.weekly-today .date-tile strong { font-size: 25px; }
+.happenings .weekly-more, .home .happenings .weekly-more { display: inline-flex; align-items: center; gap: 6px; height: auto; margin-top: 6px; padding: 0 6px; background: none; }
+
+/* ---------- On this week ---------- */
+
+.week-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.week-row button { display: grid; justify-items: center; gap: 3px; min-width: 0; padding: 10px 0 9px; border: 0; border-radius: 18px; background: var(--card); transition: transform 160ms ease; }
+.week-row button:active { transform: scale(0.96); }
+.week-row span { font-size: 12px; font-weight: 700; line-height: 1.1; }
+.week-row strong { font-family: var(--display); font-size: 25px; font-weight: 400; line-height: 1; }
+.week-row small { color: var(--soft); font-size: 11px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.week-row button[aria-pressed="true"] { background: var(--marigold); color: var(--ink); }
+.week-row button[aria-pressed="true"] small { color: inherit; }
+.weekly-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.weekly-card { display: flex; align-items: flex-start; gap: 14px; padding: 14px; border-radius: 26px; background: var(--card); }
+.weekly-card.is-over .flyer, .weekly-card.is-over h3, .weekly-card.is-over .weekly-time { opacity: 0.6; }
+.weekly-copy { display: grid; flex: 1; gap: 4px; min-width: 0; font-size: 15px; line-height: 1.35; }
+.weekly-copy p { margin: 0; }
+.settings-group .weekly-copy h3 { display: block; margin: 0; font-size: 19px; font-weight: 800; line-height: 1.2; }
+.weekly-time { font-size: 14px; font-weight: 800; }
+.weekly-where { color: var(--soft); font-size: 14px; font-weight: 600; }
+.weekly-copy .tag-row { margin: 4px 0 2px; }
+.weekly-note { font-size: 14px; }
+.weekly-links { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.weekly-links .text-btn { padding: 0; color: var(--text); font-size: 14px; }
+.weekly-checked.is-old { color: var(--danger); }
+@media (min-width: 768px) {
+  .week-row { gap: 8px; }
+  .week-row button { padding: 14px 0 12px; }
+  .week-row span { font-size: 14px; }
+  .week-row small { font-size: 12px; }
+}
+
 .home-social { display: grid; gap: 10px; }
 .home-social a { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 30px; background: var(--ink); color: #fbf4ea; text-decoration: none; }
 [data-theme="dark"] .home-social a { background: var(--card); }

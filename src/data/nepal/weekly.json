@@ -1,0 +1,728 @@
+[
+ {
+  "id": "bhumi-sufi-ghazal",
+  "name": "Sufi & Ghazal Night",
+  "kind": "music",
+  "days": [
+   "sun"
+  ],
+  "start": "18:00",
+  "city": "kathmandu",
+  "where": "Bhumi Restaurant & Bar, Lazimpat",
+  "line": "Live Sufi songs and ghazals, out in the open air.",
+  "price": "Free",
+  "lat": 27.724384,
+  "lng": 85.3224122,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/JJU8VnJFhR4OugFJOnZ6"
+  },
+  "ask": "https://instagram.com/bhumirestaurantandbar",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "noche-de-ritmo",
+  "name": "Noche de Ritmo",
+  "kind": "dance",
+  "days": [
+   "sun"
+  ],
+  "start": "19:30",
+  "city": "kathmandu",
+  "where": "Papa's Bar & Grill, Lazimpat",
+  "line": "Salsa, bachata and kizomba to see the weekend off.",
+  "note": "December's nights were free. Entry is posted during the week.",
+  "lat": 27.7267226,
+  "lng": 85.3238637,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/aQK96KAMIk9wlhdNbYNX"
+  },
+  "ask": "https://instagram.com/nochesderitmo",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "maitri-drumming",
+  "name": "Community drumming with maitrī",
+  "kind": "music",
+  "days": [
+   "sun"
+  ],
+  "start": "17:30",
+  "city": "kathmandu",
+  "where": "Brigade Boys Club, Manbhawan, Lalitpur",
+  "line": "An open drumming circle. Come and make some noise.",
+  "price": "Free",
+  "source": {
+   "name": "Spotted by Sattya, 19 Dec 2026",
+   "url": "https://spottedbysattya.substack.com/p/december-19-december-25"
+  },
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "chinese-corner",
+  "name": "Chinese Corner with Tuzi",
+  "kind": "learn",
+  "days": [
+   "sun"
+  ],
+  "start": "17:00",
+  "end": "18:00",
+  "city": "kathmandu",
+  "where": "Connect Cafe, Jhamsikhel",
+  "line": "An hour of Chinese over a drink, with a teacher at the table.",
+  "lat": 27.6765069,
+  "lng": 85.3135499,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/YyVSoCuuQUgY1bQ48NIa"
+  },
+  "ask": "https://instagram.com/connectcafe2026",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "everest-toastmasters",
+  "name": "Everest Toastmasters",
+  "kind": "learn",
+  "days": [
+   "sun"
+  ],
+  "start": "18:00",
+  "end": "19:30",
+  "city": "kathmandu",
+  "where": "Dhokaima Cafe, Patan Dhoka",
+  "line": "Speeches, quick-fire topics and kind feedback.",
+  "lat": 27.6781168,
+  "lng": 85.3208863,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/0Xu7QmJBOkBHj93dFy7R"
+  },
+  "ask": "https://instagram.com/everest_toastmasters",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "fahhkit-sunday-run",
+  "name": "FAHHKIT Sunday Run",
+  "kind": "run",
+  "days": [
+   "sun"
+  ],
+  "start": "17:00",
+  "city": "kathmandu",
+  "where": "Cafe Bizarre, Naxal",
+  "line": "An easy 5 km, any pace, with tea and a chat after.",
+  "note": "The start can move. Check their page on the day.",
+  "lat": 27.7112529,
+  "lng": 85.3283583,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/uI9eHWk2Xw8jdjHvoPrd"
+  },
+  "ask": "https://instagram.com/fahhkit",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "butwal-run-club",
+  "name": "Butwal Run Club",
+  "kind": "run",
+  "days": [
+   "sun"
+  ],
+  "start": "06:30",
+  "city": "butwal",
+  "where": "Butwal, start posted each week",
+  "line": "A 6 km Sunday social run, all welcome.",
+  "price": "Free",
+  "note": "Often starts at Yogikuti or Jyoti Lions Park. The spot is posted a day or two before.",
+  "roaming": true,
+  "source": {
+   "name": "daudclubs run listing",
+   "url": "https://daudclubs.y11k.com/en/clubs/butwal-run-club/runs/sunday"
+  },
+  "ask": "https://www.instagram.com/butwalrunclub/",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "temple-run",
+  "name": "Temple Run",
+  "kind": "run",
+  "days": [
+   "mon"
+  ],
+  "start": "06:20",
+  "city": "kathmandu",
+  "where": "Salesberry Tower, Maharajgunj",
+  "line": "Start the week among temples and trees. No sign-up, just turn up.",
+  "price": "Free",
+  "lat": 27.7372762,
+  "lng": 85.3333322,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/jluaQGFDNXNABwL116me"
+  },
+  "ask": "https://instagram.com/templerun.np",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "kathmandu-toastmasters",
+  "name": "Kathmandu Toastmasters",
+  "kind": "learn",
+  "days": [
+   "mon"
+  ],
+  "start": "17:30",
+  "city": "kathmandu",
+  "where": "Ananda Bhumi Events, New Baneshwor",
+  "line": "Get over the fear of the microphone. Guests can watch or join in.",
+  "note": "They ask guests to register first.",
+  "lat": 27.6901307,
+  "lng": 85.3342425,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/KzABJ65I8AU8Nco4QtKi"
+  },
+  "ask": "https://instagram.com/kathmandutoastmastersclub",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "comedy-cafe-open-mic",
+  "name": "Comedy Cafe Open Mic",
+  "kind": "laughs",
+  "days": [
+   "tue"
+  ],
+  "start": "18:30",
+  "city": "kathmandu",
+  "where": "AmPm Pub, Jhamsikhel",
+  "line": "Stand-up trying out new jokes. First-timers can take the mic.",
+  "price": "Free",
+  "lat": 27.6763937,
+  "lng": 85.3085096,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/KKFpmW5Bf78kFiR4dbNh"
+  },
+  "ask": "https://instagram.com/comedycafe.np",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "tuesday-salsa-addiction",
+  "name": "Tuesday Salsa Addiction",
+  "kind": "dance",
+  "days": [
+   "tue"
+  ],
+  "start": "19:30",
+  "city": "kathmandu",
+  "where": "Hot Topic, Ananda Bhawan, Lazimpat",
+  "line": "Salsa, bachata and kizomba with a DJ on a Tuesday. Why not?",
+  "price": "Free",
+  "lat": 27.7184487,
+  "lng": 85.3176202,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/uTxAJ53LsPs41ORknKKa"
+  },
+  "ask": "https://instagram.com/salsanepal",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "irish-karaoke",
+  "name": "Tuesday Is Irish: karaoke",
+  "kind": "laughs",
+  "days": [
+   "tue"
+  ],
+  "start": "20:00",
+  "city": "kathmandu",
+  "where": "Irish Pub, Ananda Bhawan, Lazimpat",
+  "line": "Pick a song, take the mic. The room will sing along.",
+  "price": "Free",
+  "note": "The 8 PM start is from the Kata Jaam listing for 5 January.",
+  "lat": 27.7182725,
+  "lng": 85.3175075,
+  "source": {
+   "name": "Irish Pub",
+   "url": "https://irishpubnepal.com/"
+  },
+  "ask": "https://instagram.com/irishpub.np",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "rt100-tuesday",
+  "name": "RT100 Tuesday Training",
+  "kind": "run",
+  "days": [
+   "tue"
+  ],
+  "start": "06:15",
+  "city": "kathmandu",
+  "where": "Epic Nest Cafe, Sanepa",
+  "line": "Tempo, intervals or a time trial. The workout changes each week.",
+  "note": "Sign up through their page first.",
+  "lat": 27.6864418,
+  "lng": 85.3067493,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/WeRzxgofEgRTWdL0vmOv"
+  },
+  "ask": "https://instagram.com/rt100.runclub",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "midweek-jazz",
+  "name": "Midweek Jazz by Le Piro",
+  "kind": "music",
+  "days": [
+   "wed"
+  ],
+  "start": "20:00",
+  "end": "22:00",
+  "city": "kathmandu",
+  "where": "Jazz Upstairs, Lazimpat",
+  "line": "Le Piro's weekly jazz night, up the stairs.",
+  "price": "By donation",
+  "lat": 27.720272,
+  "lng": 85.3189515,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/wj76x4skl0twBmCobHhR"
+  },
+  "ask": "https://instagram.com/jazzupstairs",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "gias-open-mic",
+  "name": "Open Mic Night at Gia's",
+  "kind": "laughs",
+  "days": [
+   "wed"
+  ],
+  "start": "18:00",
+  "city": "kathmandu",
+  "where": "Gia's Cafe & Bistro, Satdobato",
+  "line": "Singing, poetry, stand-up or a guitar. Book a slot or just listen.",
+  "lat": 27.6542891,
+  "lng": 85.3314791,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/HvQ1yBoYoRph21ZdAniN"
+  },
+  "ask": "https://instagram.com/giascafeandbistro",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "bhumi-tribute",
+  "name": "Wednesday Tribute Night",
+  "kind": "music",
+  "days": [
+   "wed"
+  ],
+  "start": "18:00",
+  "city": "kathmandu",
+  "where": "Bhumi Restaurant & Bar, Lazimpat",
+  "line": "A live tribute set outdoors, halfway through the week.",
+  "price": "Free",
+  "lat": 27.724384,
+  "lng": 85.3224122,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/4a0pmRZU5z1AeMl89OWG"
+  },
+  "ask": "https://instagram.com/bhumirestaurantandbar",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "bhumi-bollywood",
+  "name": "Bollywood Night",
+  "kind": "music",
+  "days": [
+   "thu"
+  ],
+  "start": "18:00",
+  "city": "kathmandu",
+  "where": "Bhumi Restaurant & Bar, Lazimpat",
+  "line": "Live Bollywood songs under the sky. You know the words.",
+  "price": "Free",
+  "lat": 27.724384,
+  "lng": 85.3224122,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/Iwwyjg6Dnhttwbpm1hr1"
+  },
+  "ask": "https://instagram.com/bhumirestaurantandbar",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "high-camp-gig-night",
+  "name": "Gig Night with Soyab Pradhan",
+  "kind": "music",
+  "days": [
+   "thu"
+  ],
+  "start": "19:00",
+  "city": "kathmandu",
+  "where": "High Camp, Jhamsikhel",
+  "line": "An acoustic set by the bonfire on a rooftop.",
+  "lat": 27.6777658,
+  "lng": 85.3092949,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/Wb5adh5kbTMGm168InTz"
+  },
+  "ask": "https://instagram.com/highcampaboveandbeyond",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "centauro-wellness-run",
+  "name": "Centauro Thursday Wellness Run",
+  "kind": "run",
+  "days": [
+   "thu"
+  ],
+  "start": "06:15",
+  "city": "kathmandu",
+  "where": "Chhatrapati Party Palace, Dhobichaur",
+  "line": "6 or 8 km before work, and it isn't a race.",
+  "price": "Free",
+  "lat": 27.7118431,
+  "lng": 85.3076498,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/KM2hoAEfgR05iEbWxuff"
+  },
+  "ask": "https://instagram.com/centauro.run.club",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "irish-friday",
+  "name": "Friday live band and DJ",
+  "kind": "music",
+  "days": [
+   "fri"
+  ],
+  "start": null,
+  "when": "Evening",
+  "city": "kathmandu",
+  "where": "Irish Pub, Ananda Bhawan, Lazimpat",
+  "line": "A live band, then a DJ to see you through.",
+  "note": "No start time given. The bar opens at 4 PM.",
+  "lat": 27.7182725,
+  "lng": 85.3175075,
+  "source": {
+   "name": "Irish Pub",
+   "url": "https://irishpubnepal.com/"
+  },
+  "ask": "https://instagram.com/irishpub.np",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "nova-friday",
+  "name": "Nova Friday",
+  "kind": "club",
+  "days": [
+   "fri"
+  ],
+  "start": "21:00",
+  "city": "kathmandu",
+  "where": "Club Nova, Chaksibari Marg, Thamel",
+  "line": "The club's big weekly night. Dancing shoes, late finish.",
+  "price": "Paid at the door",
+  "note": "The club opens at 9 PM.",
+  "source": {
+   "name": "Club Nova, updated 5 Dec 2026",
+   "url": "https://theclubnova.com/friday-night-party/"
+  },
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "club-16-friday",
+  "name": "Friday DJ Night at Club 16",
+  "kind": "club",
+  "days": [
+   "fri"
+  ],
+  "start": "22:00",
+  "city": "pokhara",
+  "where": "Club 16, Street 16, Lakeside",
+  "line": "Doors around 10, a full dance floor by midnight.",
+  "price": "Usually free",
+  "note": "A special booking can change the night.",
+  "source": {
+   "name": "Club 16, written May 2026",
+   "url": "https://clubsixteen.com.np/club-16-pokhara-events/"
+  },
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "club-16-saturday",
+  "name": "Saturday Big Night at Club 16",
+  "kind": "club",
+  "days": [
+   "sat"
+  ],
+  "start": "22:00",
+  "city": "pokhara",
+  "where": "Club 16, Street 16, Lakeside",
+  "line": "The club's biggest night, turned up another notch.",
+  "price": "Usually free",
+  "note": "A special booking can change the night.",
+  "source": {
+   "name": "Club 16, written May 2026",
+   "url": "https://clubsixteen.com.np/club-16-pokhara-events/"
+  },
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "le-sherpa-farmers-market",
+  "name": "Farmers Market at Le Sherpa",
+  "kind": "market",
+  "days": [
+   "sat"
+  ],
+  "start": "08:00",
+  "end": "12:30",
+  "city": "kathmandu",
+  "where": "Le Sherpa, Maharajgunj",
+  "line": "Fresh produce from across the country. Breakfast is sorted.",
+  "source": {
+   "name": "Le Sherpa",
+   "url": "https://lesherpa.com.np/farmer-s-market"
+  },
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "boudha-farmers-market",
+  "name": "Boudha Farmers Market",
+  "kind": "market",
+  "days": [
+   "sat"
+  ],
+  "start": "08:00",
+  "end": "15:00",
+  "city": "kathmandu",
+  "where": "Utpala Cafe, Boudha",
+  "line": "A Saturday market five minutes from the stupa.",
+  "price": "Free",
+  "note": "Come between 8:30 and 11 for the best pick.",
+  "source": {
+   "name": "Boudha Farmers Market",
+   "url": "https://farmers.utpala.com.np/"
+  },
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "sabda-sanjh",
+  "name": "Sabda Sanjh Open Mic",
+  "kind": "laughs",
+  "days": [
+   "sat"
+  ],
+  "start": "14:30",
+  "end": "16:30",
+  "city": "kathmandu",
+  "where": "Chiya Pirim, Shankhamul",
+  "line": "Read a poem or a story in a tea house, or come to listen.",
+  "lat": 27.6804602,
+  "lng": 85.3346357,
+  "source": {
+   "name": "Kata Jaam listing",
+   "url": "https://katajaam.com/events/ddDx9j3AKfJazVOHRTtT"
+  },
+  "ask": "https://instagram.com/chiyapirim",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "astra-temple-run",
+  "name": "Astra Fit Club temple run",
+  "kind": "run",
+  "days": [
+   "sat"
+  ],
+  "start": "06:30",
+  "city": "kathmandu",
+  "where": "Mi:Loco Cafe, Bhajya Pukhu, Bhaktapur",
+  "line": "5 to 7 km around Bhaktapur, in four pace groups.",
+  "price": "Free",
+  "source": {
+   "name": "daudclubs run listing",
+   "url": "https://daudclubs.y11k.com/en/clubs/astra-fit-club/runs/saturday"
+  },
+  "ask": "https://www.instagram.com/astra.fit.club/",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "himalayan-hash",
+  "name": "Himalayan Hash House Harriers",
+  "kind": "run",
+  "days": [
+   "sat"
+  ],
+  "start": "14:00",
+  "city": "kathmandu",
+  "where": "Kathmandu valley, start posted each week",
+  "line": "Follow the trail, get lost together.",
+  "note": "The start moves every week. See their page for the pin.",
+  "roaming": true,
+  "source": {
+   "name": "daudclubs run listing",
+   "url": "https://daudclubs.y11k.com/en/clubs/himalayan-hash-house-harriers/runs/saturday-1400"
+  },
+  "ask": "https://himalayanhash.run/",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "run-meerkats-run",
+  "name": "Run Meerkats Run",
+  "kind": "run",
+  "days": [
+   "sat"
+  ],
+  "start": "06:30",
+  "city": "pokhara",
+  "where": "Meerkat Park, Street 17, Lakeside",
+  "line": "About 4.5 km around Lakeside, all paces.",
+  "price": "Free",
+  "source": {
+   "name": "daudclubs run listing",
+   "url": "https://daudclubs.y11k.com/en/clubs/run-meerkats-run/runs/saturday"
+  },
+  "ask": "https://www.instagram.com/runmeerkatsrun/",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "mile-plus-run",
+  "name": "Mile Plus Run Club",
+  "kind": "run",
+  "days": [
+   "sat"
+  ],
+  "start": "07:00",
+  "city": "chitwan",
+  "where": "Bharatpur, start posted each week",
+  "line": "6 km, then coffee.",
+  "note": "The start changes each week. Check their page.",
+  "roaming": true,
+  "source": {
+   "name": "daudclubs run listing",
+   "url": "https://daudclubs.y11k.com/en/clubs/mile-plus-rc/runs/saturday"
+  },
+  "ask": "https://www.instagram.com/mile_plusrc/",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "eastern-pacers",
+  "name": "Eastern Pacers",
+  "kind": "run",
+  "days": [
+   "sat"
+  ],
+  "start": "07:00",
+  "city": "dharan",
+  "where": "Atmaranjan Outlet & Cafe, Dharan",
+  "line": "A 5 km community run to open the weekend.",
+  "price": "Free",
+  "source": {
+   "name": "daudclubs run listing",
+   "url": "https://daudclubs.y11k.com/en/clubs/eastern-pacers/runs/saturday"
+  },
+  "ask": "https://www.instagram.com/easternpacers/",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "dharan-run",
+  "name": "Dharan Run",
+  "kind": "run",
+  "days": [
+   "sat"
+  ],
+  "start": "06:15",
+  "city": "dharan",
+  "where": "Yalambar Park, Dharan",
+  "line": "A short timed run from the park. Beat last week.",
+  "price": "Free",
+  "lat": 26.799044,
+  "lng": 87.278329,
+  "spotId": "w342267037",
+  "source": {
+   "name": "daudclubs run listing",
+   "url": "https://daudclubs.y11k.com/en/clubs/dharan-run/runs/saturday"
+  },
+  "ask": "https://www.instagram.com/dharan_run/",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "bagmati-aarati",
+  "name": "Bagmati aarati",
+  "kind": "ritual",
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "start": "18:00",
+  "city": "kathmandu",
+  "where": "Pashupatinath, east bank of the Bagmati",
+  "line": "Lamps, chanting and the river, every single evening.",
+  "note": "Can start later outside winter. Foreign visitors pay to enter the temple area.",
+  "source": {
+   "name": "Nepal Tourism Board",
+   "url": "https://ntb.gov.np/things-to-do/pashupatinath-bagmati-aarati"
+  },
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "barahi-ghat-aarati",
+  "name": "Phewa Lake aarati",
+  "kind": "ritual",
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "start": "18:00",
+  "when": "Around 6 PM",
+  "city": "pokhara",
+  "where": "Barahi Ghat, Lakeside",
+  "line": "Evening lamps on the shore, facing the island temple.",
+  "source": {
+   "name": "Uncover Nepal, updated 17 Dec 2026",
+   "url": "https://uncovernepal.com/insights/pokhara-temples/"
+  },
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "tharu-dance-sauraha",
+  "name": "Tharu dance show",
+  "kind": "ritual",
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "start": null,
+  "when": "After sunset",
+  "city": "chitwan",
+  "where": "Tharu culture house, Sauraha",
+  "line": "Sticks, rhythm and very fast feet.",
+  "note": "Runs most evenings. Ask at the door for tonight's time and ticket price.",
+  "source": {
+   "name": "Uncover Nepal, updated 22 Dec 2026",
+   "url": "https://uncovernepal.com/insights/chitwan-tharu-village/"
+  },
+  "checked": "2027-01-01"
+ }
+]

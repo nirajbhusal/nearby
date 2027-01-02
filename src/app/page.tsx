@@ -4,6 +4,7 @@ import { NepalClock } from "@/components/home/NepalClock";
 import { NewYearBanner } from "@/components/home/NewYear";
 import { PlanDealer } from "@/components/home/PlanDealer";
 import { VibeLine } from "@/components/home/VibeLine";
+import { WeeklyToday } from "@/components/home/WeeklyToday";
 import { toHref } from "@/components/SiteLink";
 import { Glyph } from "@/components/spots/Flyer";
 import type { GlyphId } from "@/components/spots/glyphs";
@@ -51,6 +52,7 @@ export default function HomePage() {
       </nav>
 
       <HappeningNow />
+      <WeeklyToday />
       <PlanDealer />
       <HappeningList skipFirst />
 

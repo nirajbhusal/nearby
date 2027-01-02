@@ -18,6 +18,7 @@ export function openSearch() {
 }
 
 const IDEAS: { label: string; href: string }[] = [
+  { label: "On this week", href: "/weekly" },
   { label: "Live music tonight", href: "/hangout?cat=live" },
   { label: "Momo near me", href: "/eat?cat=momo&near=1" },
   { label: "Sunset in Pokhara", href: "/hangout?city=pokhara&cat=sunset" },

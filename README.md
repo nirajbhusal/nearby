@@ -10,7 +10,7 @@ four buckets:
 | Live | `/live` | Neighbourhoods, hostels, coliving, apartments, guesthouses, hotels |
 | Play | `/play` | Adrenaline, splash, games and rides, movies and stage, museums, festivals |
 
-Around them: **The buzz** (`/feed`, posts by neighbourhood), **Top picks** (`/best`,
+Around them: **On this week** (`/weekly`, what comes round every week, by day), **The buzz** (`/feed`, posts by neighbourhood), **Top picks** (`/best`,
 ranked by reviews) and **Your plans** (`/profile`, everything you said "I'm in" to).
 
 **Live:** [https://nirajbhusal.github.io/nearby/](https://nirajbhusal.github.io/nearby/)
@@ -41,7 +41,7 @@ and deploys it with GitHub Pages.
 ### Checks
 
 ```bash
-for check in route-chrome spots community hosted npt-clock; do npx tsx scripts/check-$check.ts; done
+for check in route-chrome spots weekly community hosted npt-clock; do npx tsx scripts/check-$check.ts; done
 npm run build && node scripts/check-shell-html.mjs
 ```
 
@@ -64,10 +64,26 @@ goes to `/live`.
 | `places-hangout.json`, `places-play.json` | 93 places each, hand-picked from OpenStreetMap. The original Kathmandu and Pokhara rows came from `scripts/build-social-places.mjs` |
 | `places-live.json` | 19 neighbourhoods and 55 stays. Sources for the original Kathmandu and Pokhara stays are in `nomad-stays.json` |
 | `festivals.json` | Upcoming festivals. Each has a source link, and `certain: false` when the date could still move |
+| `weekly.json` | Things that come round every week: gigs, markets, open mics, runs. Each has a source link and a `checked` date |
 | `province-boundaries.json`, `nepal-outline.geojson` | Country outline and provinces for the map, from the Survey Department of Nepal official map of 18 May 2020, including Lipulekh, Kalapani and Limpiyadhura |
 
 `line` and `description` are our own copy. Keep them to the mood, or to what the
 source says. Leave a line out rather than guess.
+
+### Keeping the weekly list fresh
+
+Weekly line-ups change fast, so `weekly.json` ages on purpose. Thirty days after its
+`checked` date a listing says "Ask before you go". After 75 days it leaves the site
+until someone checks it again.
+
+```bash
+npx tsx scripts/check-weekly.ts --due
+```
+
+This prints what is due, with the page to open. If the page still says the same, set
+`checked` to today. If it doesn't, fix the entry or delete it. To add one, copy an entry,
+give it a new `id`, and include it only if its source says it repeats every week. A day in
+the title isn't enough. Leave `price` out when the source doesn't give one.
 
 `companies.json`, `ev-*.json`, `events.json`, `learn.json`, `nomad-cities.json`,
 `places.json` and `province-index.json` belong to the earlier jobs, charging,
